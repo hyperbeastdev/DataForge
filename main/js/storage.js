@@ -27,8 +27,10 @@ export const DEFAULT_SETTINGS = {
  * @returns {Storage|null}
  */
 function getStorage() {
-  if (typeof window !== 'undefined' && window.localStorage) return window.localStorage;
-  if (typeof localStorage !== 'undefined') return localStorage;
+  try {
+    if (typeof window !== 'undefined') return window.localStorage;
+    if (typeof localStorage !== 'undefined') return localStorage;
+  } catch { return null; }
   return null;
 }
 
@@ -48,6 +50,10 @@ export function isStorageAvailable() {
     console.warn('DataForge: localStorage is not available or access is restricted.', err);
     return false;
   }
+}
+
+function safeGet(storage, key) {
+  try { return storage.getItem(key); } catch { return null; }
 }
 
 /**
@@ -78,6 +84,13 @@ function safeSet(key, value) {
   try {
     const s = getStorage();
     if (!s) return false;
+    // Never overwrite unreadable/corrupt existing data with a fallback value.
+    const existing = s.getItem(key);
+    if (existing !== null) {
+      const parsed = JSON.parse(existing);
+      if (key === STORAGE_KEYS.FORMS ? (!Array.isArray(parsed) || parsed.some(f => !f || typeof f !== 'object' || typeof f.id !== 'string'))
+        : !parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return false;
+    }
     const serialized = JSON.stringify(value);
     s.setItem(key, serialized);
     return true;
@@ -99,7 +112,7 @@ export function getForms() {
   if (!isStorageAvailable()) return [];
   const s = getStorage();
   if (!s) return [];
-  const raw = s.getItem(STORAGE_KEYS.FORMS);
+  const raw = safeGet(s, STORAGE_KEYS.FORMS);
   const parsed = safeParse(raw, []);
   return Array.isArray(parsed) ? parsed : [];
 }
@@ -139,7 +152,7 @@ export function saveForm(form) {
     return false;
   }
   const forms = getForms();
-  const existingIdx = forms.findIndex(f => f.id === form.id);
+  const existingIdx = forms.findIndex(f => f && f.id === form.id);
   const now = new Date().toISOString();
   
   const formToSave = {
@@ -169,11 +182,12 @@ export function deleteForm(formId, deleteAssociatedRecords = true) {
   const updatedForms = forms.filter(f => f && f.id !== formId);
   const formDeleted = saveForms(updatedForms);
 
-  if (deleteAssociatedRecords) {
-    deleteRecordsForForm(formId);
+  if (!formDeleted) return false;
+  if (deleteAssociatedRecords && !deleteRecordsForForm(formId)) {
+    saveForms(forms); // Best-effort rollback; localStorage has no multi-key transaction.
+    return false;
   }
-
-  return formDeleted;
+  return true;
 }
 
 /* ==========================================================================
@@ -189,7 +203,7 @@ export function getAllRecordsMap() {
   if (!isStorageAvailable()) return {};
   const s = getStorage();
   if (!s) return {};
-  const raw = s.getItem(STORAGE_KEYS.RECORDS);
+  const raw = safeGet(s, STORAGE_KEYS.RECORDS);
   const parsed = safeParse(raw, {});
   return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
 }
@@ -251,8 +265,7 @@ export function addRecord(formId, recordData, fieldMeta = null) {
     newRecord.fieldMeta = { ...fieldMeta };
   }
   records.unshift(newRecord);
-  saveRecords(formId, records);
-  return newRecord;
+  return saveRecords(formId, records) ? newRecord : null;
 }
 
 /**
@@ -279,8 +292,7 @@ export function updateRecord(formId, recordId, updatedData) {
   };
 
   records[idx] = updated;
-  saveRecords(formId, records);
-  return updated;
+  return saveRecords(formId, records) ? updated : null;
 }
 
 /**
@@ -338,7 +350,7 @@ export function getSettings() {
   if (!isStorageAvailable()) return { ...DEFAULT_SETTINGS };
   const s = getStorage();
   if (!s) return { ...DEFAULT_SETTINGS };
-  const raw = s.getItem(STORAGE_KEYS.SETTINGS);
+  const raw = safeGet(s, STORAGE_KEYS.SETTINGS);
   const parsed = safeParse(raw, DEFAULT_SETTINGS);
   return { ...DEFAULT_SETTINGS, ...parsed };
 }
@@ -351,8 +363,7 @@ export function getSettings() {
 export function saveSettings(partialSettings) {
   const current = getSettings();
   const updated = { ...current, ...partialSettings };
-  safeSet(STORAGE_KEYS.SETTINGS, updated);
-  return updated;
+  return safeSet(STORAGE_KEYS.SETTINGS, updated) ? updated : null;
 }
 
 /* ==========================================================================
@@ -378,11 +389,11 @@ export function exportAllData() {
  * Does not touch other localStorage keys on the domain.
  */
 export function clearAllData() {
-  if (!isStorageAvailable()) return;
-  const s = getStorage();
-  if (!s) return;
-  s.removeItem(STORAGE_KEYS.FORMS);
-  s.removeItem(STORAGE_KEYS.RECORDS);
-  s.removeItem(STORAGE_KEYS.SETTINGS);
+  if (!isStorageAvailable()) return false;
+  try {
+    const s = getStorage();
+    for (const key of Object.values(STORAGE_KEYS)) s.removeItem(key);
+    return true;
+  } catch { return false; }
 }
 

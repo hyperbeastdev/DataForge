@@ -39,3 +39,5 @@ jobs:
         run: node scripts/validate.mjs prohibited
       - name: Validator regression tests
         run: node --test scripts/validate.test.mjs
+      - name: Foundation reliability regression tests
+        run: node --experimental-default-type=module --test tests/foundation.test.mjs

@@ -1,3 +1,4 @@
+import { fieldErrors } from './field-rules.js';
 /**
  * DataForge Schema Layer & Template Registry
  * 
@@ -236,18 +237,11 @@ export function validateSchema(schema) {
   if (!Array.isArray(schema.fields)) {
     errors.push('Fields must be an array.');
   } else {
-    schema.fields.forEach((field, idx) => {
-      if (!field.label || typeof field.label !== 'string' || !field.label.trim()) {
-        errors.push(`Field #${idx + 1} must have a label.`);
-      }
-      if (!SUPPORTED_FIELD_TYPES.includes(field.type)) {
-        errors.push(`Field "${field.label || idx + 1}" has unsupported type "${field.type}".`);
-      }
-      if ((field.type === 'select' || field.type === 'radio')) {
-        if (!Array.isArray(field.options) || field.options.length === 0) {
-          errors.push(`Field "${field.label}" must have at least one option.`);
-        }
-      }
+    const ids = new Set();
+    schema.fields.forEach(field => {
+      errors.push(...fieldErrors(field));
+      if (field && ids.has(field.id)) errors.push('Duplicate field identifier.');
+      if (field) ids.add(field.id);
     });
   }
   return { valid: errors.length === 0, errors };

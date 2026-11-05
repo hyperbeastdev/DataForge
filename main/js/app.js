@@ -1,3 +1,4 @@
+import { createNavigation } from './navigation.js';
 /**
  * DataForge Application Entry & Router
  * 
@@ -13,7 +14,7 @@ import * as storage from './storage.js';
 import * as state from './state.js';
 import { initDashboard, refreshDashboard } from './dashboard.js';
 import { initFormsList, refreshFormsList } from './forms-list.js';
-import { initBuilder, loadFormIntoBuilder, hasUnsavedChanges } from './builder.js';
+import { initBuilder, loadFormIntoBuilder, hasUnsavedChanges, discardUnsavedChanges } from './builder.js';
 import { initFormRunner, loadFormRunner } from './form-runner.js';
 
 // Route metadata for titles
@@ -38,61 +39,27 @@ const VALID_ROUTES = Object.keys(ROUTE_TITLES);
  * Get current route from window hash.
  * @returns {string}
  */
-function getRouteFromHash() {
-  const fullHash = window.location.hash.replace(/^#\/?/, '').trim();
-  const [routePart, queryPart] = fullHash.split('?');
-  const route = (routePart || '').toLowerCase();
-
-  // If query parameters exist (e.g. ?id=form_123), extract form id and store in state
-  if (queryPart) {
-    const params = new URLSearchParams(queryPart);
-    const formId = params.get('id');
-    if (formId) {
-      state.setState({ selectedFormId: formId }, 'SELECT_FORM_FROM_URL');
-    }
-  }
-
-  return VALID_ROUTES.includes(route) ? route : 'dashboard';
+export function parseDestination(target) {
+  const [part, query = ''] = (target || '').replace(/^#\/?/, '').split('?');
+  const route = VALID_ROUTES.includes(part) ? part : 'dashboard';
+  const id = new URLSearchParams(query).get('id');
+  const key = `#${route}${id ? '?id=' + encodeURIComponent(id) : ''}`;
+  return { route, id, key };
 }
-
-/**
- * Navigate to a specific route view without page reload.
- * @param {string} target - Route name or route with query params (e.g. 'forms' or 'builder?id=123')
- * @param {boolean} [updateHash=true]
- */
-export async function navigateTo(target, updateHash = true) {
-  const currentRoute = state.getState().currentRoute;
-  const [routePart, queryPart] = (target || '').split('?');
-  const cleanRoute = VALID_ROUTES.includes(routePart) ? routePart : 'dashboard';
-
-  // Guard unsaved changes in Form Builder
-  if (currentRoute === 'builder' && cleanRoute !== 'builder' && hasUnsavedChanges()) {
-    const discard = await showConfirmDialog({
-      title: 'Discard Unsaved Changes?',
-      message: 'You have unsaved changes in this form. If you leave now, your changes will be discarded. Do you wish to leave?',
-      confirmText: 'Discard Changes',
-      isDanger: true
-    });
-    if (!discard) return;
+const transition = createNavigation({
+  parse: parseDestination,
+  dirty: hasUnsavedChanges,
+  confirm: () => showConfirmDialog({ title: 'Discard Unsaved Changes?',
+    message: 'You have unsaved changes. Leave and discard them?', confirmText: 'Discard Changes', isDanger: true }),
+  restore: destination => { if (destination) window.history.replaceState(null, '', destination.key); },
+  commit: destination => {
+    discardUnsavedChanges();
+    if (window.location.hash !== destination.key) window.history.pushState(null, '', destination.key);
+    state.setState({ selectedFormId: destination.id }, 'SELECT_DESTINATION');
+    renderView(destination.route);
   }
-
-  const targetHash = queryPart ? `#${cleanRoute}?${queryPart}` : `#${cleanRoute}`;
-  
-  if (queryPart) {
-    const params = new URLSearchParams(queryPart);
-    const formId = params.get('id');
-    if (formId) {
-      state.setState({ selectedFormId: formId }, 'SELECT_FORM_FROM_URL');
-    }
-  }
-
-  if (updateHash && window.location.hash !== targetHash) {
-    window.location.hash = targetHash;
-    return; // hashchange listener will trigger renderView
-  }
-
-  renderView(cleanRoute);
-}
+});
+export function navigateTo(target) { return transition(target); }
 
 /**
  * Switch active DOM view section and update sidebar.
@@ -337,31 +304,15 @@ if (typeof document !== 'undefined') {
     });
 
     // 4. Setup Hash Router
-    window.addEventListener('hashchange', async () => {
-      const currentRoute = state.getState().currentRoute;
-      const targetRoute = getRouteFromHash();
-
-      // Guard unsaved changes when browser back/forward or hash changes
-      if (currentRoute === 'builder' && targetRoute !== 'builder' && hasUnsavedChanges()) {
-        const discard = await showConfirmDialog({
-          title: 'Discard Unsaved Changes?',
-          message: 'You have unsaved changes in this form. If you leave now, your changes will be discarded. Do you wish to leave?',
-          confirmText: 'Discard Changes',
-          isDanger: true
-        });
-        if (!discard) {
-          const formId = state.getState().selectedFormId;
-          window.location.hash = formId ? `#builder?id=${formId}` : '#builder';
-          return;
-        }
-      }
-
-      renderView(targetRoute);
+    window.addEventListener('hashchange', () => navigateTo(window.location.hash));
+    navigateTo(window.location.hash);
+    // Intercept internal navigation before the browser changes the URL.
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigateTo(link.getAttribute('href'));
     });
-
-    // Handle Initial Route
-    const initialRoute = getRouteFromHash();
-    renderView(initialRoute);
 
     // 5. Mobile Drawer Listeners
     const { sidebar, sidebarToggle, sidebarBackdrop } = getSidebarElements();
@@ -427,9 +378,9 @@ if (typeof document !== 'undefined') {
       });
 
       if (confirmed) {
-        storage.clearAllData();
+        const cleared = storage.clearAllData();
         state.initState();
-        showToast('Storage Cleared', 'All local workspace data has been deleted.', 'warning');
+        showToast(cleared ? 'Storage Cleared' : 'Reset Failed', cleared ? 'All local workspace data has been deleted.' : 'Some data could not be removed.', cleared ? 'warning' : 'error');
       }
     });
 

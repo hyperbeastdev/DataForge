@@ -503,7 +503,6 @@ export function initFormsList() {
       e.preventDefault();
       const formId = fillBtn.dataset.formId;
       if (formId) {
-        state.setState({ selectedFormId: formId }, 'SELECT_FORM');
         navigateTo(`fill?id=${formId}`);
       }
       return;
@@ -515,7 +514,6 @@ export function initFormsList() {
       e.preventDefault();
       const formId = editBtn.dataset.formId;
       if (formId) {
-        state.setState({ selectedFormId: formId }, 'SELECT_FORM');
         navigateTo(`builder?id=${formId}`);
       }
       return;
@@ -527,7 +525,6 @@ export function initFormsList() {
       e.preventDefault();
       const formId = respBtn.dataset.formId;
       if (formId) {
-        state.setState({ selectedFormId: formId }, 'SELECT_FORM');
         navigateTo(`responses?id=${formId}`);
       }
       return;
