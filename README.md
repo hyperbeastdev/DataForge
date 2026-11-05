@@ -8,6 +8,8 @@ DataForge's current direction is a non-AI form creation, collection, response ma
 2. [Repository audit, implementation findings, decisions, and next steps](docs/audit-2026-11-05.md).
 3. [Historical-document notice](docs/history/README.md), only when tracing earlier decisions or course constraints.
 
+Repository: [hyperbeastdev/DataForge](https://github.com/hyperbeastdev/DataForge) (private). Read the [branching, review, security, and future deployment workflow](docs/git-workflow.md) before contributing.
+
 [Searchable blueprint extraction](docs/source/blueprint-v2-extracted.txt) is a mechanical reading aid: tables are flattened and formatting is omitted. The Word original controls if extraction loses meaning. Edit the original and regenerate the extraction together; do not maintain competing specifications.
 
 ## Authority and constraints
@@ -43,4 +45,4 @@ To recover the original Word document alone:
 git show 'checkpoint/pre-blueprint-v2-cleanup-2026-11-05:Documents/DataForge_Project_Blueprint_Rich_Design (1).docx' > /tmp/dataforge-blueprint-v1.docx
 ```
 
-This is a local checkpoint; no remote backup or GitHub publication has been performed. Browser-local user data is outside Git and is not captured by this checkpoint. Export it through the existing Settings backup before any future storage migration.
+The repository and recovery tag are backed up to the private GitHub remote. The earlier audit records the state before GitHub setup. Browser-local user data is outside Git and is not captured by this checkpoint. Export it through the existing Settings backup before any future storage migration.
