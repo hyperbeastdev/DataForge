@@ -41,3 +41,5 @@ jobs:
         run: node --test scripts/validate.test.mjs
       - name: Foundation reliability regression tests
         run: node --experimental-default-type=module --test tests/foundation.test.mjs
+      - name: Design foundation contracts
+        run: node --test tests/design-system.test.mjs
