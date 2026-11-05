@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-direction="tidal" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>DataForge — design study</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="study.css">
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#workspace">Skip to design study</a>
+  <header class="review-bar">
+    <a href="index.html">← Design review</a>
+    <span class="review-note">Isolated concept · fictional content · nothing saved or sent</span>
+    <div class="review-controls">
+      <label>Direction <select id="direction"><option value="tidal">A · Tidal Index</option><option value="fieldbook">B · Fieldbook</option></select></label>
+      <label>Theme <select id="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    </div>
+  </header>
+  <nav class="study-views" aria-label="Design study screens">
+    <a data-view="builder" href="?view=builder">Builder</a>
+    <a data-view="respondent" href="?view=respondent">Respondent concept</a>
+    <a data-view="responses" href="?view=responses">Response workspace concept</a>
+  </nav>
+  <div id="study"></div>
+  <p class="study-status" id="study-status" role="status">Preview controls affect this illustration only.</p>
+</body>
+</html>
