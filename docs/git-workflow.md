@@ -45,7 +45,7 @@ The active repository ruleset [Protect release branches](https://github.com/hype
 - Review conversations must be resolved; stale approvals dismissed.
 - No bypass actors; the authenticated owner cannot bypass the ruleset.
 - Zero required approvals, deliberately practical for a solo owner who cannot approve their own PR. This enforces the PR route, not independent peer review. Add one required independent approval when another maintainer is available.
-- No required status checks until real checks exist. There is no fabricated CI requirement.
+- The tooling workflow introduces the real check `Repository validation`. Enable it as a required, up-to-date check on these branches only after observing a successful Actions run. The setup handoff records the live ruleset verification; workflow code and this document do not themselves configure repository settings.
 
 `develop` follows the documented PR policy but has no server-enforced protection in this initial setup. Rules do not restrict the source branch of a PR: the owner must verify `develop` → `staging` and `staging` → `main` when reviewing promotions. Add real promotion-source validation later if stronger enforcement is desired. Recovery tags are retained; never move them. A separate tag ruleset is not configured.
 
@@ -65,15 +65,36 @@ gitleaks git --redact --no-banner --log-opts='--all' .
 
 Never commit environment files, service-role keys, API credentials, database passwords, challenge secrets, response exports, real respondent datasets, or private deployment configuration. Ordinary DOCX archives need extracted-content inspection as well as text/Git scanning. If a real secret is discovered, stop publication, revoke/rotate it, and plan targeted history remediation; deleting the latest copy alone is insufficient. Do not rewrite checkpoints casually.
 
-## Recommended first GitHub Actions validation
+## GitHub Actions validation
 
-**Recommendation only: no workflow is installed, no Actions run is claimed, and no automated test suite exists.** Add a small `validate` workflow in a separate authorized tooling PR, without introducing frontend dependencies:
+`.github/workflows/validate.yml` runs on every PR targeting `develop`, `staging`, or `main`, and every push to those branches, without path filters that could leave a required check pending. The single stable job/check name is **`Repository validation`** in workflow `Validate`. All steps must succeed. It uses a five-minute timeout, superseded-run cancellation, read-only contents permission, no application secrets, and checkout with credential persistence disabled. Official checkout/setup-node Actions are pinned to verified release commit SHAs, Node is pinned to 22.22.3, and dependency caching/install is disabled. It does not deploy or connect services.
 
-1. Trigger on PRs targeting `develop`, `staging`, or `main`, and pushes to those branches. Use read-only `contents` permission, no secrets, and cancel superseded runs for the same ref. Do not use `pull_request_target` to execute PR code with elevated credentials.
-2. Use a supported pinned Node release. The existing modules can be syntax-checked without executing them using `node --experimental-default-type=module --check <file>`; apply it to every tracked `main/js/*.js`. This command was verified locally with Node 22.22.3 during setup. Pin third-party Actions to reviewed full commit SHAs when implementing the workflow.
-3. Check tracked local HTML/CSS/JS asset references with a small dependency-free script. Ignore external URLs, anchors, and embedded data; validate actual local paths. Run `git diff --check` over the PR change range and reject tracked environment/key/OS files. These are validation checks, not behavioral tests.
-4. Add a real browser smoke flow later: create → edit → save → fill → reload with isolated storage. Then add regression tests for the audit's persistence acknowledgement and validation defects. Never fabricate successful tests for these currently known bugs.
-5. Once the validation job has actually run successfully, add its exact observed check name to the release-branch ruleset and require the PR branch to be up to date. Retain manual responsive/accessibility review; static validation cannot establish product correctness or release readiness.
+The dependency-free runner is `scripts/validate.mjs`:
+
+| Check | Scope |
+| --- | --- |
+| `syntax` | Every Git-tracked `.js`, `.mjs`, and `.cjs` file, including tooling. Node parses without executing application modules. |
+| `assets` | Static `src`/`href`/`poster` HTML attributes, CSS `url()`/quoted `@import`, static ES module imports/re-exports, and literal dynamic imports beneath `main/`. Resolve relative and site-root paths, query/fragment suffixes, and percent encoding; targets must be files tracked by Git inside `main/`. External/scheme/data URLs and hash routes are ignored. |
+| `whitespace` | Git whitespace errors on changed lines over the entire PR merge-base-to-head range; pushes use before-to-after, with an empty-tree baseline for new branches. Full checkout history makes range selection reproducible. Local invocation compares the working/index state with the merge base of `origin/develop` and HEAD. |
+| `prohibited` | All currently tracked paths: environment/credential/key files, OS metadata, local tooling/deployment directories, logs, and local databases. It never scans or uploads untracked local secrets. Historical checkpoint contents are retained. |
+
+Stage intended new tooling files before local validation because the runner uses `git ls-files`. Then run from the repository root:
+
+```sh
+node scripts/validate.mjs syntax
+node scripts/validate.mjs assets
+node scripts/validate.mjs whitespace
+node scripts/validate.mjs prohibited
+node --test scripts/validate.test.mjs
+```
+
+Five validator regression tests exercise positive and negative cases: syntax failure without module execution; prohibited names/case/nesting; HTML/CSS/module references; missing/untracked/escaping/malformed paths; and whitespace introduced before the latest PR commit plus push/new-branch ranges. Fixture repositories/data are temporary and synthetic. These are tests of the tooling, not the application.
+
+The asset scanner intentionally handles the site's current static conventions rather than implementing a complete HTML/CSS/JavaScript parser. Computed/runtime URLs, generated markup, `srcset`, inline JavaScript syntax, route fragments, external availability, and browser behavior need separate checks. Prohibited filenames are not content secret scanning: keep staged-diff review and Gitleaks history scanning. CI changes themselves require review because a PR can modify its validator.
+
+After the first successful real PR run, bind the exact observed check name to GitHub Actions' integration ID in the existing release ruleset and require up-to-date branches. Preserve PR requirements, no bypass actors, no deletion/force pushes, and the solo-owner approval policy. If a promotion PR is behind its target, use a normal merge of target history into the source branch and rerun checks; never force-push or bypass the rule. Keep the persistent branch ancestry, even if synchronization merge commits make their tips differ.
+
+Still needed: application regression tests for the audit's persistence/validation defects, browser create → edit → save → fill → reload smoke coverage, and manual responsive, keyboard, screen-reader, theme, and failure-state QA. Repository validation is not a production-readiness certificate.
 
 ## Future deployment boundaries
 
