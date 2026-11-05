@@ -47,3 +47,7 @@ Still untested: Safari/Firefox, real touch devices/virtual keyboards, assistive 
 ## Preservation and merge policy
 
 Branch from develop; PR into develop only; no promotion or merge in this phase. PR #7 remains independent. The studies do not include its source changes, so any later production redesign must start from a develop containing the reviewed reliability changes, retain its tests and rerun them. Never copy prototype routing or synthetic responses into the working app.
+
+## Refinement 02
+
+A is now provisionally selected. Review [refinement.html](refinement.html) and [the refinement handoff](../../docs/design/tidal-refinement.md). `tidal-refinement.js/css` apply only to A; the original captures remain available. There are 36 new `r2-*` captures and 90 new geometry observations. The earlier note that the inspector only illustrates question 03 applies to the first study: the refined A inspector now follows selection. Preview mode uses temporary native inputs, pauses editing, and restores draft labels on return. No data is persisted.

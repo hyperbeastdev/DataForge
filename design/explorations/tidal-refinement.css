@@ -1,0 +1,43 @@
+/* Refinement 02: only the provisional Tidal direction. */
+[data-direction="tidal"] { --sans:'Avenir Next','Segoe UI',sans-serif; --radius:4px; }
+[data-direction="tidal"] .owner-main { padding-top:0; }
+[data-direction="tidal"] .page-heading { padding:24px 0 18px; }
+[data-direction="tidal"] h1 { font-size:29px; font-weight:600; letter-spacing:-.045em; }
+[data-direction="tidal"] .page-heading .muted { margin-top:6px; font-family:var(--mono); font-size:12px; }
+[data-direction="tidal"] .form-nav { margin-bottom:18px; }
+[data-direction="tidal"] .canvas-heading { padding:18px 24px; }
+[data-direction="tidal"] .form-identity { margin-bottom:10px; }
+[data-direction="tidal"] .canvas-heading p { margin-bottom:8px; max-width:55ch; }
+[data-direction="tidal"] .builder-grid { gap:20px; grid-template-columns:190px minmax(280px,1fr) 260px; }
+[data-direction="tidal"] .brand { letter-spacing:-1.1px; }
+[data-direction="tidal"] .mark { border-bottom:2px solid var(--accent); padding-bottom:3px; height:31px; }
+[data-direction="tidal"] .outline-note { display:none; }
+[data-direction="tidal"] .question { padding:20px 24px; }
+[data-direction="tidal"] .question.chosen { padding-left:21px; }
+.question-select { padding:0; border:0; background:transparent; text-align:left; font-weight:600; min-height:44px; line-height:1.45; overflow-wrap:anywhere; }
+.question-select:disabled { background:transparent; color:var(--ink); cursor:default; }
+[data-direction="tidal"] .question-head { align-items:center; margin-bottom:6px; }
+[data-direction="tidal"] .question-head h3 { min-width:0; }
+.question-help { margin:0 0 12px 28px; }
+.editor-mode { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 20px; border-bottom:1px solid var(--line); font-size:12px; color:var(--accent); }
+.editing-note { font-size:12px!important; padding-top:8px; border-top:1px solid var(--line); }
+.kind-summary { font-family:var(--mono); color:var(--accent); font-size:12px; padding:12px 0; }
+[data-direction="tidal"] .inspector textarea { width:100%; font-size:15px; resize:vertical; }
+.draft-warning { border-left:3px solid var(--danger); background:var(--surface); padding:16px; margin-bottom:18px; color:var(--danger); font-size:14px; }
+.preview-mode .chosen { background:transparent!important; border-left-color:transparent!important; }
+.preview-mode .answer-placeholder,.preview-mode .choice-preview { border:0; padding:0; background:transparent; }
+.preview-mode input,.preview-mode textarea,.preview-mode select { width:100%; font-size:16px; }
+[data-direction="tidal"] .respondent-nav { height:76px; }
+[data-direction="tidal"] .respondent-layout { gap:64px; padding:40px 0; }
+[data-direction="tidal"] .invitation { padding-top:12px; }
+[data-direction="tidal"] .invitation h1 { font-size:42px; max-width:12ch; }
+[data-direction="tidal"] .organiser { margin:24px 0 16px; }
+[data-direction="tidal"] .respondent-sheet { border:1px solid var(--line); border-top:3px solid var(--accent); }
+[data-direction="tidal"] .response-detail h2 { overflow-wrap:anywhere; }
+[data-direction="tidal"] table { white-space:normal; }
+[data-direction="tidal"] td { min-width:100px; vertical-align:top; padding-top:18px; }
+[data-direction="tidal"] td:nth-child(2) { min-width:150px; max-width:220px; overflow-wrap:anywhere; }
+[data-direction="tidal"] .response-grid { grid-template-columns:minmax(0,1fr) 320px; }
+@media(max-width:1199px){[data-direction="tidal"] .builder-grid{grid-template-columns:160px minmax(0,1fr)}[data-direction="tidal"] .response-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:899px){[data-direction="tidal"] .builder-grid{display:block}[data-direction="tidal"] .respondent-layout{gap:28px}.editor-mode{padding:8px 16px;flex-wrap:wrap}}
+@media(max-width:599px){[data-direction="tidal"] h1{font-size:25px}[data-direction="tidal"] .page-heading{padding:18px 0 12px;gap:12px}[data-direction="tidal"] .draft-state{width:auto;margin:0 auto 0 0}[data-direction="tidal"] .heading-actions>.button{flex:0 1 auto}[data-direction="tidal"] .form-nav{margin-bottom:12px}[data-direction="tidal"] .canvas-heading{padding:16px}[data-direction="tidal"] .question{padding:16px}[data-direction="tidal"] .question.chosen{padding-left:13px}[data-direction="tidal"] .question-head{gap:8px}[data-direction="tidal"] .question-type{display:none}[data-direction="tidal"] .respondent-layout{padding:24px 0}[data-direction="tidal"] .invitation h1{font-size:34px;max-width:none}[data-direction="tidal"] .intro{margin-top:12px}[data-direction="tidal"] .invitation{padding-bottom:20px}.question-help{margin-left:0}.review-controls{flex-wrap:wrap}.editor-mode{gap:0}.editor-mode .button{padding-left:0}.review-bar{flex-wrap:wrap}}
