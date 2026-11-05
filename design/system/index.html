@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" class="df-system" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>DataForge · Tidal component reference</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<link rel="stylesheet" href="showcase.css">
+<script src="showcase.js" type="module">
+</script>
+</head>
+<body>
+<a class="demo-skip" href="#content">Skip to components</a>
+<main class="showcase" id="content" tabindex="-1">
+<header class="showcase-header">
+<div>
+<span class="df-badge">DataForge / Tidal Index / foundation 1</span>
+<h1>A system for careful work.</h1>
+<p>Isolated component reference. Fictional examples; nothing is saved, submitted or connected to a backend.</p>
+</div>
+<label class="df-field">Theme<select class="df-input" id="theme">
+<option value="system">System</option>
+<option value="light">Light</option>
+<option value="dark">Dark</option>
+</select>
+</label>
+</header>
+<nav class="showcase-nav" aria-label="Component sections">
+<a href="#primitives">Primitives</a>
+<a href="#controls">Controls</a>
+<a href="#feedback">Feedback</a>
+<a href="#editing">Editing &amp; preview</a>
+<a href="#tables">Tables</a>
+<a href="#overlays">Overlays</a>
+</nav>
+<section class="demo-section" id="primitives">
+<h2>01 / Type, surfaces and actions</h2>
+<p>One title, legible labels, restrained metadata. <span class="df-help">Secondary text stays readable.</span> <code>DF–0048</code>
+</p>
+<div class="demo-grid">
+<div class="df-panel">
+<h3>Work surface</h3>
+<p>Dividers organize content. Elevation is reserved for overlays.</p>
+<span class="df-badge">Draft · unsaved</span>
+</div>
+<div class="demo-stack">
+<div class="token-swatch" style="background:var(--df-selected)">Selected surface / teal edge</div>
+<div class="demo-row">
+<button class="df-button df-button--primary" id="primary-demo">Primary action</button>
+<button class="df-button">Secondary example</button>
+<button class="df-button df-button--quiet">Quiet example</button>
+<button class="df-button df-button--danger" id="open-delete">Delete example</button>
+<button class="df-button" disabled>Unavailable</button>
+<button class="df-button" disabled aria-busy="true">Saving… example</button>
+<button class="df-button df-button--icon" aria-label="Add example question">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+<path d="M10 3v14M3 10h14"/>
+</svg>
+</button>
+</div>
+</div>
+</div>
+</section>
+<section class="demo-section" id="controls">
+<h2>02 / Form controls</h2>
+<p>All eight existing field types, using native controls. This reference demonstrates presentation, not new schema rules.</p>
+<form id="control-form" novalidate>
+<div class="demo-grid">
+<label class="df-field">
+<span class="df-label">Short text</span>
+<input class="df-input" value="Ananya Krishnamurthy–Fernandes" autocomplete="off">
+<span class="df-help">Long names remain editable.</span>
+</label>
+<div class="df-field">
+<label class="df-label" for="email">Email address · required</label>
+<input class="df-input" id="email" type="email" required aria-describedby="email-help email-error" autocomplete="off">
+<p class="df-help" id="email-help">Used here only to demonstrate error recovery.</p>
+<p class="df-error" id="email-error" hidden>Enter an email address such as name@example.com.</p>
+</div>
+<label class="df-field">
+<span class="df-label">Number</span>
+<input class="df-input" type="number" min="0" max="10" step="0.5" value="1.5">
+</label>
+<label class="df-field">
+<span class="df-label">Date</span>
+<input class="df-input" type="date" value="2026-11-14">
+</label>
+<label class="df-field">
+<span class="df-label">Long text</span>
+<textarea class="df-input" rows="3">Please confirm the step-free meeting point and provide the route instructions before the session.</textarea>
+</label>
+<label class="df-field">
+<span class="df-label">Dropdown</span>
+<select class="df-input">
+<option>Morning · 09:00–12:00, including safety briefing</option>
+<option>Afternoon · 13:00–16:00</option>
+</select>
+</label>
+<fieldset class="df-field">
+<legend>Single choice</legend>
+<label class="df-choice">
+<input type="radio" name="session" checked>Morning session</label>
+<label class="df-choice">
+<input type="radio" name="session">Afternoon session</label>
+</fieldset>
+<fieldset class="df-field">
+<legend>Rating · 1 to 5</legend>
+<div class="demo-rating">
+<label class="df-choice">
+<input type="radio" name="rating" value="1">1</label>
+<label class="df-choice">
+<input type="radio" name="rating" value="2">2</label>
+<label class="df-choice">
+<input type="radio" name="rating" value="3">3</label>
+<label class="df-choice">
+<input type="radio" name="rating" value="4">4</label>
+<label class="df-choice">
+<input type="radio" name="rating" value="5">5</label>
+</div>
+<p class="df-help">Native radio keyboard interaction; visible numeric scale.</p>
+</fieldset>
+<label class="df-field">Read-only<input class="df-input" readonly value="DF–0048">
+</label>
+<label class="df-field">Disabled<input class="df-input" disabled value="Unavailable example">
+</label>
+<label class="df-choice">
+<input type="checkbox" checked>Required-answer toggle example</label>
+</div>
+<p>
+<button class="df-button df-button--primary" type="submit">Check email example</button>
+</p>
+</form>
+</section>
+<section class="demo-section" id="feedback">
+<h2>03 / Honest feedback</h2>
+<div class="demo-grid">
+<div class="demo-stack">
+<div class="df-alert df-alert--danger">
+<strong>Save failed · illustration</strong>
+<p>Your draft remains available. A real retry must wait for a storage acknowledgement before showing success.</p>
+</div>
+<div class="df-alert df-alert--warning">
+<strong>Unsaved changes</strong>
+<p>Confirm before discarding the current draft.</p>
+</div>
+<div class="df-alert df-alert--success">
+<strong>Success appearance · illustration only</strong>
+<p>No persistence operation has occurred in this reference.</p>
+</div>
+</div>
+<div class="demo-stack">
+<div class="df-alert">
+<strong>Information</strong>
+<p>This component reference is separate from your working forms.</p>
+</div>
+<label class="df-field">Dataset state example<select class="df-input" id="state">
+<option value="empty">Empty</option>
+<option value="loading">Loading</option>
+<option value="error">Load failure</option>
+<option value="denied">Permission denied</option>
+<option value="closed">Closed form</option>
+<option value="invalid">Invalid schema</option>
+</select>
+</label>
+<div class="df-panel" id="state-example" role="status">
+</div>
+</div>
+</div>
+</section>
+<section class="demo-section" id="editing">
+<h2>04 / Selection and mode boundary</h2>
+<p>A temporary interaction contract, not the production builder. Select either question; edit its label; try preview. Draft edits survive the mode switch.</p>
+<div class="demo-row">
+<button class="df-button" id="mode" aria-pressed="false">Enter preview</button>
+<span class="df-badge" id="mode-label">Editing · temporary draft</span>
+</div>
+<div class="demo-editor">
+<div class="df-panel" id="outline" aria-label="Example question outline">
+<button class="df-selection" data-select="0" aria-pressed="true">01 / Your name</button>
+<button class="df-selection" data-select="1" aria-pressed="false">02 / Access requirements</button>
+</div>
+<div class="df-panel">
+<div id="editor" class="demo-stack">
+<label class="df-field">Selected question label<textarea class="df-input" id="question-label" aria-describedby="question-error">
+</textarea>
+</label>
+<p class="df-error" id="question-error" hidden>A question needs a label.</p>
+<p class="df-help" id="selection-note">
+</p>
+</div>
+<div class="demo-preview demo-stack" id="preview" hidden>
+</div>
+</div>
+</div>
+</section>
+<section class="demo-section" id="tables">
+<h2>05 / Variable-column records</h2>
+<p>Fictional data. The table scrolls inside its labelled region; surrounding controls and the page reflow.</p>
+<div class="demo-row">
+<label class="df-field">Columns<select class="df-input" id="column-count">
+<option value="3">3 columns</option>
+<option value="8">8 columns</option>
+<option value="20">20 columns</option>
+</select>
+</label>
+<button class="df-button" disabled>Export · not connected</button>
+</div>
+<div class="df-table-region" tabindex="0" role="region" aria-label="Fictional response table, horizontally scrollable">
+<table class="df-table" id="records">
+</table>
+</div>
+</section>
+<section class="demo-section" id="overlays">
+<h2>06 / Confirmation and disclosure</h2>
+<div class="demo-row">
+<button class="df-button" id="open-dialog">Open discard confirmation</button>
+<details>
+<summary>Recovery guidance</summary>
+<p>Existing JSON backup remains available in the working application. No recovery or deletion is performed here.</p>
+</details>
+</div>
+<dialog class="df-dialog" id="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+<h2 id="dialog-title">Discard example changes?</h2>
+<p id="dialog-description">This is a modal interaction demonstration. Your working application data is unaffected.</p>
+<form method="dialog" class="demo-row">
+<button class="df-button" value="cancel" autofocus>Keep editing</button>
+<button class="df-button df-button--danger" value="discard">Confirm example</button>
+</form>
+</dialog>
+</section>
+<p id="demo-status" role="status">Component examples ready. Nothing saved or sent.</p>
+</main>
+</body>
+</html>

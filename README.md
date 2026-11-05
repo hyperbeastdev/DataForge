@@ -28,7 +28,7 @@ From this directory, use `python3 -m http.server 8765 --bind 127.0.0.1 --directo
 - `main/js/`: nine vanilla JavaScript modules.
 - `main/css/`: tokens, base styles, components, landing, and page styles.
 
-Data stays in that browser's localStorage, scoped to the origin. Opening another origin, profile, or device does not share forms or records. There is no authentication, publish service, cloud database, or CSV/XLSX import/export. Responses, insights, and template-gallery pages are placeholders. JSON backup exists in Settings. There is no package manager, application build step, or application behavior test suite. GitHub Actions runs dependency-free repository validation and tests of the validator; see the [workflow guide](docs/git-workflow.md).
+Data stays in that browser's localStorage, scoped to the origin. Opening another origin, profile, or device does not share forms or records. There is no authentication, publish service, cloud database, or CSV/XLSX import/export. Responses, insights, and template-gallery pages are placeholders. JSON backup exists in Settings. There is no package manager or application build step. GitHub Actions runs dependency-free repository validation, validator tests and the merged Foundation Reliability regressions; see the [workflow guide](docs/git-workflow.md).
 
 ## Recovery
 
@@ -46,3 +46,7 @@ git show 'checkpoint/pre-blueprint-v2-cleanup-2026-11-05:Documents/DataForge_Pro
 ```
 
 The repository and recovery tag are backed up to the private GitHub remote. The earlier audit records the state before GitHub setup. Browser-local user data is outside Git and is not captured by this checkpoint. Export it through the existing Settings backup before any future storage migration.
+
+## Design foundation
+
+Tidal Index Refinement 02 is the approved visual foundation. The single maintained [design-system specification](docs/design/system.md) and [isolated component reference](design/system/README.md) define this milestone. Individual components still need production validation; the working screens do not import the new CSS. The [explicit review skill](docs/design/skills.md) is a pinned manual adaptation without hooks or executable dependencies.

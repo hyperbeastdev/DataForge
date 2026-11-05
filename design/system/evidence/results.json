@@ -1,0 +1,598 @@
+{
+  "date": "2026-11-06",
+  "engine": "Chromium",
+  "geometry": [
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "columns": 3,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "columns": 8,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "columns": 20,
+      "overflow": false,
+      "tableScroll": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "system follows dark",
+      "passed": true
+    },
+    {
+      "name": "explicit theme wins",
+      "passed": true
+    },
+    {
+      "name": "light skip link",
+      "passed": true
+    },
+    {
+      "name": "light skip target",
+      "passed": true
+    },
+    {
+      "name": "light invalid email focus and association",
+      "passed": true
+    },
+    {
+      "name": "light input retained",
+      "passed": true
+    },
+    {
+      "name": "light correction clears error",
+      "passed": true
+    },
+    {
+      "name": "light radio arrows",
+      "passed": true
+    },
+    {
+      "name": "light safe synchronized text",
+      "passed": true
+    },
+    {
+      "name": "light preview isolates editing",
+      "passed": true
+    },
+    {
+      "name": "light draft survives preview",
+      "passed": true
+    },
+    {
+      "name": "light first invalid question restored",
+      "passed": true
+    },
+    {
+      "name": "light state empty",
+      "passed": true
+    },
+    {
+      "name": "light state loading",
+      "passed": true
+    },
+    {
+      "name": "light state error",
+      "passed": true
+    },
+    {
+      "name": "light state denied",
+      "passed": true
+    },
+    {
+      "name": "light state closed",
+      "passed": true
+    },
+    {
+      "name": "light state invalid",
+      "passed": true
+    },
+    {
+      "name": "light dialog safe initial focus",
+      "passed": true
+    },
+    {
+      "name": "light dialog focus contained",
+      "passed": true
+    },
+    {
+      "name": "light escape returns focus",
+      "passed": true
+    },
+    {
+      "name": "light opaque focus token",
+      "passed": true
+    },
+    {
+      "name": "light 200 percent text reflow",
+      "passed": true
+    },
+    {
+      "name": "light forced colors and reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light storage untouched",
+      "passed": true
+    },
+    {
+      "name": "dark skip link",
+      "passed": true
+    },
+    {
+      "name": "dark skip target",
+      "passed": true
+    },
+    {
+      "name": "dark invalid email focus and association",
+      "passed": true
+    },
+    {
+      "name": "dark input retained",
+      "passed": true
+    },
+    {
+      "name": "dark correction clears error",
+      "passed": true
+    },
+    {
+      "name": "dark radio arrows",
+      "passed": true
+    },
+    {
+      "name": "dark safe synchronized text",
+      "passed": true
+    },
+    {
+      "name": "dark preview isolates editing",
+      "passed": true
+    },
+    {
+      "name": "dark draft survives preview",
+      "passed": true
+    },
+    {
+      "name": "dark first invalid question restored",
+      "passed": true
+    },
+    {
+      "name": "dark state empty",
+      "passed": true
+    },
+    {
+      "name": "dark state loading",
+      "passed": true
+    },
+    {
+      "name": "dark state error",
+      "passed": true
+    },
+    {
+      "name": "dark state denied",
+      "passed": true
+    },
+    {
+      "name": "dark state closed",
+      "passed": true
+    },
+    {
+      "name": "dark state invalid",
+      "passed": true
+    },
+    {
+      "name": "dark dialog safe initial focus",
+      "passed": true
+    },
+    {
+      "name": "dark dialog focus contained",
+      "passed": true
+    },
+    {
+      "name": "dark escape returns focus",
+      "passed": true
+    },
+    {
+      "name": "dark opaque focus token",
+      "passed": true
+    },
+    {
+      "name": "dark 200 percent text reflow",
+      "passed": true
+    },
+    {
+      "name": "dark forced colors and reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark storage untouched",
+      "passed": true
+    },
+    {
+      "name": "no geometry overflow",
+      "passed": true
+    },
+    {
+      "name": "no page errors",
+      "passed": true
+    },
+    {
+      "name": "no external requests",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "scope": "Isolated component reference; 200% root text scaling and 320px reflow, not native browser zoom or screen-reader certification"
+}
