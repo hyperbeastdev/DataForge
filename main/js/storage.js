@@ -1,0 +1,388 @@
+/**
+ * DataForge Storage Layer
+ * 
+ * Centralized, safe localStorage persistence.
+ * Uses namespaced keys to prevent conflicts with other applications on the same origin.
+ * Every operation safely serializes and parses JSON with robust error handling,
+ * guaranteeing that missing, corrupt, or quota-exceeded storage never crashes the app.
+ */
+
+// Storage keys
+export const STORAGE_KEYS = {
+  FORMS: 'dataforge_forms',
+  RECORDS: 'dataforge_records',
+  SETTINGS: 'dataforge_settings'
+};
+
+// Default initial settings
+export const DEFAULT_SETTINGS = {
+  theme: 'light',
+  recordsPerPage: 10,
+  autoSaveDelayMs: 400,
+  installedVersion: '1.0.0'
+};
+
+/**
+ * Safe accessor for the browser's localStorage or test environment storage.
+ * @returns {Storage|null}
+ */
+function getStorage() {
+  if (typeof window !== 'undefined' && window.localStorage) return window.localStorage;
+  if (typeof localStorage !== 'undefined') return localStorage;
+  return null;
+}
+
+/**
+ * Check if localStorage is supported and accessible in the current browser.
+ * @returns {boolean}
+ */
+export function isStorageAvailable() {
+  try {
+    const s = getStorage();
+    if (!s) return false;
+    const testKey = '__dataforge_test__';
+    s.setItem(testKey, 'ok');
+    s.removeItem(testKey);
+    return true;
+  } catch (err) {
+    console.warn('DataForge: localStorage is not available or access is restricted.', err);
+    return false;
+  }
+}
+
+/**
+ * Safely parse JSON with fallback.
+ * @template T
+ * @param {string|null} raw
+ * @param {T} fallback
+ * @returns {T}
+ */
+function safeParse(raw, fallback) {
+  if (!raw) return fallback;
+  try {
+    return JSON.parse(raw);
+  } catch (err) {
+    console.error('DataForge: JSON parsing error, returning fallback default.', err);
+    return fallback;
+  }
+}
+
+/**
+ * Safely serialize and write to localStorage.
+ * @param {string} key
+ * @param {any} value
+ * @returns {boolean} Success indicator
+ */
+function safeSet(key, value) {
+  if (!isStorageAvailable()) return false;
+  try {
+    const s = getStorage();
+    if (!s) return false;
+    const serialized = JSON.stringify(value);
+    s.setItem(key, serialized);
+    return true;
+  } catch (err) {
+    console.error(`DataForge: Failed to write to localStorage for key "${key}".`, err);
+    return false;
+  }
+}
+
+/* ==========================================================================
+   FORMS API
+   ========================================================================== */
+
+/**
+ * Retrieve all saved forms.
+ * @returns {Array<Object>} List of form schemas
+ */
+export function getForms() {
+  if (!isStorageAvailable()) return [];
+  const s = getStorage();
+  if (!s) return [];
+  const raw = s.getItem(STORAGE_KEYS.FORMS);
+  const parsed = safeParse(raw, []);
+  return Array.isArray(parsed) ? parsed : [];
+}
+
+/**
+ * Save the entire list of forms.
+ * @param {Array<Object>} forms
+ * @returns {boolean}
+ */
+export function saveForms(forms) {
+  if (!Array.isArray(forms)) {
+    console.warn('DataForge: saveForms expects an array.');
+    return false;
+  }
+  return safeSet(STORAGE_KEYS.FORMS, forms);
+}
+
+/**
+ * Find a specific form by ID.
+ * @param {string} formId
+ * @returns {Object|null}
+ */
+export function getFormById(formId) {
+  if (!formId) return null;
+  const forms = getForms();
+  return forms.find(f => f && f.id === formId) || null;
+}
+
+/**
+ * Save or update a single form.
+ * @param {Object} form
+ * @returns {boolean}
+ */
+export function saveForm(form) {
+  if (!form || !form.id) {
+    console.warn('DataForge: Cannot save a form without an id.');
+    return false;
+  }
+  const forms = getForms();
+  const existingIdx = forms.findIndex(f => f.id === form.id);
+  const now = new Date().toISOString();
+  
+  const formToSave = {
+    ...form,
+    updatedAt: form.updatedAt || now,
+    createdAt: (existingIdx >= 0 && forms[existingIdx].createdAt) || form.createdAt || now
+  };
+
+  if (existingIdx >= 0) {
+    forms[existingIdx] = formToSave;
+  } else {
+    forms.push(formToSave);
+  }
+
+  return saveForms(forms);
+}
+
+/**
+ * Delete a form and optionally its associated records.
+ * @param {string} formId
+ * @param {boolean} [deleteAssociatedRecords=true]
+ * @returns {boolean}
+ */
+export function deleteForm(formId, deleteAssociatedRecords = true) {
+  if (!formId) return false;
+  const forms = getForms();
+  const updatedForms = forms.filter(f => f && f.id !== formId);
+  const formDeleted = saveForms(updatedForms);
+
+  if (deleteAssociatedRecords) {
+    deleteRecordsForForm(formId);
+  }
+
+  return formDeleted;
+}
+
+/* ==========================================================================
+   RECORDS API
+   Records are stored as a map: { [formId]: [record1, record2, ...] }
+   ========================================================================== */
+
+/**
+ * Retrieve all records grouped by form ID.
+ * @returns {Record<string, Array<Object>>}
+ */
+export function getAllRecordsMap() {
+  if (!isStorageAvailable()) return {};
+  const s = getStorage();
+  if (!s) return {};
+  const raw = s.getItem(STORAGE_KEYS.RECORDS);
+  const parsed = safeParse(raw, {});
+  return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
+}
+
+/**
+ * Save records map.
+ * @param {Record<string, Array<Object>>} recordsMap
+ * @returns {boolean}
+ */
+export function saveAllRecordsMap(recordsMap) {
+  if (!recordsMap || typeof recordsMap !== 'object') return false;
+  return safeSet(STORAGE_KEYS.RECORDS, recordsMap);
+}
+
+/**
+ * Retrieve all records for a specific form.
+ * @param {string} formId
+ * @returns {Array<Object>}
+ */
+export function getRecords(formId) {
+  if (!formId) return [];
+  const map = getAllRecordsMap();
+  const records = map[formId];
+  return Array.isArray(records) ? records : [];
+}
+
+/**
+ * Save records for a specific form.
+ * @param {string} formId
+ * @param {Array<Object>} records
+ * @returns {boolean}
+ */
+export function saveRecords(formId, records) {
+  if (!formId || !Array.isArray(records)) return false;
+  const map = getAllRecordsMap();
+  map[formId] = records;
+  return saveAllRecordsMap(map);
+}
+
+/**
+ * Add a new record to a form.
+ * @param {string} formId
+ * @param {Object} recordData - Values keyed by field ID
+ * @param {Object} [fieldMeta=null] - Optional snapshot of field definitions at time of submission
+ * @returns {Object|null} The created record
+ */
+export function addRecord(formId, recordData, fieldMeta = null) {
+  if (!formId || !recordData) return null;
+  const records = getRecords(formId);
+  const now = new Date().toISOString();
+  const newRecord = {
+    id: 'rec_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 5),
+    formId,
+    createdAt: now,
+    updatedAt: now,
+    data: { ...recordData }
+  };
+  if (fieldMeta && typeof fieldMeta === 'object') {
+    newRecord.fieldMeta = { ...fieldMeta };
+  }
+  records.unshift(newRecord);
+  saveRecords(formId, records);
+  return newRecord;
+}
+
+/**
+ * Update an existing record.
+ * @param {string} formId
+ * @param {string} recordId
+ * @param {Object} updatedData
+ * @returns {Object|null}
+ */
+export function updateRecord(formId, recordId, updatedData) {
+  if (!formId || !recordId || !updatedData) return null;
+  const records = getRecords(formId);
+  const idx = records.findIndex(r => r.id === recordId);
+  if (idx === -1) return null;
+
+  const existing = records[idx];
+  const updated = {
+    ...existing,
+    updatedAt: new Date().toISOString(),
+    data: {
+      ...existing.data,
+      ...updatedData
+    }
+  };
+
+  records[idx] = updated;
+  saveRecords(formId, records);
+  return updated;
+}
+
+/**
+ * Delete a single record.
+ * @param {string} formId
+ * @param {string} recordId
+ * @returns {boolean}
+ */
+export function deleteRecord(formId, recordId) {
+  if (!formId || !recordId) return false;
+  const records = getRecords(formId);
+  const updated = records.filter(r => r.id !== recordId);
+  return saveRecords(formId, updated);
+}
+
+/**
+ * Delete all records for a specific form.
+ * @param {string} formId
+ * @returns {boolean}
+ */
+export function deleteRecordsForForm(formId) {
+  if (!formId) return false;
+  const map = getAllRecordsMap();
+  if (formId in map) {
+    delete map[formId];
+    return saveAllRecordsMap(map);
+  }
+  return true;
+}
+
+/**
+ * Get total response counts across all forms.
+ * @returns {number}
+ */
+export function getTotalRecordCount() {
+  const map = getAllRecordsMap();
+  let count = 0;
+  for (const formId in map) {
+    if (Array.isArray(map[formId])) {
+      count += map[formId].length;
+    }
+  }
+  return count;
+}
+
+/* ==========================================================================
+   SETTINGS API
+   ========================================================================== */
+
+/**
+ * Get application settings.
+ * @returns {Object}
+ */
+export function getSettings() {
+  if (!isStorageAvailable()) return { ...DEFAULT_SETTINGS };
+  const s = getStorage();
+  if (!s) return { ...DEFAULT_SETTINGS };
+  const raw = s.getItem(STORAGE_KEYS.SETTINGS);
+  const parsed = safeParse(raw, DEFAULT_SETTINGS);
+  return { ...DEFAULT_SETTINGS, ...parsed };
+}
+
+/**
+ * Save updated settings.
+ * @param {Object} partialSettings
+ * @returns {Object} Updated settings
+ */
+export function saveSettings(partialSettings) {
+  const current = getSettings();
+  const updated = { ...current, ...partialSettings };
+  safeSet(STORAGE_KEYS.SETTINGS, updated);
+  return updated;
+}
+
+/* ==========================================================================
+   DATA EXPORT & RESET HELPERS
+   ========================================================================== */
+
+/**
+ * Create a full data backup snapshot.
+ * @returns {Object}
+ */
+export function exportAllData() {
+  return {
+    version: '1.0.0',
+    exportedAt: new Date().toISOString(),
+    forms: getForms(),
+    records: getAllRecordsMap(),
+    settings: getSettings()
+  };
+}
+
+/**
+ * Clear all DataForge storage keys.
+ * Does not touch other localStorage keys on the domain.
+ */
+export function clearAllData() {
+  if (!isStorageAvailable()) return;
+  const s = getStorage();
+  if (!s) return;
+  s.removeItem(STORAGE_KEYS.FORMS);
+  s.removeItem(STORAGE_KEYS.RECORDS);
+  s.removeItem(STORAGE_KEYS.SETTINGS);
+}
+

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DataForge — Create custom forms, collect structured data, and generate meaningful insights directly in your browser. No server required.">
+  <meta name="theme-color" content="#4F46E5">
+  <title>DataForge — Dynamic Data Collection &amp; Insight System</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+  <!-- ================================================================
+       NAVIGATION
+       ================================================================ -->
+  <header class="landing-nav" role="banner">
+    <div class="landing-nav-inner">
+      <!-- Logo -->
+      <a href="index.html" class="landing-logo" aria-label="DataForge home">
+        <span class="landing-logo-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </span>
+        <span class="landing-logo-text">DataForge</span>
+      </a>
+
+      <!-- Desktop nav links -->
+      <nav class="landing-nav-links" aria-label="Main navigation">
+        <a href="#features" class="landing-nav-link">Features</a>
+        <a href="#use-cases" class="landing-nav-link">Use Cases</a>
+        <a href="#how-it-works" class="landing-nav-link">How It Works</a>
+        <a href="#preview" class="landing-nav-link">Preview</a>
+      </nav>
+
+      <!-- Desktop CTA -->
+      <div class="landing-nav-cta">
+        <a href="app.html" class="btn btn-primary btn-sm">Open App</a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button class="landing-menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav" id="menu-toggle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon-open"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="menu-icon-close" style="display:none;"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile nav panel -->
+    <nav class="landing-mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="#features" class="landing-nav-link">Features</a>
+      <a href="#use-cases" class="landing-nav-link">Use Cases</a>
+      <a href="#how-it-works" class="landing-nav-link">How It Works</a>
+      <a href="#preview" class="landing-nav-link">Preview</a>
+      <a href="app.html" class="btn btn-primary">Open App</a>
+    </nav>
+  </header>
+
+  <!-- Mobile backdrop -->
+  <div class="landing-mobile-backdrop" id="mobile-backdrop"></div>
+
+
+  <!-- ================================================================
+       HERO SECTION
+       ================================================================ -->
+  <section class="hero" id="hero">
+    <div class="landing-section hero-inner">
+
+      <!-- Left: Text -->
+      <div class="hero-text">
+        <div class="hero-eyebrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Local-first · Simple · Powerful
+        </div>
+
+        <h1 class="hero-headline">
+          Turn Your Data Into<br>Meaningful <span class="highlight">Insights.</span>
+        </h1>
+
+        <p class="hero-description">
+          Create custom forms, collect structured data, and generate useful summaries — all directly in your browser. No accounts, no servers, no complexity.
+        </p>
+
+        <div class="hero-actions">
+          <a href="app.html" class="btn btn-primary btn-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Get Started
+          </a>
+          <a href="#preview" class="btn btn-secondary btn-lg">
+            See It in Action
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Product preview -->
+      <div class="hero-preview" id="preview">
+        <div class="preview-frame">
+          <!-- Browser title bar -->
+          <div class="preview-titlebar">
+            <span class="preview-dot"></span>
+            <span class="preview-dot"></span>
+            <span class="preview-dot"></span>
+            <span class="preview-titlebar-url">dataforge.app</span>
+          </div>
+
+          <!-- Mini app layout -->
+          <div class="preview-app">
+            <!-- Mini sidebar -->
+            <div class="preview-sidebar">
+              <div class="preview-sidebar-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <div class="preview-sidebar-icon active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+              <div class="preview-sidebar-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="preview-sidebar-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <div class="preview-sidebar-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
+              </div>
+            </div>
+
+            <!-- Mini main content -->
+            <div class="preview-main">
+              <div class="preview-main-title">Dashboard</div>
+
+              <!-- Mini metric cards -->
+              <div class="preview-metrics">
+                <div class="preview-metric">
+                  <div class="preview-metric-label">Forms</div>
+                  <div class="preview-metric-value indigo">3</div>
+                </div>
+                <div class="preview-metric">
+                  <div class="preview-metric-label">Responses</div>
+                  <div class="preview-metric-value green">174</div>
+                </div>
+                <div class="preview-metric">
+                  <div class="preview-metric-label">This Week</div>
+                  <div class="preview-metric-value amber">+18</div>
+                </div>
+              </div>
+
+              <!-- Mini recent forms list -->
+              <div class="preview-list">
+                <div class="preview-list-label">Recent Forms</div>
+                <div class="preview-list-item">
+                  <span class="preview-list-name">Expense Tracker</span>
+                  <span class="preview-list-badge">32 records</span>
+                </div>
+                <div class="preview-list-item">
+                  <span class="preview-list-name">Study Log</span>
+                  <span class="preview-list-badge green">86 records</span>
+                </div>
+                <div class="preview-list-item">
+                  <span class="preview-list-name">Feedback Survey</span>
+                  <span class="preview-list-badge amber">56 records</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating insight card -->
+        <div class="preview-float-card">
+          <div class="preview-float-header">
+            <div class="preview-float-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <span class="preview-float-title">Spending by Category</span>
+          </div>
+          <div class="preview-bars">
+            <div class="preview-bar-row">
+              <span class="preview-bar-label">Food</span>
+              <div class="preview-bar-track"><div class="preview-bar-fill" style="width: 78%;"></div></div>
+            </div>
+            <div class="preview-bar-row">
+              <span class="preview-bar-label">Shopping</span>
+              <div class="preview-bar-track"><div class="preview-bar-fill alt" style="width: 52%;"></div></div>
+            </div>
+            <div class="preview-bar-row">
+              <span class="preview-bar-label">Bills</span>
+              <div class="preview-bar-track"><div class="preview-bar-fill alt" style="width: 35%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       FEATURES SECTION
+       ================================================================ -->
+  <section class="features" id="features">
+    <div class="landing-section">
+      <div class="features-header">
+        <h2>Everything you need, nothing you don't</h2>
+        <p>A focused set of tools to define, collect, and understand your data.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1: Custom Forms -->
+        <div class="feature-card">
+          <div class="feature-icon feature-icon--primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </div>
+          <h3>Custom Forms</h3>
+          <p>Build forms with text, number, date, select, radio, rating, and more. Configure labels, options, and validation — no coding required.</p>
+        </div>
+
+        <!-- Feature 2: Local Storage -->
+        <div class="feature-card">
+          <div class="feature-icon feature-icon--success">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Local Storage</h3>
+          <p>Your data stays in your browser. Nothing is sent to a server. No accounts, no passwords, no tracking — just your data, your device.</p>
+        </div>
+
+        <!-- Feature 3: Instant Insights -->
+        <div class="feature-card">
+          <div class="feature-icon feature-icon--info">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <h3>Instant Insights</h3>
+          <p>See sums, averages, distributions, and trends as soon as you collect data. Understand your records without exporting to a spreadsheet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       HOW IT WORKS
+       ================================================================ -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="landing-section">
+      <div class="how-it-works-header">
+        <h2>Simple by design</h2>
+        <p>Four steps from idea to insight. No setup, no configuration files.</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Define</h3>
+          <p>Create a form with the fields you need, or start from a template.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Collect</h3>
+          <p>Fill out your form to record entries. Validation keeps data consistent.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Manage</h3>
+          <p>Search, filter, sort, edit, and delete records in a clean table view.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <h3>Understand</h3>
+          <p>View calculated summaries, distributions, and trends from your data.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       USE CASES
+       ================================================================ -->
+  <section class="use-cases" id="use-cases">
+    <div class="landing-section">
+      <div class="use-cases-header">
+        <h2>Built for real use cases</h2>
+        <p>Start with a template or design your own from scratch.</p>
+      </div>
+
+      <div class="use-cases-grid">
+        <!-- Expense Tracker -->
+        <div class="use-case-card">
+          <div class="use-case-icon" style="background: var(--color-primary-50); color: var(--color-primary);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Expense Tracker</h3>
+          <p>Record daily spending, categorize expenses, and see where your money goes each month.</p>
+          <div class="use-case-fields">
+            <span class="use-case-field">Amount</span>
+            <span class="use-case-field">Category</span>
+            <span class="use-case-field">Date</span>
+            <span class="use-case-field">Payment</span>
+            <span class="use-case-field">Note</span>
+          </div>
+        </div>
+
+        <!-- Study Log -->
+        <div class="use-case-card">
+          <div class="use-case-icon" style="background: var(--color-success-50); color: var(--color-success-600);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h3>Study Log</h3>
+          <p>Track study sessions, subjects, duration, and productivity to build better learning habits.</p>
+          <div class="use-case-fields">
+            <span class="use-case-field">Subject</span>
+            <span class="use-case-field">Duration</span>
+            <span class="use-case-field">Date</span>
+            <span class="use-case-field">Rating</span>
+            <span class="use-case-field">Notes</span>
+          </div>
+        </div>
+
+        <!-- Feedback Survey -->
+        <div class="use-case-card">
+          <div class="use-case-icon" style="background: var(--color-warning-50); color: var(--color-warning-600);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Feedback Survey</h3>
+          <p>Collect feedback with ratings, categories, and comments. See sentiment trends at a glance.</p>
+          <div class="use-case-fields">
+            <span class="use-case-field">Rating</span>
+            <span class="use-case-field">Category</span>
+            <span class="use-case-field">Comment</span>
+            <span class="use-case-field">Recommend?</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer class="landing-footer">
+    <div class="landing-section landing-footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        </span>
+        <span class="footer-brand-text">DataForge</span>
+      </div>
+      <div class="footer-note">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Your data stays in this browser. Nothing is sent to any server.
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       JAVASCRIPT — Minimal: mobile nav toggle + smooth scroll
+       ================================================================ -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* --- Mobile navigation --- */
+      var toggle = document.getElementById('menu-toggle');
+      var mobileNav = document.getElementById('mobile-nav');
+      var backdrop = document.getElementById('mobile-backdrop');
+      var iconOpen = toggle.querySelector('.menu-icon-open');
+      var iconClose = toggle.querySelector('.menu-icon-close');
+
+      function openMenu() {
+        mobileNav.classList.add('open');
+        backdrop.classList.add('active');
+        toggle.setAttribute('aria-expanded', 'true');
+        iconOpen.style.display = 'none';
+        iconClose.style.display = 'block';
+      }
+
+      function closeMenu() {
+        mobileNav.classList.remove('open');
+        backdrop.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
+        iconOpen.style.display = 'block';
+        iconClose.style.display = 'none';
+      }
+
+      toggle.addEventListener('click', function () {
+        var isOpen = mobileNav.classList.contains('open');
+        if (isOpen) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      backdrop.addEventListener('click', closeMenu);
+
+      /* Close mobile nav when a link inside it is clicked */
+      var mobileLinks = mobileNav.querySelectorAll('.landing-nav-link');
+      for (var i = 0; i < mobileLinks.length; i++) {
+        mobileLinks[i].addEventListener('click', closeMenu);
+      }
+
+      /* Close menu on Escape key */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && mobileNav.classList.contains('open')) {
+          closeMenu();
+          toggle.focus();
+        }
+      });
+
+
+      /* --- Smooth scroll for anchor links ---
+         Uses native smooth scrolling where supported. Respects
+         prefers-reduced-motion by falling back to instant jump. */
+      var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          var targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+
+          var target = document.querySelector(targetId);
+          if (!target) return;
+
+          e.preventDefault();
+
+          var navHeight = 64;
+          var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+
+          window.scrollTo({
+            top: targetPosition,
+            behavior: prefersReduced ? 'auto' : 'smooth'
+          });
+
+          /* Update URL without triggering a scroll */
+          history.pushState(null, '', targetId);
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>
+

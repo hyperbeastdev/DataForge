@@ -1,0 +1,448 @@
+/**
+ * DataForge Application Entry & Router
+ * 
+ * Initializes the application shell:
+ * - Hash-based client-side router with browser back/forward support
+ * - Mobile navigation drawer and accessibility keyboard traps
+ * - Centralized storage & state synchronization
+ * - UI notifications (toasts) and confirmation dialogs
+ * - Workspace data backup and reset actions
+ */
+
+import * as storage from './storage.js';
+import * as state from './state.js';
+import { initDashboard, refreshDashboard } from './dashboard.js';
+import { initFormsList, refreshFormsList } from './forms-list.js';
+import { initBuilder, loadFormIntoBuilder, hasUnsavedChanges } from './builder.js';
+import { initFormRunner, loadFormRunner } from './form-runner.js';
+
+// Route metadata for titles
+const ROUTE_TITLES = {
+  dashboard: 'Dashboard Overview',
+  forms: 'My Forms & Workspaces',
+  templates: 'Form Templates',
+  responses: 'Collected Responses',
+  insights: 'Workspace Analytics',
+  settings: 'Workspace Settings',
+  builder: 'Form Builder',
+  fill: 'Form Preview & Fill'
+};
+
+const VALID_ROUTES = Object.keys(ROUTE_TITLES);
+
+/* ==========================================================================
+   ROUTER
+   ========================================================================== */
+
+/**
+ * Get current route from window hash.
+ * @returns {string}
+ */
+function getRouteFromHash() {
+  const fullHash = window.location.hash.replace(/^#\/?/, '').trim();
+  const [routePart, queryPart] = fullHash.split('?');
+  const route = (routePart || '').toLowerCase();
+
+  // If query parameters exist (e.g. ?id=form_123), extract form id and store in state
+  if (queryPart) {
+    const params = new URLSearchParams(queryPart);
+    const formId = params.get('id');
+    if (formId) {
+      state.setState({ selectedFormId: formId }, 'SELECT_FORM_FROM_URL');
+    }
+  }
+
+  return VALID_ROUTES.includes(route) ? route : 'dashboard';
+}
+
+/**
+ * Navigate to a specific route view without page reload.
+ * @param {string} target - Route name or route with query params (e.g. 'forms' or 'builder?id=123')
+ * @param {boolean} [updateHash=true]
+ */
+export async function navigateTo(target, updateHash = true) {
+  const currentRoute = state.getState().currentRoute;
+  const [routePart, queryPart] = (target || '').split('?');
+  const cleanRoute = VALID_ROUTES.includes(routePart) ? routePart : 'dashboard';
+
+  // Guard unsaved changes in Form Builder
+  if (currentRoute === 'builder' && cleanRoute !== 'builder' && hasUnsavedChanges()) {
+    const discard = await showConfirmDialog({
+      title: 'Discard Unsaved Changes?',
+      message: 'You have unsaved changes in this form. If you leave now, your changes will be discarded. Do you wish to leave?',
+      confirmText: 'Discard Changes',
+      isDanger: true
+    });
+    if (!discard) return;
+  }
+
+  const targetHash = queryPart ? `#${cleanRoute}?${queryPart}` : `#${cleanRoute}`;
+  
+  if (queryPart) {
+    const params = new URLSearchParams(queryPart);
+    const formId = params.get('id');
+    if (formId) {
+      state.setState({ selectedFormId: formId }, 'SELECT_FORM_FROM_URL');
+    }
+  }
+
+  if (updateHash && window.location.hash !== targetHash) {
+    window.location.hash = targetHash;
+    return; // hashchange listener will trigger renderView
+  }
+
+  renderView(cleanRoute);
+}
+
+/**
+ * Switch active DOM view section and update sidebar.
+ * @param {string} route
+ */
+function renderView(route) {
+  // Update state
+  state.setRoute(route);
+
+  // Update document title
+  const pageTitle = ROUTE_TITLES[route] || 'Dashboard';
+  document.title = `${pageTitle} — DataForge`;
+
+  // Specific route logic
+  if (route === 'builder') {
+    const formId = state.getState().selectedFormId;
+    loadFormIntoBuilder(formId);
+  } else if (route === 'fill') {
+    const formId = state.getState().selectedFormId;
+    loadFormRunner(formId);
+  }
+
+  // Toggle active view container
+  const viewSections = document.querySelectorAll('.view-section');
+  viewSections.forEach(section => {
+    if (section.dataset.route === route) {
+      section.classList.add('active');
+    } else {
+      section.classList.remove('active');
+    }
+  });
+
+  // Update active sidebar nav link
+  const navLinks = document.querySelectorAll('.sidebar-link[data-route]');
+  navLinks.forEach(link => {
+    if (link.dataset.route === route) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    } else {
+      link.classList.remove('active');
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  // Close mobile sidebar if open
+  closeMobileSidebar();
+
+  // Scroll to top of content
+  window.scrollTo(0, 0);
+}
+
+/* ==========================================================================
+   MOBILE SIDEBAR DRAWER
+   ========================================================================== */
+
+function getSidebarElements() {
+  if (typeof document === 'undefined') return {};
+  return {
+    sidebar: document.getElementById('app-sidebar'),
+    sidebarToggle: document.getElementById('sidebar-toggle'),
+    sidebarBackdrop: document.getElementById('sidebar-backdrop')
+  };
+}
+
+function openMobileSidebar() {
+  const { sidebar, sidebarToggle, sidebarBackdrop } = getSidebarElements();
+  sidebar?.classList.add('sidebar-open');
+  sidebarBackdrop?.classList.add('active');
+  sidebarToggle?.setAttribute('aria-expanded', 'true');
+  state.setMobileSidebar(true);
+}
+
+function closeMobileSidebar() {
+  const { sidebar, sidebarToggle, sidebarBackdrop } = getSidebarElements();
+  sidebar?.classList.remove('sidebar-open');
+  sidebarBackdrop?.classList.remove('active');
+  sidebarToggle?.setAttribute('aria-expanded', 'false');
+  state.setMobileSidebar(false);
+}
+
+function toggleMobileSidebar() {
+  const { sidebar } = getSidebarElements();
+  const isOpen = sidebar?.classList.contains('sidebar-open');
+  if (isOpen) {
+    closeMobileSidebar();
+  } else {
+    openMobileSidebar();
+  }
+}
+
+/* ==========================================================================
+   TOAST NOTIFICATION SYSTEM
+   ========================================================================== */
+
+/**
+ * Display a non-blocking toast notification.
+ * @param {string} title
+ * @param {string} message
+ * @param {'success'|'error'|'warning'|'info'} [type='info']
+ * @param {number} [duration=3500]
+ */
+export function showToast(title, message, type = 'info', duration = 3500) {
+  if (typeof document === 'undefined') return;
+  const toastContainer = document.getElementById('toast-container');
+  if (!toastContainer) return;
+
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.setAttribute('role', 'alert');
+
+  // SVG Icons matching tokens/components
+  const icons = {
+    success: '<svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>',
+    error: '<svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+    warning: '<svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+    info: '<svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+  };
+
+  const safeTitle = document.createTextNode(title);
+  const safeMsg = document.createTextNode(message);
+
+  toast.innerHTML = `
+    ${icons[type] || icons.info}
+    <div class="toast-content">
+      <div class="toast-title"></div>
+      <div class="toast-message"></div>
+    </div>
+    <button type="button" class="toast-dismiss" aria-label="Dismiss notification">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  `;
+
+  toast.querySelector('.toast-title').appendChild(safeTitle);
+  toast.querySelector('.toast-message').appendChild(safeMsg);
+
+  // Dismiss button
+  toast.querySelector('.toast-dismiss').addEventListener('click', () => {
+    dismissToast(toast);
+  });
+
+  toastContainer.appendChild(toast);
+
+  // Auto remove
+  const timer = setTimeout(() => {
+    dismissToast(toast);
+  }, duration);
+
+  function dismissToast(el) {
+    clearTimeout(timer);
+    el.classList.add('toast-exit');
+    el.addEventListener('animationend', () => {
+      el.remove();
+    }, { once: true });
+  }
+}
+
+/* ==========================================================================
+   CONFIRMATION DIALOG HELPER
+   ========================================================================== */
+
+function getConfirmDialogElements() {
+  if (typeof document === 'undefined') return {};
+  return {
+    confirmDialog: document.getElementById('confirm-dialog'),
+    dialogTitle: document.getElementById('dialog-title'),
+    dialogMessage: document.getElementById('dialog-message'),
+    dialogBtnClose: document.getElementById('dialog-btn-close'),
+    dialogBtnCancel: document.getElementById('dialog-btn-cancel'),
+    dialogBtnConfirm: document.getElementById('dialog-btn-confirm')
+  };
+}
+
+let currentDialogResolve = null;
+
+/**
+ * Open confirmation modal.
+ * @param {Object} options
+ * @param {string} options.title
+ * @param {string} options.message
+ * @param {string} [options.confirmText='Confirm']
+ * @param {boolean} [options.isDanger=false]
+ * @returns {Promise<boolean>}
+ */
+export function showConfirmDialog({ title, message, confirmText = 'Confirm', isDanger = false }) {
+  return new Promise(resolve => {
+    const { confirmDialog, dialogTitle, dialogMessage, dialogBtnConfirm, dialogBtnCancel } = getConfirmDialogElements();
+    if (!confirmDialog) {
+      resolve(typeof window !== 'undefined' ? window.confirm(`${title}\n\n${message}`) : true);
+      return;
+    }
+
+    currentDialogResolve = resolve;
+
+    if (dialogTitle) dialogTitle.textContent = title;
+    if (dialogMessage) dialogMessage.textContent = message;
+    if (dialogBtnConfirm) dialogBtnConfirm.textContent = confirmText;
+
+    if (dialogBtnConfirm) {
+      if (isDanger) {
+        dialogBtnConfirm.className = 'btn btn-danger';
+      } else {
+        dialogBtnConfirm.className = 'btn btn-primary';
+      }
+    }
+
+    confirmDialog.classList.add('open');
+    confirmDialog.setAttribute('aria-hidden', 'false');
+    dialogBtnCancel?.focus();
+  });
+}
+
+function closeConfirmDialog(result = false) {
+  const { confirmDialog } = getConfirmDialogElements();
+  if (!confirmDialog) return;
+  confirmDialog.classList.remove('open');
+  confirmDialog.setAttribute('aria-hidden', 'true');
+  if (typeof currentDialogResolve === 'function') {
+    currentDialogResolve(result);
+    currentDialogResolve = null;
+  }
+}
+
+/* ==========================================================================
+   INITIALIZATION & EVENT BINDINGS
+   ========================================================================== */
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Initialize State from Storage
+    state.initState();
+
+    // 2. Initialize Modules
+    initDashboard();
+    initFormsList();
+    initBuilder();
+    initFormRunner();
+
+    // 3. Subscribe to State changes to keep Dashboard, My Forms, and UI synchronized
+    state.subscribe((currentState, prevState, action) => {
+      refreshDashboard();
+      refreshFormsList();
+    });
+
+    // 4. Setup Hash Router
+    window.addEventListener('hashchange', async () => {
+      const currentRoute = state.getState().currentRoute;
+      const targetRoute = getRouteFromHash();
+
+      // Guard unsaved changes when browser back/forward or hash changes
+      if (currentRoute === 'builder' && targetRoute !== 'builder' && hasUnsavedChanges()) {
+        const discard = await showConfirmDialog({
+          title: 'Discard Unsaved Changes?',
+          message: 'You have unsaved changes in this form. If you leave now, your changes will be discarded. Do you wish to leave?',
+          confirmText: 'Discard Changes',
+          isDanger: true
+        });
+        if (!discard) {
+          const formId = state.getState().selectedFormId;
+          window.location.hash = formId ? `#builder?id=${formId}` : '#builder';
+          return;
+        }
+      }
+
+      renderView(targetRoute);
+    });
+
+    // Handle Initial Route
+    const initialRoute = getRouteFromHash();
+    renderView(initialRoute);
+
+    // 5. Mobile Drawer Listeners
+    const { sidebar, sidebarToggle, sidebarBackdrop } = getSidebarElements();
+    sidebarToggle?.addEventListener('click', toggleMobileSidebar);
+    sidebarBackdrop?.addEventListener('click', closeMobileSidebar);
+
+    // Close drawer with Escape key or dialog cancel
+    const { confirmDialog, dialogBtnClose, dialogBtnCancel, dialogBtnConfirm } = getConfirmDialogElements();
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (confirmDialog?.classList.contains('open')) {
+          closeConfirmDialog(false);
+        } else if (sidebar?.classList.contains('sidebar-open')) {
+          closeMobileSidebar();
+          sidebarToggle?.focus();
+        }
+      }
+    });
+
+    // 6. Global Search Listener
+    const searchInput = document.getElementById('global-search');
+    searchInput?.addEventListener('input', (e) => {
+      state.setSearchQuery(e.target.value);
+    });
+
+    // 7. Confirmation Dialog Event Bindings
+    dialogBtnClose?.addEventListener('click', () => closeConfirmDialog(false));
+    dialogBtnCancel?.addEventListener('click', () => closeConfirmDialog(false));
+    dialogBtnConfirm?.addEventListener('click', () => closeConfirmDialog(true));
+    confirmDialog?.addEventListener('click', (e) => {
+      if (e.target === confirmDialog) {
+        closeConfirmDialog(false);
+      }
+    });
+
+    // 8. Settings Actions: Export JSON Backup
+    const btnExport = document.getElementById('btn-export-backup');
+    btnExport?.addEventListener('click', () => {
+      const backupData = storage.exportAllData();
+      const jsonStr = JSON.stringify(backupData, null, 2);
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const dateStr = new Date().toISOString().slice(0, 10);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `dataforge_backup_${dateStr}.json`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('Backup Created', 'All forms and records exported as valid JSON.', 'success');
+    });
+
+    // 9. Settings Actions: Reset Storage
+    const btnReset = document.getElementById('btn-reset-storage');
+    btnReset?.addEventListener('click', async () => {
+      const confirmed = await showConfirmDialog({
+        title: 'Clear All Workspace Data?',
+        message: 'This will permanently remove all forms, fields, and response records stored in this browser. This action cannot be undone.',
+        confirmText: 'Clear Everything',
+        isDanger: true
+      });
+
+      if (confirmed) {
+        storage.clearAllData();
+        state.initState();
+        showToast('Storage Cleared', 'All local workspace data has been deleted.', 'warning');
+      }
+    });
+
+    // 10. Storage Diagnostic Check
+    const storagePill = document.getElementById('storage-status-pill');
+    if (!storage.isStorageAvailable()) {
+      if (storagePill) {
+        storagePill.innerHTML = '<span class="status-dot warning"></span><span>Storage Blocked</span>';
+        storagePill.title = 'localStorage is blocked or unavailable in private browsing mode.';
+      }
+      showToast('Storage Unavailable', 'Browser storage is blocked. Changes will not be saved.', 'warning', 6000);
+    }
+  });
+}
+
+
