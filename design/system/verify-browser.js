@@ -18,6 +18,21 @@ async (page) => {
       if(width===390||width===1440)await p.screenshot({path:`/Users/hyperbeast/Public/Data Forge/design/system/evidence/${theme}-${width}.png`,fullPage:true});
     }
     await p.setViewportSize({width:390,height:844});await p.goto(`http://127.0.0.1:8765/design/system/?theme=${theme}`);
+    for(const correctionWidth of [390,1440]) {
+    await p.setViewportSize({width:correctionWidth,height:844});
+    // Typography, border geometry and scroll-edge focus are browser contracts, not CSS text matching.
+    check(theme+' '+correctionWidth+' button label weight',await p.locator('#primary-demo').evaluate(e=>getComputedStyle(e).fontWeight===getComputedStyle(e).getPropertyValue('--df-weight-label').trim()));
+    const geometryStable=await p.evaluate(()=>{
+      return [...document.querySelectorAll('#email,#question-label,input[type=number],#theme')].every(input=>{
+      const metrics=()=>{const r=input.getBoundingClientRect(),s=getComputedStyle(input);return [r.x,r.y,r.width,r.height,s.borderTopWidth,s.borderLeftWidth,s.paddingTop,s.paddingLeft,input.clientWidth,input.clientHeight];};
+      const before=metrics(); input.setAttribute('aria-invalid','true'); const invalid=metrics();
+      input.setAttribute('aria-invalid','false'); const restored=metrics();
+      return JSON.stringify(before)===JSON.stringify(invalid)&&JSON.stringify(before)===JSON.stringify(restored);
+      });
+    });
+    check(theme+' '+correctionWidth+' error border preserves input geometry',geometryStable);
+    }
+    await p.setViewportSize({width:390,height:844});
     await p.keyboard.press('Tab');check(theme+' skip link',await p.locator('.demo-skip').evaluate(e=>e===document.activeElement));
     await p.keyboard.press('Enter');check(theme+' skip target',await p.locator('#content').evaluate(e=>e===document.activeElement));
     await p.locator('#email').fill('broken');await p.getByRole('button',{name:'Check email example'}).click();
@@ -42,6 +57,25 @@ async (page) => {
     await p.emulateMedia({forcedColors:'active',reducedMotion:'reduce'});
     check(theme+' forced colors and reduced motion',await p.evaluate(()=>matchMedia('(forced-colors:active)').matches&&getComputedStyle(document.documentElement).getPropertyValue('--df-fast').trim()==='0ms'));
     await p.emulateMedia({forcedColors:'none'});
+    await p.locator('#column-count').selectOption('20');
+    await p.evaluate(()=>{
+      const region=document.querySelector('.df-table-region');
+      const fixture=document.createElement('div'); fixture.id='focus-edge-fixture';fixture.style.cssText='display:flex;justify-content:space-between;width:100%;min-width:1200px;';
+      for(const side of ['start','end']){const button=document.createElement('button');button.type='button';button.className=side==='start'?'df-button df-button--primary':'df-button';button.id='focus-'+side;button.textContent='Edge '+side;fixture.append(button);}
+      region.prepend(fixture);
+    });
+    await p.locator('.df-table-region').focus();
+    for(const side of ['start','end']){
+      await p.keyboard.press('Tab');
+      check(theme+' '+side+' scroll-edge focus fully inside',await p.locator('#focus-'+side).evaluate(e=>{
+        const r=e.getBoundingClientRect(),s=getComputedStyle(e),region=e.closest('.df-table-region'),v=region.getBoundingClientRect();
+        const width=parseFloat(s.outlineWidth),offset=parseFloat(s.outlineOffset);
+        const outside=width+offset;
+        return (!e.classList.contains('df-button--primary')||s.outlineColor===s.color)&&e.matches(':focus-visible')&&s.outlineStyle==='solid'&&width>=3&&offset<=-width&&r.left-outside>=v.left+region.clientLeft-.5&&r.right+outside<=v.left+region.clientLeft+region.clientWidth+.5&&r.top-outside>=v.top+region.clientTop-.5&&r.bottom+outside<=v.top+region.clientTop+region.clientHeight+.5;
+      }));
+      await p.locator('#focus-'+side).screenshot({path:`/Users/hyperbeast/Public/Data Forge/design/system/evidence/${theme}-focus-${side}.png`});
+    }
+    await p.evaluate(()=>document.getElementById('focus-edge-fixture').remove());
     check(theme+' storage untouched',await p.evaluate(()=>localStorage.length===0&&sessionStorage.length===0));
   }
   check('no geometry overflow',geometry.every(x=>!x.overflow));check('no page errors',errors.length===0);check('no external requests',requests.every(u=>u.startsWith('http://127.0.0.1:8765/')));

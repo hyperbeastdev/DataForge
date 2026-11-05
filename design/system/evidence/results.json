@@ -397,6 +397,22 @@
       "passed": true
     },
     {
+      "name": "light 390 button label weight",
+      "passed": true
+    },
+    {
+      "name": "light 390 error border preserves input geometry",
+      "passed": true
+    },
+    {
+      "name": "light 1440 button label weight",
+      "passed": true
+    },
+    {
+      "name": "light 1440 error border preserves input geometry",
+      "passed": true
+    },
+    {
       "name": "light skip link",
       "passed": true
     },
@@ -485,7 +501,31 @@
       "passed": true
     },
     {
+      "name": "light start scroll-edge focus fully inside",
+      "passed": true
+    },
+    {
+      "name": "light end scroll-edge focus fully inside",
+      "passed": true
+    },
+    {
       "name": "light storage untouched",
+      "passed": true
+    },
+    {
+      "name": "dark 390 button label weight",
+      "passed": true
+    },
+    {
+      "name": "dark 390 error border preserves input geometry",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 button label weight",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 error border preserves input geometry",
       "passed": true
     },
     {
@@ -574,6 +614,14 @@
     },
     {
       "name": "dark forced colors and reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark start scroll-edge focus fully inside",
+      "passed": true
+    },
+    {
+      "name": "dark end scroll-edge focus fully inside",
       "passed": true
     },
     {

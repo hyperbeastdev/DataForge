@@ -26,7 +26,7 @@ Theme mappings are intentional, not color inversion. Use status text alongside c
 
 Typography: installed Avenir Next → Segoe UI → Arial → sans-serif; no external font dependency. Native controls/body 1rem, secondary .8125rem, titles 1.5–2rem fluid. Line height 1.5; label weight 600. Mono only for short references; numbers in tables should be tabular when aligned. Use rem, natural wrapping and 45–70ch prose measures. A later font decision requires licence, language coverage and cross-platform metric review. Never truncate a necessary instruction or hide an error in a tooltip.
 
-Space: .25/.5/.75/1/1.5/2/3/4rem. Radius: .25rem controls, .5rem panels. Borders 1px, selection edge 3px. Target minimum 2.75rem (44px at default root size), including icon controls. Focus 3px opaque outline with 3px offset; verify it is unclipped and visible against adjacent surfaces. Overlay shadow only for real overlays; base panels use borders. Layers: sticky 10, menu 20, dialog 30. Motion: 120ms state feedback, 180ms panel transition, ease-out; reduced motion sets these durations to zero. No shimmer, bounce or latency-concealing success animation.
+Space: .25/.5/.75/1/1.5/2/3/4rem. Radius: .25rem controls, .5rem panels. Borders 1px, selection edge 3px. Target minimum 2.75rem (44px at default root size), including icon controls. Focus 3px opaque outline with 3px offset; inside scrollable table regions, use a negative 3px offset to keep the full ring inside the focused control. Filled primary buttons use the on-action color for this inset ring so it contrasts with their fill. Verify it is unclipped and visible against adjacent surfaces. Overlay shadow only for real overlays; base panels use borders. Layers: sticky 10, menu 20, dialog 30. Motion: 120ms state feedback, 180ms panel transition, ease-out; reduced motion sets these durations to zero. No shimmer, bounce or latency-concealing success animation.
 
 ## Components and states
 
@@ -35,7 +35,7 @@ The [isolated reference](../../design/system/index.html) covers all eight existi
 | Component | Contract |
 | --- | --- |
 | Button | Primary, secondary, quiet, danger and named icon variants; hover/focus/pressed/disabled/busy. Prefer one primary action per task region. Busy actions retain geometry and accessible name. Never signal success before persistence acknowledgement. |
-| Input/textarea/select | Visible label; associated help/error; required state; editable/read-only/disabled/invalid. Preserve values after failures. Native controls and 16px default input text. Blank labels invalidate a question. Existing production validator remains authoritative. |
+| Input/textarea/select | Visible label; associated help/error; required state; editable/read-only/disabled/invalid. Preserve values after failures. Native controls and 16px default input text. Blank labels invalidate a question. Existing production validator remains authoritative. Error styling keeps the 1px border geometry and adds an inset danger ring, including on hover. |
 | Radio/checkbox/rating | Native group semantics, full clickable label, visible selected state, keyboard control. Showcase rating uses numeric radios; production must preserve existing rating keyboard/validation behavior when integrating. |
 | Selection/outline | One committed selected field identity, text plus edge/surface state, keyboard reachable; no hover-only tools. Avoid live rerenders that lose caret or text selection. |
 | Table | Proper caption and headers, independent scroll region, meaningful column identities and readable cells. More below. |

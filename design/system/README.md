@@ -29,7 +29,7 @@ node --test scripts/validate.test.mjs
 
 The existing `Repository validation` job now runs all 17 tests plus syntax/assets/whitespace/prohibited-file checks. Its original asset scanner remains scoped to `main/`; the design test separately checks the new showcase's static HTML/module references. No application tests were weakened or removed.
 
-Browser-tool evidence: **48 geometry cases** (light/dark × 8 viewports × 3/8/20 columns), **51 interaction assertions**. Viewports: 320×740, 390×844, 844×390, 768×1024, 1024×768, 1280×800, 1440×1000, 1920×1080. No page overflow, uncaught page errors or external requests. Table overflow is deliberately contained and keyboard-focusable.
+Browser-tool evidence: **48 geometry cases** (light/dark × 8 viewports × 3/8/20 columns), **63 interaction assertions**. Viewports: 320×740, 390×844, 844×390, 768×1024, 1024×768, 1280×800, 1440×1000, 1920×1080. No page overflow, uncaught page errors or external requests. Table overflow is deliberately contained and keyboard-focusable.
 
 Checks include system theme/explicit override; skip link; email error association/focus/input retention/correction; native radio arrows; literal user text; synchronized selection; invalid question recovery; preview isolation/draft retention; empty/loading/error/denied/closed/invalid state examples; safe dialog focus, wrap, Escape and return; opaque focus; 200% root-text enlargement at phone width; forced-colors/reduced-motion emulation; zero local/session storage writes. The browser runner is executed using the existing tool's `filename` option, not by Node alone. Its check output is in `evidence/results.json`.
 
@@ -54,3 +54,9 @@ Review this milestone before integrating any screen. PR #7 is already merged; no
 - **What do tests prove?** Specified contrast pairs and state invariants, plus observed Chromium interactions. They do not prove backend security, full accessibility or production-screen compatibility.
 
 Small exercise: add a new temporary question label to `createEditor` and corresponding outline fixture, then show how blank labels block preview while existing draft labels survive the mode switch. Do not change the real application's schema or storage to perform this exercise.
+
+## PR #9 preflight corrections
+
+Three corrections only: the control reset uses low-specificity `:where` so button labels compute to weight 600; focused table descendants use a full 3px inset outline to avoid scroll-edge clipping (the primary variant uses its contrasting on-action color); invalid inputs retain a 1px border and add an inset error ring rather than changing border width. Normal help/error text may still take space when shown; the correction removes border-induced control/content shifts, not necessary error-message reflow.
+
+The focused browser regression failed against the old button reset (weight 400). Before correction the email input content area shrank from 356×42 to 354×40 CSS px when invalid, and an edge fixture had an outward 3px outline plus 3px offset. The updated runner verifies computed label weight and unchanged bounds/borders/padding/content dimensions for email, textarea, number and select at 390 and 1440 px in both themes. Keyboard Tab reaches both edges of an intentionally flush scroll fixture, covering filled-primary and secondary buttons; outline bounds remain inside the scrollport horizontally and vertically. Four close-up focus captures supplement the refreshed six full-page captures. The complete run passes 48 geometry cases and 63 assertions. Browser assertions remain tool-assisted, separate from CI's 17 Node tests. No application source, app tests, storage formats or Stage 1 integration changed.
