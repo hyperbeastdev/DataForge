@@ -109,6 +109,8 @@ function evaluateDirtyState() {
   if (canvasCountBadge) canvasCountBadge.textContent = `${fieldCount} ${fieldCount === 1 ? 'field' : 'fields'}`;
 }
 
+export function discardUnsavedChanges() { isDirty = false; }
+
 export function hasUnsavedChanges() {
   return isDirty;
 }
@@ -124,36 +126,18 @@ export function hasUnsavedChanges() {
 export function loadFormIntoBuilder(formId) {
   let form = formId ? storage.getFormById(formId) : null;
 
-  // Fallback 1: Take most recently updated form if id not found
-  if (!form) {
-    const allForms = storage.getForms();
-    if (allForms.length > 0) {
-      form = allForms[0];
-      state.setState({ selectedFormId: form.id }, 'RESOLVE_DEFAULT_BUILDER_FORM');
-      if (typeof window !== 'undefined' && window.location.hash !== `#builder?id=${form.id}`) {
-        window.location.hash = `#builder?id=${form.id}`;
-      }
-    } else {
-      // Fallback 2: If no forms exist in storage, create a default Untitled Form
-      const newForm = {
-        id: 'form_' + Date.now().toString(36),
-        name: 'Untitled Form',
-        description: 'Collect custom responses and insights.',
-        fields: [
-          createDefaultField(FIELD_TYPES.TEXT),
-          createDefaultField(FIELD_TYPES.SELECT)
-        ],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString()
-      };
-      storage.saveForm(newForm);
-      state.refreshData();
-      form = newForm;
-      state.setState({ selectedFormId: form.id }, 'CREATED_INITIAL_BUILDER_FORM');
-      if (typeof window !== 'undefined') {
-        window.location.hash = `#builder?id=${form.id}`;
-      }
-    }
+  if (!form || !validateSchema(form).valid) {
+    const { titleInput, descInput } = getBuilderElements();
+    if (titleInput) titleInput.value = '';
+    if (descInput) descInput.value = '';
+    workingForm = null;
+    isDirty = false;
+    const container = getBuilderElements().canvasContainer;
+    if (container) container.textContent = 'Form not found. Return to My Forms to choose or create a form.';
+    const els = getBuilderElements();
+    if (els.inspectorForm) els.inspectorForm.style.display = 'none';
+    if (els.inspectorEmptyState) els.inspectorEmptyState.style.display = 'block';
+    return;
   }
 
   // Deep clone to isolate in-memory builder modifications
@@ -799,20 +783,7 @@ export function initBuilder() {
   // 1. Back button with unsaved check
   els.btnBack?.addEventListener('click', async (e) => {
     e.preventDefault();
-    if (isDirty) {
-      const discard = await showConfirmDialog({
-        title: 'Discard Unsaved Changes?',
-        message: 'You have modified this form. If you leave now, your changes will be discarded. Do you wish to leave?',
-        confirmText: 'Discard Changes',
-        isDanger: true
-      });
-      if (discard) {
-        isDirty = false;
-        navigateTo('forms');
-      }
-    } else {
-      navigateTo('forms');
-    }
+    navigateTo('forms');
   });
 
   // 2. Title & Description live binding

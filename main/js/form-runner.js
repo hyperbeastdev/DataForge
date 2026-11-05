@@ -13,7 +13,7 @@
 
 import * as storage from './storage.js';
 import * as state from './state.js';
-import { FIELD_TYPES } from './schema.js';
+import { FIELD_TYPES, validateSchema } from './schema.js';
 import { validateFormData, validateFieldValue } from './validation.js';
 import { escapeHtml } from './dashboard.js';
 import { showToast, navigateTo } from './app.js';
@@ -35,17 +35,9 @@ export function loadFormRunner(formId) {
   const container = document.getElementById('form-runner-container');
   if (!container) return;
 
-  // Case 1: Missing or Invalid form ID
   if (!formId) {
-    const allForms = storage.getForms();
-    if (allForms.length > 0) {
-      // Pick first form if available and update hash
-      navigateTo(`fill?id=${allForms[0].id}`);
-      return;
-    } else {
-      renderNoFormsState(container);
-      return;
-    }
+    renderNoFormsState(container);
+    return;
   }
 
   const form = storage.getFormById(formId);
@@ -59,6 +51,11 @@ export function loadFormRunner(formId) {
   // Case 3: Form exists but has 0 fields
   if (!Array.isArray(form.fields) || form.fields.length === 0) {
     renderEmptyFormState(container, form);
+    return;
+  }
+
+  if (!validateSchema(form).valid) {
+    container.textContent = 'This form has an invalid configuration. Ask the owner to review it.';
     return;
   }
 

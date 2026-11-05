@@ -404,7 +404,6 @@ export function initDashboard() {
       e.preventDefault();
       const formId = openBtn.dataset.formId;
       if (formId) {
-        state.setState({ selectedFormId: formId }, 'SELECT_FORM');
         navigateTo('forms');
       }
       return;
