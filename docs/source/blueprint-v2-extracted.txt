@@ -1,0 +1,642 @@
+DATAFORGE
+Master ProductBlueprint
+A dependable platform for creating forms, collecting responses,managing records and understanding results.
+PRODUCT PRINCIPLEBuild the fundamentals exceptionally well. No AI. No unnecessary complexity. No shortcuts on security, usability or reliability.
+Version 2.0  •  Product and engineering source of truth  •  November 2026
+How to use this blueprint
+This document defines what DataForge is intended to become and the standards that govern its design and implementation. It is written for the product owner, developers, AI coding agents used as implementation tools, testers and project reviewers.
+•  Treat requirements marked P0 as essential for a credible first complete release.
+•  Treat P1 as important product depth after the core workflow is reliable.
+•  Treat P2 as later expansion; do not let it delay a stable core product.
+•  Before implementing a milestone, inspect the existing repository and preserve working functionality. Do not rewrite completed modules without a documented reason.
+•  When a requirement conflicts with faculty rules, the faculty-approved technology constraint takes precedence.
+Important current project constraint: the frontend remains HTML5, CSS3 and vanilla JavaScript. No React, Next.js, TypeScript or frontend framework unless the course authority explicitly changes that requirement. Supabase is the proposed managed backend, subject to faculty approval of an external backend service.
+1. Product definition
+1.1 Product vision
+DataForge is a modern, dependable form and response management platform. It enables an administrator to design structured forms, publish them through shareable public links, collect responses from people using different devices and locations, manage those responses centrally, and view useful summaries of the collected data.
+1.2 Product promise
+Create a form. Share it anywhere. Collect responses securely. Manage the resulting records with confidence.
+1.3 Core product statement
+DataForge is a non-AI data collection and response management platform for educators, campus groups, researchers, event organizers and small teams that need a clear workflow from form creation to reliable response records.
+1.4 What DataForge is not
+•  It is not an AI assistant, chatbot, AI form generator or AI analytics product.
+•  It is not a spreadsheet replacement or a full enterprise CRM.
+•  It is not a survey research statistics package in its first release.
+•  It is not a social network or public form directory.
+•  It must not claim enterprise-grade compliance, unlimited scale or perfect bot prevention without evidence.
+1.5 Product principles
+•  Clarity before cleverness: every screen should make the next action obvious.
+•  Reliability before feature count: a form submission must not silently disappear.
+•  Privacy by design: collect only what the form owner needs and explain any security processing.
+•  Secure by default: authorization is enforced on the server/database, not merely hidden in the UI.
+•  Progressive complexity: simple forms are easy; advanced controls appear when needed.
+•  Responsive by design: mobile is a first-class experience, not a shrunken desktop layout.
+•  Accessible by default: keyboard, touch, focus, contrast and assistive technology matter.
+•  Understandable engineering: every major implementation decision must be explainable in a viva.
+2. Competitive reference strategy
+Use established products as references for proven user expectations and interaction patterns. The objective is not to reproduce their visual identity or copy proprietary implementation. Study the category leaders as benchmarks, then make deliberate choices that fit DataForge's audience, scope and constraints.
+Reference product
+Patterns worth studying
+DataForge stance
+Google Forms
+Low-friction creation, familiar question patterns, sharing, response summaries, spreadsheet-oriented workflow.
+Use as a benchmark for simplicity and predictable form behaviour.
+Microsoft Forms
+Organizational workflows, quiz/form distinction, collaboration patterns, response summaries and ecosystem integration.
+Study structured administration and clear separation of form purposes.
+Typeform
+One-question-at-a-time presentation, conversational pacing, polished respondent experience.
+Treat as an optional presentation mode later; do not force this pattern on every form.
+Jotform
+Breadth of field types, templates, workflow settings, integrations and configuration depth.
+Use as a reference for extensibility; avoid overwhelming first-time users.
+SurveyMonkey
+Survey lifecycle, question design, response analysis and research-oriented controls.
+Study survey quality and analysis concepts; keep first release simpler.
+These are benchmark directions, not claims that every named product currently provides every listed capability in every plan or region. Before making a public competitor comparison, conduct a dated feature and pricing review using official product documentation.
+2.1 What we should learn from category leaders
+•  A form builder needs a low-friction path from blank canvas to published form.
+•  The respondent experience must be fast, legible and trustworthy on phones.
+•  Question types need consistent settings, validation and predictable rendering.
+•  Publishing must clearly communicate who can respond and whether the form is accepting responses.
+•  Response records must remain accessible and exportable to the owner.
+•  Analytics should be transparent, understandable and traceable to the underlying records.
+•  The product must handle empty, loading, error, success and permission-denied states as carefully as the happy path.
+3. Target users and jobs to be done
+User group
+Primary job
+Typical forms
+Educators and faculty
+Collect structured information and feedback from a class or cohort.
+Course feedback, assignment intake, attendance or event registration.
+Campus clubs and organizers
+Register participants and manage event information.
+Event registration, volunteer sign-up, post-event feedback.
+Researchers and students
+Collect consistent responses for a small study or project.
+Questionnaires, interview intake, field observations.
+Small teams and operators
+Collect requests and maintain a central record.
+Customer feedback, service requests, enquiry forms.
+3.1 Roles
+•  Administrator / form owner: creates an account, owns forms, configures settings, publishes forms, views and manages submissions, exports data.
+•  Respondent: opens a public link and submits a response. A DataForge account is not required for ordinary public forms.
+•  Collaborator: future role; receives explicitly granted access to selected forms. Not required for the first release.
+3.2 Respondent identity principle
+A respondent account is not a prerequisite for public form submission. A form may ask for an email address or other personal information, but that information is supplied only because the form owner configured the question. An entered email address is not verified ownership unless a separate verification flow is implemented. Bot mitigation is not the same thing as identifying a human being.
+4. Product scope and priorities
+Priority
+Scope
+P0 — Core release
+Admin sign-up/sign-in; protected workspace; form CRUD; visual form builder; field settings and validation; save/publish/unpublish; public shareable form URL; anonymous respondent submission; server-side validation and anti-abuse checks; centralized response storage; response list and detail; CSV/XLSX export and import; basic analytics; responsive light/dark UI; security rules; deployment and documentation.
+P1 — Product depth
+Form version history; response editing controls; duplicate/restore flows; filters and saved views; richer field types; conditional logic; configurable submission limits and dates; QR sharing; live response updates; JSON export; improved analytics; offline draft/queue with clear sync states.
+P2 — Later expansion
+Collaborators and roles; approval workflows; custom branding; multiple presentation modes; integrations/webhooks; audit log UI; advanced branching; multilingual form content; organization workspaces.
+Do not implement P1/P2 before P0 works end-to-end across two different devices and separate network sessions. Feature completion is not measured by the number of buttons; it is measured by reliable user outcomes.
+5. End-to-end user journeys
+5.1 Administrator journey
+Visits the DataForge landing page and understands the product in seconds.
+Creates an administrator account and verifies their email if email verification is enabled.
+Signs in and lands on a useful dashboard with clear primary action: Create form.
+Creates a form, adds questions, edits labels/options/required state and previews it.
+Saves a draft. The interface clearly indicates saved versus unsaved changes.
+Publishes the form and receives a stable public URL plus copy/share/QR options.
+Shares the link. Respondents can open it without creating a DataForge account.
+Returns to the workspace and sees submissions arrive in a central response list.
+Inspects individual records, searches/filters, exports CSV and reviews basic summary metrics.
+Can close submissions, unpublish, duplicate or delete a form with clear confirmation and recovery expectations.
+5.2 Respondent journey
+Opens a public form URL on phone, tablet or desktop.
+Sees the form title, description, owner-provided context and relevant privacy notice.
+Completes questions with clear required markers, input hints and accessible validation.
+Receives useful field-level error messages and can correct mistakes without losing entered data.
+Passes an appropriate anti-abuse check when required; the challenge should not be a needless obstacle for every low-risk visitor.
+Submits once and sees a clear confirmation state.
+If the network fails, sees an honest failure or pending-sync state; the interface must never falsely claim the server received the response.
+5.3 Critical cross-device scenario
+An administrator creates and publishes a form on a laptop. They share the URL with 100 respondents. Those respondents submit from their own phones or computers, potentially from different networks and locations. The administrator later opens DataForge on another device and sees the centrally stored responses. This is the architectural acceptance test. Local browser storage alone cannot satisfy it.
+6. Information architecture
+Area
+Primary screens
+Purpose
+Public site
+Landing, features, use cases, sign-in, sign-up
+Explain value and convert administrators.
+Workspace
+Dashboard, forms, templates (optional)
+Provide an operational home and access to owned forms.
+Form builder
+Builder, preview, settings, publish panel
+Design, configure and publish a form.
+Responses
+All responses, form responses, response detail
+Search, inspect, manage and export records.
+Insights
+Form overview, response summaries
+Present transparent descriptive statistics.
+Account
+Profile, security, preferences
+Manage administrator account and preferences.
+Public respondent
+Public form, submission success, closed/expired states
+Collect responses without requiring a platform account.
+6.1 Navigation principles
+•  Persistent workspace navigation on desktop; compact, predictable navigation on small screens.
+•  The active location must be obvious. Avoid duplicate navigation patterns that compete.
+•  Destructive actions must be visually distinct and require confirmation.
+•  Keep form-specific actions near the form context; avoid scattering settings across unrelated screens.
+7. Functional requirements
+7.1 Authentication and administrator account — P0
+•  Sign-up, sign-in, sign-out and session restoration.
+•  Email verification and password reset if supported by the selected auth configuration.
+•  Protected routes: unauthenticated users cannot access workspace data.
+•  Clear expired-session and permission-denied handling.
+•  Account ownership must be determined from the authenticated server-side identity, never from a user ID supplied by the browser.
+7.2 Dashboard — P0
+•  Show useful high-level counts: total forms, published forms, total responses and recent activity.
+•  Provide a primary create-form action and a recent forms list.
+•  Display meaningful empty states for a new account.
+•  Metrics must be calculated from authorized server data and must not be fabricated or hardcoded.
+7.3 Form management — P0
+•  Create, read, rename, duplicate, publish, unpublish and delete owned forms.
+•  Search and sort forms; provide useful status labels (Draft, Published, Closed/Archived where applicable).
+•  Prevent accidental loss through confirmation and clear delete semantics.
+•  A public URL must use a non-guessable public identifier or slug strategy; internal database IDs should not be treated as secret authorization.
+7.4 Form builder — P0
+The builder is the core creation workspace. It should feel precise and calm rather than like a dense admin console.
+•  Support form title, description and optional introductory content.
+•  Add, edit, duplicate, reorder and delete fields.
+•  Field settings: label, description/help text, required flag, placeholder where applicable, validation and options.
+•  Preview the respondent experience at realistic viewport sizes.
+•  Save draft and publish as separate, explicit actions.
+•  Protect unsaved work with a reliable dirty-state indicator and navigation warning.
+•  Use stable field identifiers; never use the visible label as the database key.
+Field type
+P0 behaviour
+Short text
+Single-line input, length limits, required and optional pattern validation.
+Long text
+Multiline input, sensible length limits.
+Email
+Email-format validation; do not imply ownership verification.
+Number
+Numeric input, min/max and integer/decimal rules.
+Date
+Valid date input with supported range constraints.
+Single choice
+Select or radio presentation; options are stable values with display labels.
+Rating
+Accessible numeric or star rating with keyboard support.
+Dropdown
+Single selection from configured options.
+Additional types such as checkbox groups, file upload, phone, URL, matrix, signature and ranking should be added only after their storage, validation, accessibility, abuse and export behaviour is designed.
+7.5 Publishing and sharing — P0
+•  Publish only a valid form with a supported schema version.
+•  Show the public URL with copy action and clear confirmation.
+•  Support unpublish/close and reopening with clear state transitions.
+•  Public form access must not expose owner workspace routes or response data.
+•  Form availability settings (start/end date, response cap) may be P1 unless needed by the approved use case.
+7.6 Public form runner — P0
+•  Render form fields from the published schema, not from hardcoded per-form markup.
+•  Validate on the client for usability and again on the server for security and integrity.
+•  Preserve answers when a validation error occurs.
+•  Show field-level errors, a form-level summary where useful and accessible success confirmation.
+•  Prevent accidental double-click duplicates through client state plus server idempotency.
+•  Do not expose submissions, admin identifiers or internal metadata to respondents.
+7.7 Responses and records — P0
+•  Show responses for a form and an account-wide response view if useful.
+•  Search/filter/sort and paginate at the server for larger datasets.
+•  Open a response detail view with submitted values and submission timestamp.
+•  CSV and XLSX exports must respect the same authorization as the response table.
+•  Deletion/editing must have explicit semantics and must not corrupt analytics or version history.
+•  Keep a stable link between each response and the exact form version used at submission.
+7.8 Insights — P0
+•  Show total submissions and response trends over time where there is sufficient data.
+•  Show field-level counts/distributions for supported question types.
+•  Make denominators and treatment of blank answers explicit.
+•  Do not imply causation, statistical significance or representativeness.
+•  Provide a route from a chart/summary to the underlying records when appropriate.
+7.9 Settings — P0/P1
+•  P0: account profile, theme preference, basic form status/settings.
+•  P1: response limits, close date, confirmation message, respondent edit policy, one-response controls where technically defensible.
+•  Avoid claiming that one response per IP equals one response per person.
+8. UI/UX and visual design direction
+8.1 Overall aesthetic
+DataForge should feel like a polished, modern productivity SaaS: restrained, confident, precise and calm. Visual quality comes from hierarchy, spacing, typography, alignment, component consistency and excellent states—not from filling every surface with gradients, glass effects or animation.
+8.2 Visual system
+System
+Direction
+Brand
+Deep ocean ink (#102A33) and a restrained ocean-teal accent (#087F8C); use bright teal (#4DD0C8) on dark surfaces after contrast checks. Keep backgrounds and most UI surfaces neutral.
+Typography
+Highly legible sans-serif family; clear distinction among page title, section title, labels, body, metadata and helper text.
+Spacing
+Consistent spacing scale; generous page breathing room; dense data tables remain readable.
+Surfaces
+Small set of surface elevations, subtle borders and restrained shadows. Avoid excessive cards inside cards.
+Radius
+Consistent corner-radius scale; do not mix arbitrary radii.
+Icons
+One coherent icon family and consistent stroke/size; icon-only controls require accessible labels.
+Motion
+Subtle transitions for feedback and orientation; respect reduced-motion preferences.
+Data visualisation
+Simple, readable charts with labelled axes, units and accessible alternatives.
+8.3 Light and dark themes
+•  Both themes are first-class and must be designed, implemented and QA-tested—not generated by a crude inversion.
+•  Use semantic design tokens for background, surface, elevated surface, text, muted text, border, accent, success, warning, danger and focus.
+•  Check contrast for normal text, disabled controls, charts, placeholders, borders and focus indicators.
+•  Persist the administrator's preference; respect system preference on first visit if appropriate.
+8.4 Required UI states
+•  Default
+•  Hover (where applicable)
+•  Keyboard focus
+•  Pressed/active
+•  Selected
+•  Disabled
+•  Loading/skeleton
+•  Empty
+•  Validation error
+•  Network/server error
+•  Success/confirmation
+•  Permission denied
+•  Expired/closed form
+•  Unsaved changes
+8.5 Interaction quality
+•  Every control must do what its label promises; no decorative buttons or dead-end controls.
+•  Use clear labels, helper text and error messages; do not rely on placeholder text as the only label.
+•  Provide undo or confirmation for destructive operations where appropriate.
+•  Use toast messages sparingly; important outcomes also need persistent page-level feedback.
+•  Avoid hover-only functionality. Every action must be reachable by touch and keyboard.
+•  Do not use animation to conceal latency or to make a slow interaction appear complete.
+8.6 Design references
+Study the interaction quality and component patterns of Google Forms, Microsoft Forms, Typeform, Jotform, Linear, Notion and other well-crafted productivity products. Use them for analysis, not direct copying. Maintain DataForge's own visual language and information architecture.
+9. Responsive design and accessibility
+Responsive quality is a release gate for every milestone, not a final polish task.
+Viewport class
+Required behaviour
+Small phones: 320–375 px
+Single-column layouts; readable labels; no horizontal page overflow; touch-friendly controls; compact navigation.
+Large phones: 390–430 px
+Use available width without oversized gutters; form controls remain comfortable.
+Mobile landscape: e.g. 844×390
+Respect short viewport height; avoid clipped dialogs and fixed panels that consume the screen.
+Tablet portrait: around 768×1024
+Adaptive navigation; builder uses segmented Library/Canvas/Inspector rather than squeezed desktop columns.
+Tablet landscape: around 1024×768
+Builder may use adaptive two-panel layout with inspector drawer.
+Laptop: 1280–1440 px
+Full workspace navigation and efficient builder layout.
+Large desktop: 1920×1080
+Constrain content width; do not stretch text and forms across the entire display.
+•  Aim for touch targets around 44×44 CSS pixels for primary interactive controls.
+•  Use semantic HTML, correct heading order, form labels, keyboard navigation and visible focus.
+•  Support zoom/reflow and avoid fixed widths that break at 200% zoom.
+•  Use accessible names for icon buttons and meaningful alt text for informative imagery.
+•  Respect prefers-reduced-motion and avoid colour as the only carrier of meaning.
+•  Test both themes at every representative viewport and after orientation changes.
+9.1 Builder-specific responsive behaviour
+•  Desktop: three logical regions—field library, central canvas, contextual inspector.
+•  Tablet landscape: canvas remains primary; inspector may become a drawer or secondary panel.
+•  Tablet portrait: segmented Library / Canvas / Inspector views.
+•  Phone: dedicated Library, Canvas and Inspector screens; never cram three columns into a phone.
+•  Reordering must have a touch-accessible alternative to drag-and-drop, such as move up/down actions.
+10. Technical architecture
+10.1 Recommended architecture
+A cloud-backed architecture is necessary for the cross-device collection scenario. Browser-only localStorage or IndexedDB cannot centralize responses from many independent respondents.
+Layer
+Recommended technology
+Responsibility
+Frontend
+HTML5, CSS3, vanilla JavaScript modules
+Landing site, admin workspace, builder, public form runner and UI state.
+Backend platform
+Supabase (subject to course approval)
+Managed authentication, PostgreSQL database, generated APIs, Realtime and Edge Functions.
+Database
+PostgreSQL
+Persistent relational data, constraints, indexes, ownership and versioning.
+Security
+PostgreSQL Row Level Security + server-side validation
+Enforce data access and safe public submission.
+Public submission endpoint
+Supabase Edge Function or equivalent trusted server endpoint
+Verify anti-abuse token, validate schema and payload, enforce limits, persist submission.
+Local persistence
+IndexedDB where justified
+Draft recovery and optional offline submission queue; not the source of truth.
+Hosting
+Static hosting such as Vercel or Netlify
+Serve the frontend over HTTPS.
+Source control
+Git and GitHub
+Version history, collaboration, review and reproducible releases.
+10.2 Architecture flow
+Administrator browser → Supabase Auth → protected admin operations → PostgreSQL with RLS. Respondent browser → public form definition endpoint → form UI → secure submission endpoint → server-side anti-abuse and schema validation → PostgreSQL transaction. Admin browser reads authorized response records from PostgreSQL; optional Realtime events refresh the UI.
+10.3 Technology constraints
+•  No React, Next.js, TypeScript or framework-based frontend unless explicitly approved by the course.
+•  Vanilla JavaScript modules should be organized by responsibility; avoid one enormous script.
+•  Use the Supabase JavaScript SDK only if permitted and compatible with the no-framework rule; otherwise use documented REST interfaces with fetch.
+•  Never expose Supabase service-role keys, database passwords or CAPTCHA secrets in browser code, source control or public configuration.
+•  The public/publishable key is not a secret; its safety depends on correctly configured RLS and server-side controls.
+•  Use environment-specific configuration and keep development and production projects/data separated.
+10.4 Proposed data model
+The schema below is a starting model, not permission to create tables without reviewing the existing M1–M7 code and mapping its current form/field/record model.
+Entity
+Purpose and key fields
+profiles
+Administrator profile; primary key linked to auth user ID; display name and timestamps.
+forms
+Owner ID, title, description, status, public identifier, created/updated timestamps, current published version reference.
+form_versions
+Immutable published schema snapshots; form ID, version number, schema JSON or normalized representation, published timestamp.
+submissions
+Form ID, form-version ID, submission UUID/idempotency key, submitted timestamp, status and minimal abuse metadata if justified.
+submission_answers
+Submission ID, stable field ID, typed/JSONB answer value; indexed appropriately for supported queries.
+form_collaborators (P2)
+Form ID, user ID, role and invitation/acceptance state.
+audit_events (P1/P2)
+Security-relevant ownership/configuration events with carefully limited retention.
+Design decision to resolve before migration: whether fields are stored as normalized rows per immutable form version, or as a validated JSON schema snapshot with answer records linked to stable field IDs. Either can work. Choose based on query needs, migration complexity and ability to preserve historical meaning. Do not mix competing representations casually.
+10.5 Form versioning
+•  Publishing creates an immutable version snapshot.
+•  Every submission references the exact published version it answered.
+•  Editing a published form creates a new draft and, when republished, a new version; old submissions retain their original field meaning.
+•  Response views and exports use the submission's version metadata, not only the current form definition.
+10.6 Data integrity
+•  Use UUIDs or similarly robust identifiers for records and fields.
+•  Use foreign keys, unique constraints, check constraints and indexes where appropriate.
+•  Use transactions for multi-row submission persistence.
+•  Use server timestamps as the authoritative submission time.
+•  Use idempotency keys to make network retries safe.
+•  Paginate and filter server-side as response volume grows.
+•  Define deletion and retention semantics before implementing cascading deletes.
+11. Security, privacy and abuse prevention
+11.1 Security model
+Authentication answers who is signed in. Authorization answers what that identity is allowed to access. Bot mitigation estimates whether an interaction is automated or abusive. These are separate controls and must not be conflated.
+•  Only administrators need DataForge accounts for the initial public-form model.
+•  Respondents may submit public forms without signing up.
+•  Administrators may read or manage only forms and submissions they own, unless a future collaboration permission grants access.
+•  Enforce ownership in database RLS policies and trusted server code; hiding a button is not authorization.
+•  Public respondents must never receive direct permission to read submissions.
+11.2 Public submission defence
+No single CAPTCHA or browser check can guarantee that a submission came from a human. Use layered controls and treat risk signals proportionately.
+Honeypot field: a hidden field that ordinary users do not fill; reject or flag suspicious submissions when it is populated.
+Challenge provider: consider Cloudflare Turnstile or an equivalent privacy-conscious challenge. Verify its token on the server; never trust a client-side pass flag.
+Rate limiting: apply limits by form and suitable abuse signals, ideally at the edge/server layer. Avoid simplistic IP-only blocking that harms shared networks.
+Submission timing: use as a weak risk signal only; do not reject solely because a person responds quickly.
+Payload/schema validation: reject unknown field IDs, invalid values, oversized payloads, closed/unpublished forms and invalid versions.
+Idempotency: prevent duplicate writes caused by retries or repeated clicks.
+Monitoring: detect unusual spikes and provide the form owner with appropriate controls or alerts.
+11.3 Important limitations
+•  CAPTCHA is friction and cost for attackers, not proof of a person's identity.
+•  One response per IP is not one response per person; households, campuses and offices share IP addresses.
+•  A respondent-provided email is not verified unless a verification process is implemented.
+•  A public URL can be shared widely; obscurity is not authorization.
+•  Offline submissions cannot be fully trusted until they reach the server and pass server-side checks.
+11.4 Privacy principles
+•  Collect personal data only when the form owner has a clear purpose.
+•  Show a privacy notice appropriate to the data being requested and the form context.
+•  Do not silently collect respondent identity or persist unnecessary IP/device fingerprints.
+•  If limited metadata is used for abuse prevention, document purpose, access and retention.
+•  Provide clear deletion and export behaviour for administrators.
+•  Use HTTPS; restrict secrets; avoid logging full response contents unnecessarily.
+•  Do not claim legal compliance (GDPR, DPDP or other regimes) without a real legal and technical review.
+11.5 Security profiles (possible P1)
+Profile
+Illustrative behaviour
+Standard
+Low-friction public form, honeypot, server validation, conservative rate limits; challenge when risk is elevated.
+Enhanced
+Challenge required more often, tighter rate limits and optional response caps.
+Restricted
+Invitation/access code or verified email workflow where the use case genuinely needs controlled access.
+These profiles must be designed with abuse, accessibility and privacy trade-offs documented. They are not a promise that a form can be made immune to abuse.
+12. Offline and resilience strategy
+Cloud PostgreSQL is the source of truth. IndexedDB is a local aid, not a competing database.
+•  P0: handle online failures honestly; preserve in-progress respondent answers in the current session where feasible.
+•  P1: optionally cache a public form schema and maintain a local pending-submission queue.
+•  Every queued submission has a unique idempotency key and a visible state: Pending, Syncing, Synced or Failed.
+•  Only mark a response Synced after the server acknowledges successful persistence.
+•  On reconnection, retry safely with backoff and idempotency; show permanent validation failures for user correction.
+•  Do not promise offline submission if the form requires a live challenge token or other online-only check; explain the limitation.
+•  For admin draft recovery, store local working copies carefully and resolve conflicts rather than silently overwriting newer server state.
+13. Analytics and reporting
+13.1 P0 analytics
+•  Total response count and a simple response-over-time chart.
+•  Per-question summaries for supported types: counts, distributions, averages only where meaningful.
+•  Completion and missing-answer handling clearly defined.
+•  Exportable CSV with stable column mapping and understandable headers.
+13.2 Analytics integrity rules
+•  Every metric must have a written definition and a reproducible calculation.
+•  State whether deleted, test, partial or invalid submissions are included.
+•  Do not average categorical labels or treat ordinal ratings as interval data without explaining the choice.
+•  Use timezone-aware timestamps and state the timezone used in charts/exports.
+•  Charts must include labels, units, empty states and accessible textual summaries.
+•  Never invent sample sizes or show misleading precision.
+13A. Data portability, imports and exports
+13A.1 Portability is a core product principle — P0
+DataForge must never make the administrator dependent on proprietary exports or a closed data format. Users own the practical ability to retrieve and reuse the responses they are authorized to access. External tools—including Excel, Python, R, business intelligence software and independent AI assistants—may analyze exported files. DataForge itself contains no AI functionality.
+•  Export response data in CSV (.csv) and Excel Workbook (.xlsx) formats.
+•  Import response datasets from CSV (.csv) and Excel Workbook (.xlsx) files into an explicitly selected destination form or a dedicated imported dataset, depending on the chosen product model.
+•  Explain the difference between importing response records and importing a form definition. P0 is response-data import; form-template import is a separate future capability.
+13A.2 Export experience — P0
+•  Provide Export from a form response view and, where meaningful, from a selected dataset or filtered view.
+•  Let the user choose CSV or XLSX; clearly state whether export includes all records, filtered records or selected records.
+•  Include stable field IDs or machine-readable metadata where useful, alongside readable question labels; preserve form version meaning.
+•  Use explicit handling for dates/time zones, blank values, multi-select answers, numbers and special characters.
+•  Prevent spreadsheet formula injection by safely encoding cells that start with spreadsheet formula prefixes, while preserving data meaning as much as possible.
+•  For XLSX, use a clear worksheet name, readable header row and appropriate cell types; avoid silently coercing identifiers into numbers.
+•  Generate exports only from authorized server data; handle large exports without freezing the browser and explain practical size limits.
+•  Do not watermark, deliberately degrade, or arbitrarily restrict exports as a lock-in tactic.
+13A.3 Import experience — P0
+•  Upload or choose a .csv or .xlsx file with clear supported size and row limits.
+•  Preview the file before writing anything: detected sheet, headers, row count and a sample of rows.
+•  For XLSX with multiple worksheets, allow selection of the worksheet; never assume the first sheet is correct.
+•  Provide a column-to-field mapping screen, with automatic suggestions but explicit user review.
+•  Validate required fields, field types, allowed options, dates, number ranges, encoding and malformed rows.
+•  Show a pre-import report: valid rows, invalid rows, skipped rows, duplicate candidates and the planned destination.
+•  Choose and explain duplicate policy: reject, skip or import as separate records; do not silently overwrite existing responses.
+•  Require explicit confirmation before committing; support all-or-nothing import or a documented partial-import policy.
+•  Mark imported records with provenance (import batch, timestamp, source type) so they can be distinguished from public submissions.
+•  Ensure imports cannot bypass ownership authorization, field validation, audit expectations or quotas.
+13A.4 Import/export acceptance tests
+•  Export a real response dataset as CSV and XLSX; open both in common spreadsheet tools and verify headers, values and Unicode text.
+•  Re-import a valid export into an appropriate test destination; verify row counts, mappings, missing values and provenance.
+•  Test malicious spreadsheet formula strings, malformed files, extra columns, duplicate records, invalid dates and oversized files.
+•  Test a form edited after earlier submissions: exported historical answers must retain their original meaning.
+•  Confirm administrator B cannot import into or export administrator A’s data.
+14. Quality engineering and testing
+14.1 Test strategy
+Test layer
+What to verify
+Unit
+Schema validation, field rules, serialization, formatting, filtering and pure calculations.
+Integration
+Auth ownership, database policies, form publishing, version association, submission transaction and export.
+End-to-end
+Admin creates → publishes → respondent submits from separate session/device → admin sees response; exported data can be re-imported safely.
+Security
+Unauthenticated access, cross-account access, RLS bypass attempts, malformed payloads, challenge verification, rate limits and secret exposure.
+Responsive
+Representative mobile, tablet, landscape, laptop and large desktop viewports.
+Accessibility
+Keyboard-only flow, focus order, labels, errors, contrast, screen-reader names and reduced motion.
+Regression
+Existing M1–M7 workflows continue working after each milestone.
+14.2 Release acceptance checklist
+•  No console errors or broken navigation in the main journeys.
+•  No horizontal overflow at supported phone widths.
+•  Light and dark themes both pass visual review.
+•  All visible controls have working behaviour.
+•  Public form can be submitted without respondent account.
+•  Admin data is isolated between accounts.
+•  Submission survives refresh and appears on a second admin device/session.
+•  Invalid, expired, unpublished and closed form states behave correctly.
+•  CSV and XLSX exports match the selected records and respect authorization.
+•  No service-role key, CAPTCHA secret or database credential is present in frontend assets.
+•  Automated tests pass and manual smoke tests are recorded.
+15. Deployment, operations and maintenance
+•  Use GitHub as the source of truth; commit in small, reviewable changes.
+•  Use separate development and production backend environments.
+•  Deploy the static frontend over HTTPS.
+•  Configure environment variables in the hosting provider, not in committed source files.
+•  Document database migrations and RLS policies in version control.
+•  Maintain a backup/export procedure appropriate to the selected backend plan; do not assume a free tier provides every backup feature.
+•  Monitor errors, failed submissions, unusual traffic and backend quota usage.
+•  Have a recovery procedure for accidental deletion or a broken migration.
+•  Document deployment steps so another team member can reproduce the release.
+16. Milestone roadmap
+The first seven milestones have already established a design foundation, landing page, application shell, dashboard, form management, builder and public form runner using local persistence. The next phase must evolve that implementation into a real multi-user cloud product without discarding working code.
+Milestone
+Outcome
+Exit gate
+M0 — Repository audit
+Inventory M1–M7 code, tests, storage contracts, routes and known defects; map local model to cloud model.
+Written migration plan; no code rewrite.
+M8 — Backend foundation
+Supabase project, environment configuration, schema migrations, Auth, profiles, RLS and admin ownership.
+Two admin accounts cannot access each other's data; secrets protected.
+M9 — Cloud forms and publishing
+Persist forms, draft/published states, immutable published versions and public identifiers.
+Admin creates on device A; published form opens on device B.
+M10 — Secure public submission
+Public schema read, Edge Function, server validation, Turnstile verification, rate limits and idempotency.
+Anonymous respondent submission persists once and is visible to owner.
+M11 — Response management
+Central response list/detail, server pagination/filtering and CSV/XLSX export plus CSV/XLSX import.
+Owner sees cross-device records; unauthorized users cannot.
+M12 — Insights
+Reliable summary calculations and charts linked to source records.
+Metrics reconcile with database records and documented definitions.
+M13 — Resilience and polish
+Optional IndexedDB queue, robust error states, responsive/accessibility hardening.
+Offline/online state never misreports persistence; all viewports pass.
+M14 — Release readiness
+Deployment, security review, documentation, demo script and viva preparation.
+End-to-end acceptance checklist passes.
+Milestone order may be adjusted after M0 if the audit reveals dependencies. Do not implement the old local-only M8 response-management plan unchanged; the backend transition changes the correct sequence.
+17. Repository and code quality standards
+•  Use semantic HTML and modular CSS/JavaScript with clear file responsibilities.
+•  Separate data access, validation, domain logic and UI rendering.
+•  Keep Supabase calls behind a small data-access layer rather than scattering raw queries across every screen.
+•  Centralize schema validation and field-type definitions so builder, preview, public runner and export agree.
+•  Use consistent naming, formatting, comments for non-obvious decisions and meaningful error handling.
+•  Avoid giant files, duplicated business rules, hidden global state and fragile DOM selectors.
+•  Do not introduce a dependency without explaining its purpose, size, licence and compatibility with course constraints.
+•  Write tests for bug fixes and new business rules.
+•  Do not suppress errors merely to make the UI appear successful.
+•  Keep README, setup instructions, environment variable examples and migration instructions current.
+18. Definition of done for every milestone
+•  The milestone's user outcome and acceptance criteria are written before implementation.
+•  The coding agent has inspected relevant existing files and proposed a minimal change plan.
+•  The implementation preserves completed functionality unless a justified migration is approved.
+•  Automated tests pass; new tests cover new behaviour.
+•  Manual desktop, tablet and mobile checks are completed in light and dark themes.
+•  Keyboard and touch interactions are tested; no hover-only control is introduced.
+•  Error, loading, empty and success states are implemented.
+•  Security and data ownership implications are reviewed.
+•  The student receives a plain-language explanation of architecture, files changed, data flow and trade-offs.
+•  The student can demonstrate and explain the feature without relying on the coding agent.
+19. Student learning and viva standard
+The project is not complete merely because an AI coding agent produced working code. The student must understand the system well enough to explain, test and safely modify it.
+Required learning loop
+Understand the user problem and expected outcome.
+Understand the architecture and data flow before implementation.
+Implement one bounded milestone.
+Inspect the code, database changes and security policies.
+Run tests and manually reproduce the main scenario.
+Complete a viva checkpoint: explain what changed, why it changed, what could fail and how to modify it.
+Every milestone handover must include
+•  What changed and which files/tables/functions were added or modified.
+•  A plain-language explanation of the relevant concepts.
+•  A sequence diagram or step-by-step data flow where useful.
+•  How to run and test the feature.
+•  Known limitations and unresolved decisions.
+•  Five likely viva questions with accurate answers.
+•  A small modification exercise for the student to perform or explain.
+The student must not claim to have independently authored generated code. They should accurately describe their role in directing, inspecting, testing, understanding and improving the implementation.
+20. Product metrics
+Metric
+Definition / use
+Form creation completion
+Share of started form creations that reach a saved draft; diagnose builder friction.
+Publish success rate
+Share of valid drafts successfully published.
+Submission success rate
+Server-accepted submissions divided by valid submission attempts; distinguish bot rejections and network failures.
+Time to first form
+Time from administrator sign-up to first saved form.
+Time to first response
+Time from publish to first accepted submission.
+Import/export success
+Successful authorized imports/exports divided by their respective attempts.
+Reliability
+Failed requests, failed submissions and service availability tracked separately.
+Metrics should be instrumented only when definitions and collection practices are clear. Do not collect behavioural data that is unnecessary for operating the product.
+21. Risks and decisions requiring explicit approval
+Decision / risk
+Required action
+Faculty approval for Supabase
+Confirm external backend services and SDK/API use are permitted before committing to production architecture.
+Frontend constraint
+Keep HTML/CSS/vanilla JS; verify whether a CDN SDK is acceptable or use REST fetch.
+Migration from localStorage
+Audit current data shape and create a reversible migration plan; preserve existing user work where possible.
+Public abuse controls
+Choose challenge provider, server verification, rate limits, retention and accessibility approach.
+Form schema strategy
+Choose normalized versioned fields or immutable schema snapshots after evaluating query and migration needs.
+Deletion and retention
+Define what deleting a form does to versions, responses, exports and backups.
+Offline submission
+Define exact supported behaviour and do not promise it before testing challenge-token and sync edge cases.
+Privacy and legal statements
+Review applicable Indian privacy requirements and any other relevant jurisdiction before public launch.
+22. Explicit non-goals: no AI
+The following are deliberately excluded from DataForge's product scope and roadmap:
+•  AI form creation or question generation.
+•  AI rewriting, suggestions or question-quality scoring.
+•  AI response summarization or sentiment analysis.
+•  Natural-language chat with form data.
+•  AI-generated charts, insights, predictions or recommendations.
+•  AI bots or autonomous agents operating the workspace.
+Conventional software automation is allowed where it is deterministic and transparent: validation, branching rules configured by the form owner, descriptive statistics, filtering, exports, notifications and scheduled closure. These are ordinary product capabilities, not AI.
+23. Final product acceptance scenario
+DataForge's core release is accepted only when the following scenario works reliably:
+Administrator A creates an account and signs in.
+Administrator A creates a form with multiple supported field types and validation rules.
+Administrator A previews, saves and publishes the form.
+DataForge produces a public URL that can be opened in a private browser session without an account.
+Respondent 1 opens the form on a phone and submits valid answers without signing up.
+The server verifies the form is published, validates the schema and answers, applies anti-abuse checks and stores the submission exactly once.
+Respondent 1 sees a success confirmation only after server acceptance.
+Administrator A opens the workspace on another device and sees the new response.
+Administrator A opens the response detail and exports records to CSV or Excel (.xlsx).
+Administrator B signs in and cannot read, modify or export Administrator A's forms or responses.
+The flow works at phone, tablet and desktop widths in both light and dark themes.
+24. Closing product principle
+DataForge should earn trust through execution.
+A smaller set of complete, secure, understandable and beautifully executed capabilities is stronger than a large collection of unfinished features. The goal is not to look like a giant product in screenshots. The goal is to behave like a dependable product in real use.

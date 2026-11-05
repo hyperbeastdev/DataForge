@@ -1,0 +1,134 @@
+{
+  "audit_date": "2026-11-05",
+  "checkpoint": "1be9974",
+  "checkpoint_tag": "checkpoint/pre-blueprint-v2-cleanup-2026-11-05",
+  "scope": "All original project content except OS metadata; audit browser output excluded",
+  "files": [
+    {
+      "original_path": "Documents/DataForge_Project_Blueprint_Rich_Design (1).docx",
+      "bytes": 31098,
+      "sha256": "3acc3a9fce5961c0d97280e5a7d3182fbda99f45e998f516069d95c64097c18d",
+      "disposition": "archived; mixed obsolete product scope and unverified course constraints; permanent deletion pending owner approval",
+      "current_path": "docs/history/DataForge_Project_Blueprint_v1.docx"
+    },
+    {
+      "original_path": "main/_preview.html",
+      "bytes": 32199,
+      "sha256": "d560c678f8aa9ad260919c42f319850cb1f4ac4dbcd40e55c9abddcbb31ccd8e",
+      "disposition": "preserved unchanged",
+      "current_path": "main/_preview.html"
+    },
+    {
+      "original_path": "main/app.html",
+      "bytes": 64111,
+      "sha256": "240cd8309b8259b06df550612acc7023abbe95b82cae07f116607557b594fbb3",
+      "disposition": "preserved unchanged",
+      "current_path": "main/app.html"
+    },
+    {
+      "original_path": "main/css/base.css",
+      "bytes": 5055,
+      "sha256": "21fec317f12e0eb60d896754c5efc6b21f24fcae065c9a5558d7a6e0a44b2849",
+      "disposition": "preserved unchanged",
+      "current_path": "main/css/base.css"
+    },
+    {
+      "original_path": "main/css/components.css",
+      "bytes": 30564,
+      "sha256": "500c151ee5676556fd6e763541094958a0b0f70806e202e0b3e606b9ef32734b",
+      "disposition": "preserved unchanged",
+      "current_path": "main/css/components.css"
+    },
+    {
+      "original_path": "main/css/landing.css",
+      "bytes": 24692,
+      "sha256": "99197f84d7c89f49a1b23ddb4c40fe62cb0523673b10ab30a5a6140efd3a7aef",
+      "disposition": "preserved unchanged",
+      "current_path": "main/css/landing.css"
+    },
+    {
+      "original_path": "main/css/pages.css",
+      "bytes": 34962,
+      "sha256": "d494720d6b3f080d7ec7fb5650c4b16778b1763892bc1f89e67e296abfafef8d",
+      "disposition": "preserved unchanged",
+      "current_path": "main/css/pages.css"
+    },
+    {
+      "original_path": "main/css/tokens.css",
+      "bytes": 5693,
+      "sha256": "5bd8f14fc55f7b4fa506256cf7d14d7ba8d8c4b537ade112538aebe3e6029072",
+      "disposition": "preserved unchanged",
+      "current_path": "main/css/tokens.css"
+    },
+    {
+      "original_path": "main/index.html",
+      "bytes": 22429,
+      "sha256": "4fcf447dd6dc6efc01a44537aba02b9593d9bf79c6a6ffa5483c255f3ec2b5d3",
+      "disposition": "preserved unchanged",
+      "current_path": "main/index.html"
+    },
+    {
+      "original_path": "main/js/app.js",
+      "bytes": 16625,
+      "sha256": "c1277e9d1a1fb64553d0d9dd5494f927e90c95654ca03383475d912989ced014",
+      "disposition": "preserved unchanged",
+      "current_path": "main/js/app.js"
+    },
+    {
+      "original_path": "main/js/builder.js",
+      "bytes": 41288,
+      "sha256": "f9abb30231750a15f110281dacb88142bab0264bf52762b1dd327bc2f1938664",
+      "disposition": "preserved unchanged",
+      "current_path": "main/js/builder.js"
+    },
+    {
+      "original_path": "main/js/dashboard.js",
+      "bytes": 15870,
+      "sha256": "a979b2d5579eb787732eca74915bd8609c430e49bcbdde9e8611d928bf51082d",
+      "disposition": "preserved unchanged",
+      "current_path": "main/js/dashboard.js"
+    },
+    {
+      "original_path": "main/js/form-runner.js",
+      "bytes": 26148,
+      "sha256": "afa9a14d8d29f6589f0240bdd5b134bed05722f8ca4fc445e1c4ebe448759cad",
+      "disposition": "preserved unchanged",
+      "current_path": "main/js/form-runner.js"
+    },
+    {
+      "original_path": "main/js/forms-list.js",
+      "bytes": 24439,
+      "sha256": "652b9ef2c6487e17ea966f1e304bd44163a64a2cf193552bdbc033090775a38b",
+      "disposition": "preserved unchanged",
+      "current_path": "main/js/forms-list.js"
+    },
+    {
+      "original_path": "main/js/schema.js",
+      "bytes": 9919,
+      "sha256": "29cd935cc132bae10f1a66671959af53666adbd8e368ac1a4facd8c868a7c4f0",
+      "disposition": "preserved unchanged",
+      "current_path": "main/js/schema.js"
+    },
+    {
+      "original_path": "main/js/state.js",
+      "bytes": 3442,
+      "sha256": "6acf05ee6e19e9a471af693d150ecfdef91b8a34a7f4a9cc969382640dbab7ee",
+      "disposition": "preserved unchanged",
+      "current_path": "main/js/state.js"
+    },
+    {
+      "original_path": "main/js/storage.js",
+      "bytes": 10095,
+      "sha256": "deae49a9e9612ba2202b3dbbf151051c1dadbec7a743980e0232698736ce7188",
+      "disposition": "preserved unchanged",
+      "current_path": "main/js/storage.js"
+    },
+    {
+      "original_path": "main/js/validation.js",
+      "bytes": 5395,
+      "sha256": "dbc7f950ce4b91aff7d0c3903ace45b94417f35fa014616255cce81c87971cfc",
+      "disposition": "preserved unchanged",
+      "current_path": "main/js/validation.js"
+    }
+  ]
+}

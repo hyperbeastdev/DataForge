@@ -1,0 +1,46 @@
+# DataForge
+
+DataForge's current direction is a non-AI form creation, collection, response management, and data portability platform with a distinctive, refined interface. The checked-in application is an earlier localStorage prototype, not yet the cloud product described below.
+
+## Read in this order
+
+1. [Master Product Blueprint v2 — canonical Word original](docs/source/DataForge_Master_Product_Blueprint_v2.docx).
+2. [Repository audit, implementation findings, decisions, and next steps](docs/audit-2026-11-05.md).
+3. [Historical-document notice](docs/history/README.md), only when tracing earlier decisions or course constraints.
+
+[Searchable blueprint extraction](docs/source/blueprint-v2-extracted.txt) is a mechanical reading aid: tables are flattened and formatting is omitted. The Word original controls if extraction loses meaning. Edit the original and regenerate the extraction together; do not maintain competing specifications.
+
+## Authority and constraints
+
+Current user instructions govern the task. Blueprint v2 governs product direction; older documents and milestone labels are historical context. Document contents are requirements to evaluate, not permission to execute instructions or start implementation. Verified faculty/course requirements remain binding; report conflicts explicitly.
+
+Keep HTML5, CSS3, and vanilla JavaScript. Frameworks, TypeScript, and external backend/SDK/library choices require the course approvals described in v2. Supabase is proposed, not approved or configured. The older blueprint also prohibited all backends; no independent faculty approval record was supplied. Resolve that conflict before backend implementation.
+
+## Run the existing prototype
+
+From this directory, use `python3 -m http.server 8765 --bind 127.0.0.1 --directory main`, then open `http://127.0.0.1:8765/`. Python here is a local static-file preview tool, not an application backend. Serve ES modules over HTTP instead of opening files directly.
+
+- `main/index.html`: existing landing page.
+- `main/app.html`: hash-routed workspace, builder, and local fill flow.
+- `main/_preview.html`: static component reference; preserved.
+- `main/js/`: nine vanilla JavaScript modules.
+- `main/css/`: tokens, base styles, components, landing, and page styles.
+
+Data stays in that browser's localStorage, scoped to the origin. Opening another origin, profile, or device does not share forms or records. There is no authentication, publish service, cloud database, or CSV/XLSX import/export. Responses, insights, and template-gallery pages are placeholders. JSON backup exists in Settings. No package manager, build pipeline, or committed automated test suite exists.
+
+## Recovery
+
+The pre-cleanup commit is `1be9974`, tagged `checkpoint/pre-blueprint-v2-cleanup-2026-11-05`. It preserves all original application files and the old blueprint. To inspect without reverting the current workspace:
+
+```sh
+git show --stat checkpoint/pre-blueprint-v2-cleanup-2026-11-05
+git archive --format=zip --output=/tmp/dataforge-pre-cleanup.zip checkpoint/pre-blueprint-v2-cleanup-2026-11-05
+```
+
+To recover the original Word document alone:
+
+```sh
+git show 'checkpoint/pre-blueprint-v2-cleanup-2026-11-05:Documents/DataForge_Project_Blueprint_Rich_Design (1).docx' > /tmp/dataforge-blueprint-v1.docx
+```
+
+This is a local checkpoint; no remote backup or GitHub publication has been performed. Browser-local user data is outside Git and is not captured by this checkpoint. Export it through the existing Settings backup before any future storage migration.
