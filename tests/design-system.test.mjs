@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { createEditor } from '../design/system/model.mjs';
-const css=readFileSync(new URL('../design/system/tokens.css',import.meta.url),'utf8');
+const css=readFileSync(new URL('../main/css/tidal/tokens.css',import.meta.url),'utf8');
 const themes=[...css.matchAll(/\.df-system(?:\[data-theme="dark"\])?\s*\{([^}]+)\}/g)].slice(0,2).map(m=>Object.fromEntries([...m[1].matchAll(/--df-([\w-]+):\s*(#[\da-f]{6})/g)].map(x=>[x[1],x[2]])));
 function luminance(hex){const c=hex.slice(1).match(/../g).map(h=>parseInt(h,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return c[0]*.2126+c[1]*.7152+c[2]*.0722;}
 function contrast(a,b){const [low,high]=[luminance(a),luminance(b)].sort((x,y)=>x-y);return(high+.05)/(low+.05);}
@@ -18,5 +18,5 @@ test('blank question blocks preview and retains the draft for correction',()=>{
  const editor=createEditor();editor.rename('   ');assert.equal(editor.preview(),false);assert.equal(editor.snapshot().mode,'edit');assert.equal(editor.snapshot().labels[0],'   ');editor.rename('Recovered');assert.equal(editor.preview(),true);
 });
 test('showcase static HTML, CSS and module references resolve locally',()=>{
- const base=resolve('design/system');for(const file of ['index.html','showcase.js','tokens.css','components.css','showcase.css']){const source=readFileSync(resolve(base,file),'utf8');const refs=[...source.matchAll(/(?:src|href)="([^"#]+)"/g),...source.matchAll(/from\s+'([^']+)'/g)];for(const m of refs){if(/^[a-z]+:/i.test(m[1]))continue;assert.ok(existsSync(resolve(dirname(resolve(base,file)),m[1])),`${file}: ${m[1]}`);}}
+ const base=resolve('design/system');for(const file of ['index.html','showcase.js','showcase.css']){const source=readFileSync(resolve(base,file),'utf8');const refs=[...source.matchAll(/(?:src|href)="([^"#]+)"/g),...source.matchAll(/from\s+'([^']+)'/g)];for(const m of refs){if(/^[a-z]+:/i.test(m[1]))continue;assert.ok(existsSync(resolve(dirname(resolve(base,file)),m[1])),`${file}: ${m[1]}`);}}
 });
