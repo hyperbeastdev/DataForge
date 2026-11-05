@@ -28,7 +28,7 @@ From this directory, use `python3 -m http.server 8765 --bind 127.0.0.1 --directo
 - `main/js/`: nine vanilla JavaScript modules.
 - `main/css/`: tokens, base styles, components, landing, and page styles.
 
-Data stays in that browser's localStorage, scoped to the origin. Opening another origin, profile, or device does not share forms or records. There is no authentication, publish service, cloud database, or CSV/XLSX import/export. Responses, insights, and template-gallery pages are placeholders. JSON backup exists in Settings. No package manager, build pipeline, or committed automated test suite exists.
+Data stays in that browser's localStorage, scoped to the origin. Opening another origin, profile, or device does not share forms or records. There is no authentication, publish service, cloud database, or CSV/XLSX import/export. Responses, insights, and template-gallery pages are placeholders. JSON backup exists in Settings. There is no package manager, application build step, or application behavior test suite. GitHub Actions runs dependency-free repository validation and tests of the validator; see the [workflow guide](docs/git-workflow.md).
 
 ## Recovery
 
