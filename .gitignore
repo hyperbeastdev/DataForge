@@ -1,2 +1,19 @@
 .DS_Store
 .playwright-mcp/
+
+# Local credentials and environment configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local tooling, dependencies, deployment metadata, and runtime output
+node_modules/
+.vercel/
+.supabase/
+supabase/.temp/
+supabase/.branches/
+*.log
+coverage/
