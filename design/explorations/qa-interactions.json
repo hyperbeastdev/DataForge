@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-06",
+  "scope": "Isolated study interactions only; not application tests",
+  "checks": [
+    {
+      "name": "tidal mobile inspector",
+      "passed": true
+    },
+    {
+      "name": "tidal mobile canvas",
+      "passed": true
+    },
+    {
+      "name": "tidal save truth",
+      "passed": true
+    },
+    {
+      "name": "tidal error association",
+      "passed": true
+    },
+    {
+      "name": "tidal input retained",
+      "passed": true
+    },
+    {
+      "name": "tidal no submission",
+      "passed": true
+    },
+    {
+      "name": "tidal detail",
+      "passed": true
+    },
+    {
+      "name": "tidal empty",
+      "passed": true
+    },
+    {
+      "name": "tidal loading",
+      "passed": true
+    },
+    {
+      "name": "tidal error",
+      "passed": true
+    },
+    {
+      "name": "tidal restore records",
+      "passed": true
+    },
+    {
+      "name": "tidal storage untouched",
+      "passed": true
+    },
+    {
+      "name": "tidal theme",
+      "passed": true
+    },
+    {
+      "name": "fieldbook mobile inspector",
+      "passed": true
+    },
+    {
+      "name": "fieldbook mobile canvas",
+      "passed": true
+    },
+    {
+      "name": "fieldbook save truth",
+      "passed": true
+    },
+    {
+      "name": "fieldbook error association",
+      "passed": true
+    },
+    {
+      "name": "fieldbook input retained",
+      "passed": true
+    },
+    {
+      "name": "fieldbook no submission",
+      "passed": true
+    },
+    {
+      "name": "fieldbook detail",
+      "passed": true
+    },
+    {
+      "name": "fieldbook empty",
+      "passed": true
+    },
+    {
+      "name": "fieldbook loading",
+      "passed": true
+    },
+    {
+      "name": "fieldbook error",
+      "passed": true
+    },
+    {
+      "name": "fieldbook restore records",
+      "passed": true
+    },
+    {
+      "name": "fieldbook storage untouched",
+      "passed": true
+    },
+    {
+      "name": "fieldbook theme",
+      "passed": true
+    },
+    {
+      "name": "gallery images",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,635 @@
+{
+  "cases": [
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "standard",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "standard",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "standard",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "standard",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "standard",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "long",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "long",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "long",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "long",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "long",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "error",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "error",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "error",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "error",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "builder",
+      "scenario": "error",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "standard",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "standard",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "standard",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "standard",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "standard",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "long",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "long",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "long",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "long",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "long",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "error",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "error",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "error",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "error",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "respondent",
+      "scenario": "error",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "standard",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "standard",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "standard",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "standard",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "standard",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "long",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "long",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "long",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "long",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "long",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "error",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "error",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "error",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "error",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "view": "responses",
+      "scenario": "error",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "standard",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "standard",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "standard",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "standard",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "standard",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "long",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "long",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "long",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "long",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "long",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "error",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "error",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "error",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "error",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "builder",
+      "scenario": "error",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "standard",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "standard",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "standard",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "standard",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "standard",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "long",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "long",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "long",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "long",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "long",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "error",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "error",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "error",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "error",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "respondent",
+      "scenario": "error",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "standard",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "standard",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "standard",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "standard",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "standard",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "long",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "long",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "long",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "long",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "long",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "error",
+      "width": 320,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "error",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "error",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "error",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "view": "responses",
+      "scenario": "error",
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "errors": []
+}
