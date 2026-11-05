@@ -1,0 +1,41 @@
+name: Validate
+
+on:
+  pull_request:
+    branches: [develop, staging, main]
+  push:
+    branches: [develop, staging, main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Repository validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository and history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22.22.3'
+          package-manager-cache: false
+      - name: JavaScript syntax
+        run: node scripts/validate.mjs syntax
+      - name: Local asset references
+        run: node scripts/validate.mjs assets
+      - name: Changed-line whitespace
+        run: node scripts/validate.mjs whitespace
+      - name: Prohibited tracked files
+        run: node scripts/validate.mjs prohibited
+      - name: Validator regression tests
+        run: node --test scripts/validate.test.mjs

@@ -4,7 +4,7 @@ Describe the concrete problem, resulting behavior, and relevant blueprint requir
 
 ## Validation
 
-List commands and manual checks actually run, their outcomes, and anything not checked. There is currently no automated test suite or CI workflow; do not describe syntax checks as tests.
+List commands and manual checks actually run, their outcomes, and anything not checked. Link the real `Repository validation` Actions result. CI covers syntax, static asset references, changed-line whitespace, prohibited tracked paths, and validator regression tests; it does not test application behavior.
 
 ## Review notes
 
