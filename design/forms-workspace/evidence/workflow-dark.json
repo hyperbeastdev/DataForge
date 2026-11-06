@@ -1,0 +1,387 @@
+{
+  "date": "2026-11-06",
+  "workflowTheme": "dark",
+  "engine": "Chromium",
+  "checks": [
+    {
+      "name": "zero forms is a real empty state",
+      "passed": true
+    },
+    {
+      "name": "blank create name rejected with focus",
+      "passed": true
+    },
+    {
+      "name": "failed create retains typed name and claims no success",
+      "passed": true
+    },
+    {
+      "name": "saved builder content reopens in Forms",
+      "passed": true
+    },
+    {
+      "name": "actual local submission count accurate",
+      "passed": true
+    },
+    {
+      "name": "actions disclosure supports keyboard Tab",
+      "passed": true
+    },
+    {
+      "name": "Escape closes actions and restores summary",
+      "passed": true
+    },
+    {
+      "name": "blank rename preserves saved form",
+      "passed": true
+    },
+    {
+      "name": "failed rename retains draft and record bytes",
+      "passed": true
+    },
+    {
+      "name": "rename focus returns to row actions",
+      "passed": true
+    },
+    {
+      "name": "rename preserves field IDs and records",
+      "passed": true
+    },
+    {
+      "name": "failed duplicate leaves both stores intact",
+      "passed": true
+    },
+    {
+      "name": "duplicate has fresh form and field IDs",
+      "passed": true
+    },
+    {
+      "name": "duplicate has no copied records",
+      "passed": true
+    },
+    {
+      "name": "case-insensitive name and description search",
+      "passed": true
+    },
+    {
+      "name": "with-records filter accurate",
+      "passed": true
+    },
+    {
+      "name": "no-records filter accurate",
+      "passed": true
+    },
+    {
+      "name": "no results distinct from empty collection",
+      "passed": true
+    },
+    {
+      "name": "reset preserves search focus",
+      "passed": true
+    },
+    {
+      "name": "sort option works created_desc",
+      "passed": true
+    },
+    {
+      "name": "sort option works created_asc",
+      "passed": true
+    },
+    {
+      "name": "sort option works name_asc",
+      "passed": true
+    },
+    {
+      "name": "sort option works responses_desc",
+      "passed": true
+    },
+    {
+      "name": "sort option works updated_desc",
+      "passed": true
+    },
+    {
+      "name": "delete names target and associated record count",
+      "passed": true
+    },
+    {
+      "name": "destructive dialog starts at safe action",
+      "passed": true
+    },
+    {
+      "name": "native dialog wraps keyboard focus",
+      "passed": true
+    },
+    {
+      "name": "cancel preserves form records and focus",
+      "passed": true
+    },
+    {
+      "name": "cleanup failure never shows successful deletion",
+      "passed": true
+    },
+    {
+      "name": "failed delete rolls back original form and retains all records",
+      "passed": true
+    },
+    {
+      "name": "delete of copy preserves original record bytes",
+      "passed": true
+    },
+    {
+      "name": "focus moves to surviving row",
+      "passed": true
+    },
+    {
+      "name": "confirmed record-bearing deletion states one record",
+      "passed": true
+    },
+    {
+      "name": "successful deletion removes only selected form and its records",
+      "passed": true
+    },
+    {
+      "name": "renamed form reopens saved field",
+      "passed": true
+    },
+    {
+      "name": "many forms render without losing existing records",
+      "passed": true
+    },
+    {
+      "name": "light reflow 320",
+      "passed": true
+    },
+    {
+      "name": "light reflow 390",
+      "passed": true
+    },
+    {
+      "name": "light reflow 844",
+      "passed": true
+    },
+    {
+      "name": "light reflow 768",
+      "passed": true
+    },
+    {
+      "name": "light reflow 1024",
+      "passed": true
+    },
+    {
+      "name": "light reflow 1280",
+      "passed": true
+    },
+    {
+      "name": "light reflow 1440",
+      "passed": true
+    },
+    {
+      "name": "light sampled rendered contrast",
+      "passed": true
+    },
+    {
+      "name": "light reflow 1920",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 320",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 390",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 844",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 768",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 1024",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 1280",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 1440",
+      "passed": true
+    },
+    {
+      "name": "dark sampled rendered contrast",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 1920",
+      "passed": true
+    },
+    {
+      "name": "phone actions are in flow and reachable",
+      "passed": true
+    },
+    {
+      "name": "long names at 200 percent text reflow",
+      "passed": true
+    },
+    {
+      "name": "forced-colors emulation supported",
+      "passed": true
+    },
+    {
+      "name": "dashboard shell styles unchanged after Forms exit",
+      "passed": true
+    },
+    {
+      "name": "corrupt records show error rather than zero-record collection",
+      "passed": true
+    },
+    {
+      "name": "read retry restores existing collection",
+      "passed": true
+    },
+    {
+      "name": "failed rollback requires explicit recovery",
+      "passed": true
+    },
+    {
+      "name": "partial failure does not delete associated records",
+      "passed": true
+    },
+    {
+      "name": "recovery blocks further workspace mutations",
+      "passed": true
+    },
+    {
+      "name": "no unexpected page errors",
+      "passed": true
+    },
+    {
+      "name": "blocked reads fail closed with recovery guidance",
+      "passed": true
+    },
+    {
+      "name": "blocked reads have no uncaught errors",
+      "passed": true
+    }
+  ],
+  "geometry": [
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "rows": 31
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "rows": 31
+    }
+  ],
+  "errors": [],
+  "scope": "Real isolated local workflows; definitions are synthetic, records result from actual runner submission. No owner data, backend, physical-device or native zoom certification."
+}

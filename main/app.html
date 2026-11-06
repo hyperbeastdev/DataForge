@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/tidal/components.css">
   <link rel="stylesheet" href="css/tidal/builder.css">
   <link rel="stylesheet" href="css/tidal/runner.css">
+  <link rel="stylesheet" href="css/tidal/forms.css">
 </head>
 <body>
 
@@ -274,62 +275,15 @@
         <!-- ------------------------------------------------------------
              2. MY FORMS VIEW (#forms) — Milestone 5
              ------------------------------------------------------------ -->
-        <section class="view-section" id="view-forms" data-route="forms" aria-label="My Forms">
-          <div class="forms-page-header-row">
-            <div class="page-header" style="margin-bottom: 0;">
-              <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: 4px;">
-                <h1 class="page-title" style="margin-bottom: 0;">My Forms</h1>
-                <span class="badge badge-neutral" id="forms-total-count">0 workspaces</span>
-              </div>
-              <p class="page-subtitle">Manage your forms and data collection workspaces.</p>
-            </div>
-            <div>
-              <button type="button" class="btn btn-primary" data-action="create-form">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span>Create New Form</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Forms Search & Filtering Toolbar -->
-          <div class="forms-toolbar">
-            <div class="forms-toolbar-search">
-              <div class="forms-search-box">
-                <svg class="forms-search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="text" id="forms-search-input" class="form-input" placeholder="Search forms by name or description..." autocomplete="off">
-              </div>
-            </div>
-
-            <div class="forms-toolbar-filters">
-              <div class="filter-group">
-                <label for="forms-sort-select" class="filter-label">Sort:</label>
-                <select id="forms-sort-select" class="form-select forms-filter-select">
-                  <option value="updated_desc">Recently Updated</option>
-                  <option value="created_desc">Newest First</option>
-                  <option value="created_asc">Oldest First</option>
-                  <option value="name_asc">Name (A–Z)</option>
-                  <option value="responses_desc">Most Responses</option>
-                </select>
-              </div>
-
-              <div class="filter-group">
-                <label for="forms-filter-select" class="filter-label">Filter:</label>
-                <select id="forms-filter-select" class="form-select forms-filter-select">
-                  <option value="all">All Workspaces</option>
-                  <option value="has_responses">With Responses</option>
-                  <option value="empty">No Responses</option>
-                </select>
-              </div>
-
-              <button type="button" class="btn btn-ghost btn-sm" id="forms-reset-filters" style="display: none;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                <span>Reset</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Forms Grid Container -->
+        <section class="view-section df-system tidal-forms" data-theme="light" id="view-forms" data-route="forms" aria-label="Forms workspace">
+          <div class="forms-workspace-inner">
+          <header class="forms-masthead"><span class="forms-wordmark">DataForge.</span><nav aria-label="Workspace navigation"><details><summary id="forms-nav-summary" aria-label="Workspace menu"><span class="forms-nav-full">Workspace</span><span class="forms-nav-short">Menu</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="forms-nav-links"><a href="#forms" aria-current="page">Forms</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#templates">Templates (placeholder)</a><a href="#responses">Responses (placeholder)</a><a href="#insights">Insights (placeholder)</a></div></details></nav><label class="forms-theme"><span>Theme</span><select id="forms-theme" class="df-input"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
+          <div class="forms-heading-row"><div><h1 id="forms-heading" tabindex="-1">Forms <span id="forms-total-count">0 forms</span></h1></div><button id="forms-btn-create" type="button" class="df-button df-button--primary" data-action="create-workspace-form">Create form</button></div><p class="forms-intro">Browser-local forms and records. Available only in this browser and profile.</p>
+          <p id="forms-feedback" class="forms-feedback" role="status" tabindex="-1"></p>
+          <div class="forms-controls"><label class="forms-search">Search<input id="forms-search-input" type="search" class="df-input" placeholder="Name or description" autocomplete="off"></label><label>Sort<select id="forms-sort-select" class="df-input"><option value="updated_desc">Updated</option><option value="created_desc">Newest</option><option value="created_asc">Oldest</option><option value="name_asc">Name (A–Z)</option><option value="responses_desc">Most records</option></select></label><label>Activity<select id="forms-filter-select" class="df-input"><option value="all">All forms</option><option value="has_responses">With records</option><option value="empty">No records</option></select></label></div>
+          <div class="forms-result-row"><p id="forms-result-count" class="forms-result-count" role="status"></p><button type="button" id="forms-reset-filters" class="df-button" hidden>Reset</button></div>
           <div id="forms-grid-container"></div>
+          </div>
         </section>
 
 
@@ -856,39 +810,6 @@
   </div>
 
   <!-- ================================================================
-       RENAME FORM MODAL DIALOG
-       ================================================================ -->
-  <div class="dialog-overlay" id="rename-form-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rename-form-dialog-title">
-    <div class="dialog">
-      <form id="rename-form-element" novalidate>
-        <input type="hidden" id="rename-form-id">
-        <div class="dialog-header">
-          <h3 class="dialog-title" id="rename-form-dialog-title">Rename Workspace</h3>
-          <button type="button" class="dialog-close" id="rename-form-btn-close" aria-label="Close dialog">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>
-        <div class="dialog-body">
-          <div class="form-group">
-            <label class="form-label" for="rename-form-name">Workspace Name <span class="required-mark">*</span></label>
-            <input type="text" id="rename-form-name" class="form-input" placeholder="e.g. Monthly Expense Tracker" required maxlength="100" autocomplete="off">
-            <span class="form-error" id="rename-form-name-error" style="display: none;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              <span class="error-text">Workspace name is required.</span>
-            </span>
-          </div>
-        </div>
-        <div class="dialog-footer">
-          <button type="button" class="btn btn-secondary" id="rename-form-btn-cancel">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="rename-form-btn-submit">
-            <span>Save Changes</span>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ================================================================
        REUSABLE CONFIRMATION DIALOG
        ================================================================ -->
   <div class="dialog-overlay" id="confirm-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
@@ -916,6 +837,13 @@
     <header class="builder-preview-header"><h2 id="builder-preview-title">Respondent preview</h2><button type="button" class="df-button" id="builder-preview-btn-close">Return to editing</button></header>
     <div id="builder-preview-content"></div>
     <button type="button" class="df-button" id="builder-preview-btn-dismiss">Close preview</button>
+  </dialog>
+
+  <dialog id="forms-editor-dialog" class="df-system df-dialog tidal-forms-dialog" data-theme="light" aria-labelledby="forms-editor-title" aria-describedby="forms-editor-note">
+    <form id="forms-editor-form" novalidate><h2 id="forms-editor-title">Create a local form</h2><p id="forms-editor-note" class="df-help">Saved only in this browser and profile.</p><label for="forms-editor-name">Form name</label><input id="forms-editor-name" class="df-input" type="text" required maxlength="100" aria-describedby="forms-editor-error" autocomplete="off"><div id="forms-editor-description-group"><label for="forms-editor-description">Description (optional)</label><textarea id="forms-editor-description" class="df-input" maxlength="300" rows="3"></textarea></div><p id="forms-editor-error" class="df-error" role="alert"></p><div class="forms-dialog-actions"><button type="button" id="forms-editor-cancel" class="df-button">Cancel</button><button type="submit" class="df-button df-button--primary" id="forms-editor-submit">Save form</button></div></form>
+  </dialog>
+  <dialog id="forms-delete-dialog" class="df-system df-dialog tidal-forms-dialog" data-theme="light" aria-labelledby="forms-delete-title" aria-describedby="forms-delete-description forms-delete-error">
+    <h2 id="forms-delete-title">Delete form?</h2><p id="forms-delete-description"></p><p id="forms-delete-error" class="df-error" role="alert"></p><div class="forms-dialog-actions"><button type="button" id="forms-delete-cancel" class="df-button">Keep form</button><button type="button" id="forms-delete-confirm" class="df-button df-button--danger">Delete form and records</button></div>
   </dialog>
 
   <!-- Main JavaScript Module Entry -->

@@ -1,0 +1,38 @@
+// Focused owner-review checks supplement (not replace) the existing lifecycle suite.
+async (page,theme='light') => {
+ const context=await page.context().browser().newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});
+ const p=await context.newPage(),checks=[],errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ const check=(name,value)=>{checks.push({name,passed:!!value});if(!value)throw Error(name);};
+ const base='http://127.0.0.1:8765/main/app.html';
+ const bytes=()=>p.evaluate(()=>({forms:localStorage.getItem('dataforge_forms'),records:localStorage.getItem('dataforge_records')}));
+ const capture=async name=>{await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));await p.screenshot({path:'/Users/hyperbeast/Public/Data Forge/design/forms-workspace/evidence/review-'+name+'-'+theme+'.png',fullPage:true});};
+ try {
+  await p.goto(base+'#forms');await p.waitForSelector('#view-forms.active');await p.locator('#forms-theme').selectOption(theme);
+  check('true empty collection hides irrelevant filters and result count',!await p.locator('.forms-controls').isVisible()&&!await p.locator('.forms-result-row').isVisible());check('empty collection still exposes creation',await p.locator('#forms-btn-create').isEnabled()&&await p.locator('.forms-empty button').isEnabled());
+  await capture('empty');
+  await p.locator('#forms-nav-summary').focus();await p.keyboard.press('Enter');await p.waitForFunction(()=>document.querySelector('.forms-masthead details').open);await p.keyboard.press('Tab');check('navigation opens by keyboard and identifies current Forms page',await p.locator('.forms-nav-links [aria-current=page]').evaluate(e=>e===document.activeElement&&e.textContent==='Forms'));
+  check('all previous workspace destinations retained',JSON.stringify(await p.locator('.forms-nav-links a').evaluateAll(es=>es.map(e=>e.hash)))===JSON.stringify(['#forms','#dashboard','#settings','#templates','#responses','#insights']));
+  await p.locator('.forms-nav-links [aria-current=page]').click();check('same-page navigation closes menu and restores trigger',!await p.locator('.forms-masthead details').evaluate(e=>e.open)&&await p.locator('#forms-nav-summary').evaluate(e=>e===document.activeElement));
+  await p.locator('#forms-nav-summary').click();await capture('navigation');await p.keyboard.press('Escape');check('navigation Escape restores focus',!await p.locator('.forms-masthead details').evaluate(e=>e.open)&&await p.locator('#forms-nav-summary').evaluate(e=>e===document.activeElement));
+  await p.locator('.forms-empty button').click();await p.locator('#forms-editor-name').fill('New fieldwork form');await p.locator('#forms-editor-submit').click();await p.waitForSelector('#forms-editor-dialog',{state:'hidden'});const id=await p.locator('.workspace-card').getAttribute('data-form-id');
+  check('first saved form restores controls',await p.locator('.forms-controls').isVisible()&&await p.locator('.forms-result-row').isVisible());
+  check('zero-question fill is disabled with visible associated guidance',await p.locator('.btn-action-fill').isDisabled()&&await p.locator('.forms-empty-guidance').isVisible()&&await p.locator('.btn-action-fill').getAttribute('aria-describedby')==='empty_'+id);
+  check('empty form offers Add questions as its direct edit action',await p.locator('.btn-action-edit').textContent()==='Add questions');
+  check('absent description creates no filler paragraph',await p.locator('.workspace-desc').count()===0);
+  const empty=await bytes();await capture('zero-question');
+  await p.goto(base+'#fill?id='+id);await p.waitForSelector('.respondent-unavailable');check('direct zero-question runner still fails closed',await p.locator('#runner-btn-submit').count()===0&&(await p.locator('.respondent-unavailable').textContent()).includes('No questions yet'));check('zero-question runner creates no response or definition change',JSON.stringify(await bytes())===JSON.stringify(empty));
+  await p.locator('.respondent-workspace-link').click();await p.waitForSelector('#view-forms.active');await p.locator('.btn-action-edit').click();await p.waitForSelector('#view-builder.active');await p.locator('.builder-add summary').click();await p.locator('[data-field-type=text]').click();await p.locator('#builder-btn-save').click();await p.locator('#builder-btn-back').click();await p.waitForSelector('#view-forms.active');check('saving first question enables Fill locally',await p.locator('.btn-action-fill').isEnabled());check('ready form returns to Edit label',await p.locator('.btn-action-edit').textContent()==='Edit');check('editing did not create records',(await bytes()).records===empty.records);
+  const sample=await p.evaluate(async()=>{const s=await import('./js/schema.js'),store=await import('./js/storage.js');const f=s.createDefaultSchema('Coastal practical session and accessibility information for participants with longer planning needs','Participation details and practical arrangements.',[s.createDefaultField('text'),s.createDefaultField('email')]);store.saveForm(f);const draft=s.createDefaultSchema('Seminar feedback','',[]);store.saveForm(draft);const bad=s.createDefaultSchema('Date metadata requires review','',[s.createDefaultField('text')]);bad.createdAt='bad-date';bad.updatedAt='bad-date';store.saveForm(bad);(await import('./js/forms-list.js')).refreshFormsList();return bad.id;});
+  const before=await bytes();check('bad date metadata is labelled rather than invented',(await p.locator(`.workspace-card[data-form-id="${sample}"] .workspace-meta`).innerText()).includes('Date unavailable'));
+  await p.locator('#forms-sort-select').selectOption('name_asc');await p.locator('#forms-theme').selectOption(theme);
+  const widths=[];for(const [width,height] of [[320,740],[390,844],[844,390],[768,1024],[1024,768],[1280,800],[1440,1000],[1920,1080]]){
+   await p.setViewportSize({width,height});const g=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,content:document.querySelector('.forms-workspace-inner').getBoundingClientRect().width,title:parseFloat(getComputedStyle(document.getElementById('forms-heading')).fontSize),meta:parseFloat(getComputedStyle(document.querySelector('.workspace-meta')).fontSize)}));widths.push({width,height,...g});check('review layout '+width,!g.overflow&&g.meta>=14&&g.title<=32&&g.content<=1408);
+   if(width===390){await p.locator('#forms-nav-summary').click();check('phone navigation stays within viewport',await p.locator('.forms-nav-links').evaluate(e=>{const b=e.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth;}));await capture('phone-navigation');await p.keyboard.press('Escape');}
+  }
+  check('view-only sorting/theme/layout leave both stores byte-identical',JSON.stringify(await bytes())===JSON.stringify(before));
+  await p.setViewportSize({width:1440,height:1000});const readyHeight=await p.locator(`.workspace-card[data-form-id="${id}"]`).evaluate(e=>e.getBoundingClientRect().height);check('short ready rows use compact desktop spacing',readyHeight<=112);check('all enabled controls retain 44px targets',await p.locator('#view-forms button:not(:disabled),#view-forms summary,#view-forms input,#view-forms select').evaluateAll(es=>es.filter(e=>e.getClientRects().length).every(e=>e.getBoundingClientRect().height>=44)));
+  check('no unexpected page errors',errors.length===0);
+  return {date:'2026-11-06',theme,engine:'Chromium',checks,widths,readyRowHeight:readyHeight,errors,scope:'Focused Forms review; isolated real UI create/edit plus synthetic definition fixtures. No records seeded, shared screens changed, native zoom or assistive-technology certification.'};
+ } finally {await context.close();}
+}
