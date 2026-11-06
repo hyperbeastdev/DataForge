@@ -10,6 +10,9 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/tidal/tokens.css">
+  <link rel="stylesheet" href="css/tidal/components.css">
+  <link rel="stylesheet" href="css/tidal/builder.css">
 </head>
 <body>
 
@@ -512,37 +515,39 @@
         <!-- ------------------------------------------------------------
              7. FORM BUILDER VIEW (#builder) — Milestone 6
              ------------------------------------------------------------ -->
-        <section class="view-section" id="view-builder" data-route="builder" aria-label="Form Builder">
+        <section class="view-section df-system tidal-builder" data-theme="light" id="view-builder" data-route="builder" aria-label="Form Builder">
+          <div class="builder-identity"><span class="builder-wordmark">DataForge.</span><span>Form builder / browser-local workspace</span></div>
           <!-- Builder Top Bar / Actions -->
           <div class="builder-toolbar">
             <div class="builder-toolbar-left">
-              <button type="button" class="btn btn-ghost btn-sm" id="builder-btn-back" title="Return to My Forms">
+              <button type="button" class="btn btn-ghost btn-sm df-button" id="builder-btn-back" title="Return to My Forms">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                 <span>Forms</span>
               </button>
               <div style="height: 18px; width: 1px; background: var(--color-border);"></div>
-              <input type="text" id="builder-form-title" class="builder-title-input" placeholder="Form Name" title="Click to edit form title" maxlength="100">
+              <input type="text" id="builder-form-title" aria-label="Form title" class="builder-title-input" placeholder="Form Name" title="Click to edit form title" maxlength="100">
               <span class="badge badge-warning" id="builder-unsaved-badge" style="display: none;">Unsaved Changes</span>
             </div>
 
             <div class="builder-toolbar-right">
-              <span class="builder-form-id-pill" id="builder-form-id-badge">ID: --</span>
-              <button type="button" class="btn btn-secondary btn-sm" id="builder-btn-preview" title="Test fillable preview of this form">
+              <label class="builder-theme-label">Theme<select id="builder-theme" class="df-input"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><span class="builder-form-id-pill" id="builder-form-id-badge">ID: --</span>
+              <button type="button" class="btn btn-secondary btn-sm df-button" id="builder-btn-preview" title="Test fillable preview of this form">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 <span>Preview</span>
               </button>
-              <button type="button" class="btn btn-primary btn-sm" id="builder-btn-save" title="Save form schema to local storage">
+              <button type="button" class="btn btn-primary btn-sm df-button df-button--primary" id="builder-btn-save" title="Save form schema to local storage">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                <span>Save Form</span>
+                <span>Save draft</span>
               </button>
             </div>
           </div>
 
-          <!-- Mobile Tab Bar (visible <= 900px) -->
-          <div class="builder-mobile-tabs" id="builder-mobile-tabs" role="tablist">
-            <button type="button" class="builder-tab-btn" data-tab="library" role="tab" aria-selected="false">1. Add Fields</button>
-            <button type="button" class="builder-tab-btn active" data-tab="canvas" role="tab" aria-selected="true">2. Canvas (<span id="mobile-fields-count">0</span>)</button>
-            <button type="button" class="builder-tab-btn" data-tab="inspector" role="tab" aria-selected="false">3. Inspector</button>
+          <p id="builder-feedback" class="builder-feedback" role="status">Browser-local draft. Save explicitly.</p>
+          <!-- Mobile Tab Bar -->
+          <div class="builder-mobile-tabs" id="builder-mobile-tabs" role="group" aria-label="Builder panels">
+            <button type="button" class="builder-tab-btn" data-tab="library" aria-pressed="false">Outline</button>
+            <button type="button" class="builder-tab-btn active" data-tab="canvas" aria-pressed="true">Canvas (<span id="mobile-fields-count">0</span>)</button>
+            <button type="button" class="builder-tab-btn" data-tab="inspector" aria-pressed="false">Settings</button>
           </div>
 
           <!-- Three-Panel Layout -->
@@ -552,12 +557,14 @@
             <aside class="builder-panel builder-panel-library" aria-label="Field Library">
               <div class="builder-panel-header">
                 <div>
-                  <h2 class="builder-panel-title">Add Fields</h2>
-                  <div class="builder-panel-subtitle">Click to add to canvas</div>
+                  <h2 class="builder-panel-title">Question outline</h2>
+                  <div class="builder-panel-subtitle">Select a question or add a new one</div>
                 </div>
                 <span class="badge badge-neutral">8 types</span>
               </div>
               <div class="builder-panel-body">
+                <ol id="builder-outline" aria-label="Question outline"></ol>
+                <details class="builder-add"><summary>Add question</summary>
                 <div class="field-type-list" role="list" aria-label="Available field types">
                   
                   <!-- 1. Text -->
@@ -649,15 +656,16 @@
                   </button>
 
                 </div>
+                </details>
               </div>
             </aside>
 
             <!-- PANEL B: LIVE CANVAS (Center) -->
-            <main class="builder-panel builder-panel-canvas" aria-label="Form Canvas">
+            <div class="builder-panel builder-panel-canvas" aria-label="Form Canvas">
               <div class="builder-panel-header">
                 <div>
-                  <h2 class="builder-panel-title">Live Canvas</h2>
-                  <div class="builder-panel-subtitle">Click any field to inspect &amp; edit properties</div>
+                  <h2 class="builder-panel-title">Question editor</h2>
+                  <div class="builder-panel-subtitle">Select a question. Use Edit to open its settings.</div>
                 </div>
                 <span class="badge badge-primary" id="canvas-field-count-badge">0 fields</span>
               </div>
@@ -675,17 +683,17 @@
                 </div>
 
               </div>
-            </main>
+            </div>
 
             <!-- PANEL C: FIELD INSPECTOR (Right) -->
             <aside class="builder-panel builder-panel-inspector" aria-label="Field Inspector">
               <div class="builder-panel-header">
                 <div>
-                  <h2 class="builder-panel-title">Inspector</h2>
+                  <h2 class="builder-panel-title">Settings</h2>
                   <div class="builder-panel-subtitle">Field properties &amp; constraints</div>
                 </div>
                 <div style="display: flex; align-items: center; gap: var(--space-2);">
-                  <button type="button" class="btn btn-sm btn-secondary btn-back-to-canvas" id="btn-inspector-back" title="Back to Canvas view">
+                  <button type="button" class="btn btn-sm btn-secondary btn-back-to-canvas df-button" id="btn-inspector-back" title="Back to Canvas view">
                     ← Canvas
                   </button>
                   <span class="badge badge-neutral" id="inspector-type-pill">None</span>
@@ -708,23 +716,24 @@
                   <!-- Field Label -->
                   <div class="inspector-group">
                     <label for="inspector-label" class="inspector-label">Field Label <span class="required-mark">*</span></label>
-                    <input type="text" id="inspector-label" class="form-input" placeholder="Field title" required maxlength="100">
+                    <input type="text" id="inspector-label" aria-describedby="builder-label-error" class="form-input df-input" placeholder="Question label" required maxlength="100">
+                    <p id="builder-label-error" class="df-error" hidden>A question needs a label before saving or previewing.</p>
                   </div>
 
                   <!-- Field Placeholder (for text, number, email, textarea) -->
                   <div class="inspector-group" id="inspector-placeholder-group">
                     <label for="inspector-placeholder" class="inspector-label">Placeholder Text</label>
-                    <input type="text" id="inspector-placeholder" class="form-input" placeholder="e.g. Enter value..." maxlength="100">
+                    <input type="text" id="inspector-placeholder" class="form-input df-input" placeholder="e.g. Enter value..." maxlength="100">
                   </div>
 
                   <!-- Required Toggle -->
                   <div class="inspector-switch-row">
                     <div>
                       <div class="inspector-label" style="margin-bottom: 2px;">Required Field</div>
-                      <div style="font-size: 11px; color: var(--color-text-tertiary);">Must be filled before submit</div>
+                      <div style="font-size: var(--text-xs); color: var(--color-text-tertiary);">Must be filled before submit</div>
                     </div>
                     <label class="form-switch" style="cursor: pointer; display: flex; align-items: center;">
-                      <input type="checkbox" id="inspector-required" class="form-checkbox" style="width: 18px; height: 18px; cursor: pointer;">
+                      <input type="checkbox" id="inspector-required" aria-label="Require an answer" class="form-checkbox" style="width: 18px; height: 18px; cursor: pointer;">
                     </label>
                   </div>
 
@@ -733,17 +742,17 @@
                     <div class="inspector-label">Numeric Limits</div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);">
                       <div>
-                        <label for="inspector-min" style="font-size: 11px; color: var(--color-text-secondary); display: block; margin-bottom: 2px;">Min</label>
-                        <input type="number" id="inspector-min" class="form-input" placeholder="No min">
+                        <label for="inspector-min" style="font-size: var(--text-xs); color: var(--color-text-secondary); display: block; margin-bottom: 2px;">Min</label>
+                        <input type="number" id="inspector-min" class="form-input df-input" placeholder="No min">
                       </div>
                       <div>
-                        <label for="inspector-max" style="font-size: 11px; color: var(--color-text-secondary); display: block; margin-bottom: 2px;">Max</label>
-                        <input type="number" id="inspector-max" class="form-input" placeholder="No max">
+                        <label for="inspector-max" style="font-size: var(--text-xs); color: var(--color-text-secondary); display: block; margin-bottom: 2px;">Max</label>
+                        <input type="number" id="inspector-max" class="form-input df-input" placeholder="No max">
                       </div>
                     </div>
                     <div style="margin-top: var(--space-2);">
-                      <label for="inspector-step" style="font-size: 11px; color: var(--color-text-secondary); display: block; margin-bottom: 2px;">Step Increment</label>
-                      <input type="number" id="inspector-step" class="form-input" placeholder="1" step="any">
+                      <label for="inspector-step" style="font-size: var(--text-xs); color: var(--color-text-secondary); display: block; margin-bottom: 2px;">Step Increment</label>
+                      <input type="number" id="inspector-step" class="form-input df-input" placeholder="1" step="any">
                     </div>
                   </div>
 
@@ -756,7 +765,7 @@
                     <div class="options-editor-list" id="inspector-options-list">
                       <!-- Rendered via builder.js -->
                     </div>
-                    <button type="button" class="btn btn-secondary btn-sm" id="inspector-btn-add-option" style="width: 100%; margin-top: var(--space-2);">
+                    <button type="button" class="btn btn-secondary btn-sm df-button" id="inspector-btn-add-option" style="width: 100%; margin-top: var(--space-2);">
                       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                       <span>Add Option</span>
                     </button>
@@ -766,7 +775,7 @@
                   <!-- Rating Scale Configuration -->
                   <div class="inspector-group" id="inspector-rating-group" style="display: none;">
                     <label for="inspector-rating-max" class="inspector-label">Rating Scale (Maximum Stars)</label>
-                    <select id="inspector-rating-max" class="form-select">
+                    <select id="inspector-rating-max" class="form-select df-input">
                       <option value="3">3 Stars</option>
                       <option value="5">5 Stars (Default)</option>
                       <option value="10">10 Stars</option>
@@ -776,14 +785,10 @@
                   <!-- Textarea Rows Configuration -->
                   <div class="inspector-group" id="inspector-textarea-group" style="display: none;">
                     <label for="inspector-textarea-rows" class="inspector-label">Input Rows</label>
-                    <input type="number" id="inspector-textarea-rows" class="form-input" value="3" min="2" max="10">
+                    <input type="number" id="inspector-textarea-rows" class="form-input df-input" value="3" min="2" max="10">
                   </div>
 
-                  <!-- Field Stable ID Readout -->
-                  <div style="margin-top: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-size: 11px; color: var(--color-text-tertiary);">Field ID:</span>
-                    <code id="inspector-field-id" style="font-size: 11px; background: var(--color-gray-100); padding: 2px 6px; border-radius: var(--radius-sm);">--</code>
-                  </div>
+                  <details class="builder-field-reference"><summary>Field reference</summary><code id="inspector-field-id">--</code></details>
 
                 </form>
 
@@ -906,27 +911,11 @@
   <!-- ================================================================
        FORM BUILDER PREVIEW MODAL
        ================================================================ -->
-  <div class="dialog-overlay" id="builder-preview-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="builder-preview-title">
-    <div class="dialog" style="max-width: 640px;">
-      <div class="dialog-header">
-        <div style="display: flex; align-items: center; gap: var(--space-2);">
-          <h3 class="dialog-title" id="builder-preview-title">Form Preview</h3>
-          <span class="badge badge-primary">Test Mode</span>
-        </div>
-        <button type="button" class="dialog-close" id="builder-preview-btn-close" aria-label="Close preview modal">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <div class="dialog-body" style="max-height: 70vh; overflow-y: auto;">
-        <div id="builder-preview-content">
-          <!-- Rendered dynamically via builder.js -->
-        </div>
-      </div>
-      <div class="dialog-footer">
-        <button type="button" class="btn btn-secondary" id="builder-preview-btn-dismiss">Close Preview</button>
-      </div>
-    </div>
-  </div>
+  <dialog class="df-system df-dialog tidal-builder-preview" data-theme="light" id="builder-preview-modal" aria-labelledby="builder-preview-title">
+    <header class="builder-preview-header"><h2 id="builder-preview-title">Respondent preview</h2><button type="button" class="df-button" id="builder-preview-btn-close">Return to editing</button></header>
+    <div id="builder-preview-content"></div>
+    <button type="button" class="df-button" id="builder-preview-btn-dismiss">Close preview</button>
+  </dialog>
 
   <!-- Main JavaScript Module Entry -->
   <script type="module" src="js/app.js"></script>

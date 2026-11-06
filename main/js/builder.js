@@ -11,6 +11,8 @@
  * - Data integrity protection for existing form records
  */
 
+import { applyBuilderTheme, initBuilderTheme, renderOutline, syncSelection, revealQuestion, builderMessage } from './builder-view.js';
+import { renderBuilderPreview } from './builder-preview.js';
 import * as storage from './storage.js';
 import * as state from './state.js';
 import {
@@ -20,7 +22,7 @@ import {
   duplicateField,
   validateSchema
 } from './schema.js';
-import { validateFormData } from './validation.js';
+import { fieldErrors } from './field-rules.js';
 import { escapeHtml } from './dashboard.js';
 import { showToast, showConfirmDialog, navigateTo } from './app.js';
 
@@ -101,7 +103,9 @@ function evaluateDirtyState() {
 
   const { unsavedBadge, mobileFieldsCount, canvasCountBadge } = getBuilderElements();
   if (unsavedBadge) {
-    unsavedBadge.style.display = isDirty ? 'inline-flex' : 'none';
+    unsavedBadge.style.display = 'inline-flex';
+    unsavedBadge.textContent = isDirty ? 'Unsaved changes' : 'Saved in this browser';
+    unsavedBadge.dataset.dirty = String(isDirty);
   }
 
   const fieldCount = Array.isArray(workingForm.fields) ? workingForm.fields.length : 0;
@@ -124,6 +128,7 @@ export function hasUnsavedChanges() {
  * @param {string|null} formId
  */
 export function loadFormIntoBuilder(formId) {
+  applyBuilderTheme();
   let form = formId ? storage.getFormById(formId) : null;
 
   if (!form || !validateSchema(form).valid) {
@@ -131,7 +136,17 @@ export function loadFormIntoBuilder(formId) {
     if (titleInput) titleInput.value = '';
     if (descInput) descInput.value = '';
     workingForm = null;
+    selectedFieldId = null;
+    renderOutline([], null);
     isDirty = false;
+    builderMessage('This form is missing, unreadable or has an invalid schema. Existing data is retained; return to Forms or use Settings backup.', 'error');
+    const badge=getBuilderElements().unsavedBadge;
+    if(badge){badge.textContent='Form unavailable';badge.style.display='inline-flex';}
+    const counts=getBuilderElements();
+    if(counts.mobileFieldsCount)counts.mobileFieldsCount.textContent='0';
+    if(counts.canvasCountBadge)counts.canvasCountBadge.textContent='0 fields';
+    if (getBuilderElements().btnSave) getBuilderElements().btnSave.disabled = true;
+    if (getBuilderElements().btnPreview) getBuilderElements().btnPreview.disabled = true;
     const container = getBuilderElements().canvasContainer;
     if (container) container.textContent = 'Form not found. Return to My Forms to choose or create a form.';
     const els = getBuilderElements();
@@ -140,6 +155,9 @@ export function loadFormIntoBuilder(formId) {
     return;
   }
 
+  if (getBuilderElements().btnSave) getBuilderElements().btnSave.disabled = false;
+  if (getBuilderElements().btnPreview) getBuilderElements().btnPreview.disabled = false;
+  builderMessage('Browser-local draft. Save explicitly; preview never collects responses.');
   // Deep clone to isolate in-memory builder modifications
   workingForm = JSON.parse(JSON.stringify(form));
   savedSnapshot = JSON.stringify(workingForm);
@@ -171,9 +189,12 @@ export function loadFormIntoBuilder(formId) {
  */
 export function renderCanvas() {
   const { canvasContainer } = getBuilderElements();
-  if (!canvasContainer || !workingForm) return;
+  if (!workingForm) return;
+  evaluateDirtyState();
+  if (!canvasContainer) return;
 
   const fields = workingForm.fields || [];
+  renderOutline(fields, selectedFieldId);
 
   if (fields.length === 0) {
     canvasContainer.innerHTML = `
@@ -187,6 +208,7 @@ export function renderCanvas() {
         </p>
       </div>
     `;
+    evaluateDirtyState();
     return;
   }
 
@@ -208,7 +230,8 @@ export function renderCanvas() {
             <span class="badge badge-neutral" style="font-size: 10px; padding: 1px 6px;">${typeLabel}</span>
           </div>
 
-          <div class="canvas-field-actions" onclick="event.stopPropagation();">
+          <div class="canvas-field-actions">
+            <button type="button" class="btn-field-action btn-field-settings" data-field-id="${field.id}" aria-label="Edit ${safeLabel} settings">Edit</button>
             <button type="button" class="btn-field-action btn-field-up" data-field-id="${field.id}" title="Move Up" ${isFirst ? 'disabled' : ''} aria-label="Move ${safeLabel} up">
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
             </button>
@@ -225,7 +248,7 @@ export function renderCanvas() {
         </div>
 
         <!-- Realistic Live Preview -->
-        <div class="canvas-field-preview" aria-hidden="true">
+        <div class="canvas-field-preview" aria-hidden="true" inert>
           ${renderFieldPreviewHtml(field)}
         </div>
       </div>
@@ -327,6 +350,10 @@ export function renderInspector() {
 
   // Common Properties
   if (els.inspectorLabel) els.inspectorLabel.value = activeField.label || '';
+  const emptyLabel=!activeField.label?.trim();
+  els.inspectorLabel?.setAttribute('aria-invalid',String(emptyLabel));
+  const labelError=document.getElementById('builder-label-error');
+  if(labelError)labelError.hidden=!emptyLabel;
   if (els.inspectorRequired) els.inspectorRequired.checked = !!activeField.required;
   if (els.inspectorFieldId) els.inspectorFieldId.textContent = activeField.id;
 
@@ -393,7 +420,7 @@ function renderOptionsEditor(field) {
   options.forEach((opt, idx) => {
     html += `
       <div class="option-row" data-option-index="${idx}">
-        <input type="text" class="form-input option-input" value="${escapeHtml(opt)}" data-option-index="${idx}" placeholder="Option ${idx + 1}" maxlength="60" required>
+        <input type="text" class="form-input option-input" aria-label="Option ${idx + 1}" value="${escapeHtml(opt)}" data-option-index="${idx}" placeholder="Option ${idx + 1}" maxlength="60" required>
         <button type="button" class="btn-field-action text-danger btn-remove-option" data-option-index="${idx}" title="Remove option" ${options.length <= 1 ? 'disabled' : ''} aria-label="Remove option ${idx + 1}">
           <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -427,15 +454,11 @@ export function addField(type) {
   renderCanvas();
   renderInspector();
 
-  // Scroll new field into view on canvas
-  const newEl = document.querySelector(`.canvas-field-card[data-field-id="${newField.id}"]`);
-  newEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-
-  // Switch to canvas tab on mobile / tablet
-  const { layout } = getBuilderElements();
-  if (window.innerWidth <= 1024 && layout) {
-    switchMobileTab('canvas');
-  }
+  // Adding a question is an explicit command: show its canvas, then reveal/focus it.
+  switchMobileTab('canvas');
+  const newEl = typeof document === 'undefined' ? null : document.querySelector(`.canvas-field-card[data-field-id="${newField.id}"]`);
+  newEl?.focus({preventScroll:true});
+  revealQuestion(newField.id);
 
   showToast('Field Added', `Added ${newField.label} (${type.toUpperCase()}).`, 'info', 2000);
 }
@@ -445,10 +468,12 @@ export function addField(type) {
  * @param {string} fieldId
  */
 export function selectField(fieldId) {
-  if (selectedFieldId === fieldId) return;
+  if (selectedFieldId === fieldId) { syncSelection(fieldId); return; }
+  if (!workingForm?.fields.some(field => field.id === fieldId)) return;
   selectedFieldId = fieldId;
-  renderCanvas();
+  syncSelection(fieldId);
   renderInspector();
+  revealQuestion(fieldId);
 }
 
 /**
@@ -465,18 +490,20 @@ export function reorderField(fieldId, direction) {
   const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
   if (targetIdx < 0 || targetIdx >= workingForm.fields.length) return;
 
+  selectedFieldId = fieldId;
   // Swap
   const temp = workingForm.fields[idx];
   workingForm.fields[idx] = workingForm.fields[targetIdx];
   workingForm.fields[targetIdx] = temp;
 
   renderCanvas();
+  renderInspector();
 
   // Maintain focus on the moved button for accessibility
   const selector = direction === 'up'
     ? `.canvas-field-card[data-field-id="${fieldId}"] .btn-field-up`
     : `.canvas-field-card[data-field-id="${fieldId}"] .btn-field-down`;
-  document.querySelector(selector)?.focus();
+  if(typeof document!=='undefined')document.querySelector(selector)?.focus();
 }
 
 /**
@@ -500,6 +527,8 @@ export function duplicateFieldAction(fieldId) {
   renderCanvas();
   renderInspector();
 
+  if(typeof document!=='undefined')document.querySelector(`.canvas-field-card[data-field-id="${cloned.id}"]`)?.focus();
+  revealQuestion(cloned.id);
   showToast('Field Duplicated', `Created "${cloned.label}".`, 'info');
 }
 
@@ -546,6 +575,7 @@ export async function deleteFieldAction(fieldId) {
   renderCanvas();
   renderInspector();
 
+  if(selectedFieldId&&typeof document!=='undefined')document.querySelector(`.canvas-field-card[data-field-id="${selectedFieldId}"]`)?.focus();
   showToast('Field Removed', `"${field.label}" was deleted.`, 'warning');
 }
 
@@ -556,11 +586,19 @@ export async function deleteFieldAction(fieldId) {
 /**
  * Save current working schema into localStorage.
  */
+function focusInvalidDraft() {
+  if(!workingForm.name.trim()){getBuilderElements().titleInput?.focus();return;}
+  const invalid=workingForm.fields.find(field=>fieldErrors(field).length);
+  if(invalid){selectField(invalid.id);switchMobileTab('inspector');renderInspector();getBuilderElements().inspectorLabel?.focus();}
+}
+
 export function saveCurrentForm() {
   if (!workingForm) return false;
 
   const validation = validateSchema(workingForm);
   if (!validation.valid) {
+    builderMessage(validation.errors[0], 'error');
+    focusInvalidDraft();
     showToast('Cannot Save Form', validation.errors[0], 'error');
     return false;
   }
@@ -574,9 +612,11 @@ export function saveCurrentForm() {
     isDirty = false;
     evaluateDirtyState();
     state.refreshData();
-    showToast('Form Saved', `"${workingForm.name}" was saved successfully.`, 'success');
+    builderMessage('Saved in this browser. This is not a cloud save.', 'success');
+    showToast('Form Saved', `"${workingForm.name}" was saved in this browser.`, 'success');
     return true;
   } else {
+    builderMessage('Save failed. Your unsaved draft is still here; check browser storage and retry. Existing saved data was not replaced.', 'error');
     showToast('Save Error', 'Failed to save form to localStorage.', 'error');
     return false;
   }
@@ -590,170 +630,22 @@ export function saveCurrentForm() {
  * Open interactive client-side form preview modal.
  */
 export function openPreviewModal() {
-  if (!workingForm) return;
-
-  const { previewModal, previewTitle, previewContent } = getBuilderElements();
-  if (!previewModal || !previewContent) return;
-
-  if (previewTitle) {
-    previewTitle.textContent = workingForm.name || 'Form Preview';
-  }
-
-  const fields = workingForm.fields || [];
-
-  let html = `
-    <div style="margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border);">
-      <h2 style="font-size: var(--text-lg); font-weight: var(--font-bold); margin-bottom: 4px;">${escapeHtml(workingForm.name || 'Untitled Form')}</h2>
-      <p style="font-size: var(--text-xs); color: var(--color-text-secondary);">${escapeHtml(workingForm.description || 'Fill out the form below.')}</p>
-    </div>
-    <form id="preview-test-form" novalidate>
-  `;
-
-  if (fields.length === 0) {
-    html += `
-      <div style="text-align: center; padding: var(--space-8) 0; color: var(--color-text-tertiary); font-size: var(--text-sm);">
-        No fields have been added to this form yet.
-      </div>
-    `;
-  } else {
-    fields.forEach((field, idx) => {
-      const safeLabel = escapeHtml(field.label);
-      const req = field.required ? 'required' : '';
-      const reqMark = field.required ? '<span class="required-mark">*</span>' : '';
-      const placeholder = escapeHtml(field.placeholder || '');
-
-      html += `<div class="form-group" style="margin-bottom: var(--space-4);">`;
-      html += `<label class="form-label" for="preview_field_${field.id}">${safeLabel} ${reqMark}</label>`;
-
-      switch (field.type) {
-        case FIELD_TYPES.TEXT:
-          html += `<input type="text" id="preview_field_${field.id}" name="${field.id}" class="form-input" placeholder="${placeholder}" ${req}>`;
-          break;
-        case FIELD_TYPES.NUMBER: {
-          const min = field.min !== null && field.min !== undefined && field.min !== '' ? `min="${field.min}"` : '';
-          const max = field.max !== null && field.max !== undefined && field.max !== '' ? `max="${field.max}"` : '';
-          const step = field.step ? `step="${field.step}"` : 'step="any"';
-          html += `<input type="number" id="preview_field_${field.id}" name="${field.id}" class="form-input" placeholder="${placeholder || '0'}" ${min} ${max} ${step} ${req}>`;
-          break;
-        }
-        case FIELD_TYPES.EMAIL:
-          html += `<input type="email" id="preview_field_${field.id}" name="${field.id}" class="form-input" placeholder="${placeholder || 'name@example.com'}" ${req}>`;
-          break;
-        case FIELD_TYPES.DATE:
-          html += `<input type="date" id="preview_field_${field.id}" name="${field.id}" class="form-input" ${req}>`;
-          break;
-        case FIELD_TYPES.SELECT: {
-          const opts = Array.isArray(field.options) ? field.options : [];
-          html += `
-            <select id="preview_field_${field.id}" name="${field.id}" class="form-select" ${req}>
-              <option value="">-- Choose an option --</option>
-              ${opts.map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`).join('')}
-            </select>
-          `;
-          break;
-        }
-        case FIELD_TYPES.RADIO: {
-          const opts = Array.isArray(field.options) ? field.options : [];
-          html += `<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">`;
-          opts.forEach((opt, oIdx) => {
-            html += `
-              <label style="display: flex; align-items: center; gap: 8px; font-size: var(--text-xs); cursor: pointer;">
-                <input type="radio" name="${field.id}" value="${escapeHtml(opt)}" ${oIdx === 0 && field.required ? 'required' : ''}>
-                <span>${escapeHtml(opt)}</span>
-              </label>
-            `;
-          });
-          html += `</div>`;
-          break;
-        }
-        case FIELD_TYPES.RATING: {
-          const max = field.max || 5;
-          html += `<div style="display: flex; gap: 6px; margin-top: 4px;" id="rating_container_${field.id}">`;
-          for (let s = 1; s <= max; s++) {
-            html += `
-              <label style="cursor: pointer;" title="${s} of ${max} stars">
-                <input type="radio" name="${field.id}" value="${s}" style="display: none;" ${field.required ? 'required' : ''}>
-                <svg class="preview-star" data-val="${s}" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-                </svg>
-              </label>
-            `;
-          }
-          html += `</div>`;
-          break;
-        }
-        case FIELD_TYPES.TEXTAREA:
-          html += `<textarea id="preview_field_${field.id}" name="${field.id}" class="form-textarea" rows="${field.rows || 3}" placeholder="${placeholder}" ${req}></textarea>`;
-          break;
-      }
-
-      html += `</div>`;
-    });
-
-    html += `
-      <div style="margin-top: var(--space-6); padding-top: var(--space-4); border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
-        <span class="text-tertiary" style="font-size: 11px;">Test validation without saving records</span>
-        <button type="submit" class="btn btn-primary btn-sm">
-          <span>Validate Form</span>
-        </button>
-      </div>
-    `;
-  }
-
-  html += `</form>`;
-  previewContent.innerHTML = html;
-
-  // Star rating interactive highlight in preview
-  previewContent.querySelectorAll('.preview-star').forEach(star => {
-    star.parentElement.addEventListener('click', () => {
-      const parent = star.closest('div');
-      const val = parseInt(star.dataset.val, 10);
-      parent.querySelectorAll('.preview-star').forEach(s => {
-        const sVal = parseInt(s.dataset.val, 10);
-        if (sVal <= val) {
-          s.setAttribute('fill', '#fbbf24');
-          s.setAttribute('stroke', '#fbbf24');
-        } else {
-          s.setAttribute('fill', 'none');
-          s.setAttribute('stroke', '#d1d5db');
-        }
-      });
-    });
-  });
-
-  // Test form submit validation via validation.js engine
-  const testForm = document.getElementById('preview-test-form');
-  testForm?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const formData = {};
-    workingForm.fields.forEach(field => {
-      if (field.type === FIELD_TYPES.RADIO || field.type === FIELD_TYPES.RATING) {
-        const checked = testForm.querySelector(`input[name="${field.id}"]:checked`);
-        formData[field.id] = checked ? checked.value : '';
-      } else {
-        const input = testForm.querySelector(`[name="${field.id}"]`);
-        formData[field.id] = input ? input.value : '';
-      }
-    });
-
-    const validation = validateFormData(workingForm, formData);
-    if (validation.isValid) {
-      showToast('Validation Passed', 'All required fields and constraints are satisfied (Preview Mode — no records saved).', 'success');
-    } else {
-      const firstError = Object.values(validation.errors)[0];
-      showToast('Validation Incomplete', firstError || 'Please fill all required fields correctly.', 'warning');
-    }
-  });
-
-  previewModal.classList.add('open');
-  previewModal.setAttribute('aria-hidden', 'false');
+  if (!workingForm) return false;
+  const validation=validateSchema(workingForm);
+  if(!validation.valid){builderMessage('Cannot preview: '+validation.errors[0], 'error');focusInvalidDraft();return false;}
+  const { previewModal, previewTitle, previewContent }=getBuilderElements();
+  if(!previewModal || !previewContent)return false;
+  previewTitle.textContent=workingForm.name;
+  renderBuilderPreview(workingForm,previewContent);
+  previewModal.removeAttribute('aria-hidden');
+  previewModal.showModal();
+  document.getElementById('builder-preview-btn-close').focus();
+  return true;
 }
 
 export function closePreviewModal() {
-  const { previewModal } = getBuilderElements();
-  if (!previewModal) return;
-  previewModal.classList.remove('open');
-  previewModal.setAttribute('aria-hidden', 'true');
+  const { previewModal }=getBuilderElements();
+  if(previewModal?.open)previewModal.close();
 }
 
 /* ==========================================================================
@@ -768,7 +660,7 @@ function switchMobileTab(tab) {
     mobileTabs.querySelectorAll('.builder-tab-btn').forEach(btn => {
       const active = btn.dataset.tab === tab;
       btn.classList.toggle('active', active);
-      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
   }
 }
@@ -779,6 +671,26 @@ function switchMobileTab(tab) {
 
 export function initBuilder() {
   const els = getBuilderElements();
+  initBuilderTheme();
+  els.inspectorForm?.addEventListener('submit', event => event.preventDefault());
+  document.getElementById('builder-outline')?.addEventListener('click', event => {
+    const button=event.target.closest('[data-field-id]');
+    if(!button)return;
+    switchMobileTab('canvas');
+    selectField(button.dataset.fieldId);
+    revealQuestion(button.dataset.fieldId);
+  });
+  els.previewModal?.addEventListener('keydown',event=>{
+    if(event.key!=='Tab')return;
+    const controls=[...els.previewModal.querySelectorAll('button,input,select,textarea')].filter(el=>!el.disabled&&el.getClientRects().length);
+    if(event.shiftKey&&document.activeElement===controls[0]){event.preventDefault();controls.at(-1)?.focus();}
+    else if(!event.shiftKey&&document.activeElement===controls.at(-1)){event.preventDefault();controls[0]?.focus();}
+  });
+  els.previewModal?.addEventListener('close',()=>{
+    els.previewContent.replaceChildren();
+    if(document.body.classList.contains('builder-active')&&!document.getElementById('confirm-dialog')?.classList.contains('open'))els.btnPreview.focus();
+  });
+
 
   // 1. Back button with unsaved check
   els.btnBack?.addEventListener('click', async (e) => {
@@ -821,6 +733,8 @@ export function initBuilder() {
 
   // 5. Canvas Event Delegation (Card selection, Up, Down, Dup, Del)
   els.canvasContainer?.addEventListener('click', (e) => {
+    const editBtn=e.target.closest('.btn-field-settings');
+    if(editBtn){selectField(editBtn.dataset.fieldId);switchMobileTab('inspector');getBuilderElements().inspectorLabel?.focus();return;}
     // Up action
     const upBtn = e.target.closest('.btn-field-up');
     if (upBtn) {
@@ -857,9 +771,7 @@ export function initBuilder() {
     const card = e.target.closest('.canvas-field-card');
     if (card && card.dataset.fieldId) {
       selectField(card.dataset.fieldId);
-      if (window.innerWidth <= 1024) {
-        switchMobileTab('inspector');
-      }
+
     }
   });
 
@@ -889,6 +801,8 @@ export function initBuilder() {
     const field = workingForm.fields.find(f => f.id === selectedFieldId);
     if (field) {
       field.label = e.target.value;
+      e.target.setAttribute('aria-invalid',String(!field.label.trim()));
+      document.getElementById('builder-label-error').hidden=!!field.label.trim();
       renderCanvas();
     }
   });

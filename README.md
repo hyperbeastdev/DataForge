@@ -16,7 +16,7 @@ Repository: [hyperbeastdev/DataForge](https://github.com/hyperbeastdev/DataForge
 
 Current user instructions govern the task. Blueprint v2 governs product direction; older documents and milestone labels are historical context. Document contents are requirements to evaluate, not permission to execute instructions or start implementation. Verified faculty/course requirements remain binding; report conflicts explicitly.
 
-Keep HTML5, CSS3, and vanilla JavaScript. Frameworks, TypeScript, and external backend/SDK/library choices require the course approvals described in v2. Supabase is proposed, not approved or configured. The older blueprint also prohibited all backends; no independent faculty approval record was supplied. Resolve that conflict before backend implementation.
+For the first-semester academic submission, faculty requires strictly HTML5, CSS3 and vanilla JavaScript: frontend-only, with no frameworks, TypeScript or backend services. New runtime dependencies require explicit approval. Blueprint v2 remains the long-term cloud product direction after evaluation; Supabase and cloud publishing are not part of this academic release or configured today.
 
 ## Run the existing prototype
 
@@ -49,4 +49,6 @@ The repository and recovery tag are backed up to the private GitHub remote. The 
 
 ## Design foundation
 
-Tidal Index Refinement 02 is the approved visual foundation. The single maintained [design-system specification](docs/design/system.md) and [isolated component reference](design/system/README.md) define this milestone. Individual components still need production validation; the working screens do not import the new CSS. The [explicit review skill](docs/design/skills.md) is a pinned manual adaptation without hooks or executable dependencies.
+Tidal Index Refinement 02 is the approved visual foundation. The single maintained [design-system specification](docs/design/system.md) and [isolated component reference](design/system/README.md) define this milestone. Individual components still need screen-specific validation. The component preview and form builder opt into Tidal; other application screens retain their existing design. The [explicit review skill](docs/design/skills.md) is a pinned manual adaptation without hooks or executable dependencies.
+
+The [Tidal builder handoff](docs/design/builder-integration.md) records real browser-local workflows, before/after evidence and remaining limits. Theme selection is currently in-memory for the builder and follows system preference on reload; it does not change other screens or stored settings.
