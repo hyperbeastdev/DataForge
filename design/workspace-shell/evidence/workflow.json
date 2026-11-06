@@ -9,6 +9,10 @@
       "passed": true
     },
     {
+      "name": "accepted hash navigation closes an old shared dialog",
+      "passed": true
+    },
+    {
       "name": "shared create is native and dark",
       "passed": true
     },

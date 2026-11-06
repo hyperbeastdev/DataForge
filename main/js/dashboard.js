@@ -312,7 +312,8 @@ export function closeCreateFormDialog() {
   if (!createDialog) return;
   if(createDialog.open)createDialog.close();
   createDialog.classList.remove('open');
-  if(createReturnFocus?.isConnected)createReturnFocus.focus({preventScroll:true});
+  const target=createReturnFocus?.isConnected?createReturnFocus:document.getElementById('btn-create-form-welcome');
+  target?.focus({preventScroll:true});
   createDialog.setAttribute('aria-hidden', 'true');
 }
 

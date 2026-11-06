@@ -15,7 +15,7 @@ import { createNavigation } from './navigation.js';
 import { setBuilderRouteActive } from './builder-view.js';
 import * as storage from './storage.js';
 import * as state from './state.js';
-import { initDashboard, refreshDashboard } from './dashboard.js';
+import { initDashboard, refreshDashboard, closeCreateFormDialog } from './dashboard.js';
 import { initFormsList, refreshFormsList, setFormsRouteActive, focusFormsHeading } from './forms-list.js';
 import { initBuilder, loadFormIntoBuilder, hasUnsavedChanges, discardUnsavedChanges } from './builder.js';
 import { initFormRunner, loadFormRunner, setRunnerRouteActive, focusRunnerHeading } from './form-runner.js';
@@ -69,6 +69,8 @@ export function navigateTo(target) { return transition(target); }
  * @param {string} route
  */
 function renderView(route) {
+  if(document.getElementById('create-form-dialog')?.open)closeCreateFormDialog();
+  if(document.getElementById('confirm-dialog')?.open)closeConfirmDialog(false);
   setBuilderRouteActive(route === 'builder');
   setRunnerRouteActive(route === 'fill');
   setFormsRouteActive(route === 'forms');
