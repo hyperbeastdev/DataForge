@@ -8,7 +8,7 @@ PR #12 was verified merged into develop at `8d13b78d70dc9c4af8adc94b6bb7204dbe64
 
 Forms are presented as a ruled list with fully wrapping names/descriptions, question count, actual local record count and created/updated dates. Search remains case-insensitive over name/description; all five existing sorts and all three activity filters remain. The filter/sort function is unchanged. There are no invented publication, synchronization or sharing states. Invalid saved configurations say Needs review and cannot be filled, edited or duplicated from this surface; underlying data is retained for explicit recovery/deletion.
 
-Edit and Fill locally remain direct actions. Secondary actions use native details/summary disclosures with native buttons, normal Tab navigation and Escape-to-close/return-focus. They deliberately do not claim ARIA menu/menuitem semantics requiring a different keyboard model. Expanded actions flow below the row instead of clipping into viewport edges. Response navigation still opens the existing placeholder and is labelled accordingly; no response management feature is implied. Navigate exposes every previous workspace destination, including Dashboard and Settings; no destination screen is redesigned.
+Edit and Fill locally remain direct actions. Secondary actions use native details/summary disclosures with native buttons, normal Tab navigation and Escape-to-close/return-focus. They deliberately do not claim ARIA menu/menuitem semantics requiring a different keyboard model. Expanded actions flow below the row instead of clipping into viewport edges. Response navigation still opens the existing placeholder and is labelled accordingly; no response management feature is implied. The workspace menu exposes every previous destination, including Dashboard and Settings; no destination screen is redesigned.
 
 The scoped full-width workspace shares Tidal typography, boundaries, focus and theme tokens with builder/runner. Light/dark/System preference is in memory only and independent of the other screens. On phones, header navigation is compact, search spans the width, sort/activity sit in two columns, and each form's actions follow its content. Tables are not compressed onto mobile. Long text remains readable, with 44px controls and normal document scrolling. Reduced-motion token behavior is preserved, with no decorative row/menu animation.
 
@@ -38,7 +38,7 @@ For a viva: the view owns search/theme/dialog state, the pure filter decides whi
 | `main/js/forms-workspace-data.js` | Checked reads, acknowledged lifecycle mutations and partial-delete detection |
 | `main/css/tidal/forms.css` | Scoped Tidal styles, responsive rows/controls and native-dialog integration |
 | `main/app.html`, `main/js/app.js` | Forms-only markup, dialogs and route opt-in; unused Forms rename overlay removed |
-| `tests/forms-workspace.test.mjs` | Seven management/data regression tests |
+| `tests/forms-workspace.test.mjs` | Nine data/view regression tests |
 | `tests/preview-integration.test.mjs`, `.github/workflows/validate.yml` | Forms opt-in and inclusion in the existing Repository validation job |
 | `design/forms-workspace/` | Before/after captures, executable browser harnesses and measured reports |
 | README, audit, system note, this handoff | Bounded implementation record |
@@ -67,7 +67,7 @@ node --experimental-default-type=module --test tests/foundation.test.mjs tests/b
 node --test tests/design-system.test.mjs tests/preview-integration.test.mjs
 ```
 
-The suite totals 33 Node tests: 5 validator, 8 preserved reliability, 2 builder, 5 runner, 7 Forms, 4 design and 2 preview integration. Forms tests cover mutation preservation, blocked writes/retry, malformed storage, rollback and partial rollback, target-only record deletion, missing/invalid names, pure filtering/sorting and transient availability failure. Real GitHub Actions must be checked on the PR before merge. Browser runs are tool-assisted evidence, not CI browser jobs.
+The suite totals 35 Node tests: 5 validator, 8 preserved reliability, 2 builder, 5 runner, 9 Forms, 4 design and 2 preview integration. Forms tests cover mutation preservation, blocked writes/retry, malformed storage, rollback and partial rollback, target-only record deletion, missing/invalid names, pure filtering/sorting and transient availability failure. Real GitHub Actions must be checked on the PR before merge. Browser runs are tool-assisted evidence, not CI browser jobs.
 
 Serve the repository root with `python3 -m http.server 8765 --bind 127.0.0.1 --directory .`. The browser tool executes `design/forms-workspace/verify-browser.js` (optional second argument `dark`) and `verify-regressions.js`. Open `main/app.html` or the evidence gallery. No install or backend is needed.
 
@@ -84,3 +84,7 @@ Physical touch/virtual keyboards, Safari/Firefox, screen readers, speech input a
 localStorage is browser/profile/origin-bound and non-transactional. Checked snapshots prevent fallback writes in these Forms actions but do not provide cross-tab concurrency control. Another tab can change data between reads/writes; other legacy callers retain existing fallback behavior. Partial deletion may require manual recovery; reload clears the session block and is not itself a repair. Invalid collection shapes are retained and blocked, not silently sanitized. The existing Settings backup cannot reconstruct data already lost; no restoration capability is claimed.
 
 No dashboard/response/insight/landing redesign, schema migration, dependency, backend, release promotion or next-screen work is authorized by this handoff. Review the unmerged PR first.
+
+## Owner-requested focused review
+
+The [focused review record](forms-review.md) documents verified zero-question Fill behavior, scoped corrections to navigation/type/metadata/density/empty collections, updated comparison captures, 58 additional focused browser assertions and shared-shell recommendations deferred outside this PR. Zero-question forms remain editable through Add questions; Fill is disabled with associated visible guidance until at least one question is saved. Shared storage, runner and shell implementations are unchanged by this refinement.

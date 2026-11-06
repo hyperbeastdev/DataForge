@@ -15,7 +15,7 @@ body.forms-active .app-page { padding:0; max-width:none; }
 .tidal-forms .forms-theme select { width:7rem; font-size:1rem; }
 .tidal-forms .forms-heading-row { display:flex; gap:32px; align-items:center; justify-content:space-between; padding:40px 0 24px; }
 .tidal-forms .forms-eyebrow { color:var(--df-action); font-size:var(--df-text-sm); letter-spacing:.08em; font-weight:600; margin-bottom:8px; }
-.tidal-forms h1 { font-size:clamp(1.75rem,3vw,2.5rem); letter-spacing:-.035em; font-weight:600; line-height:1.2; }
+.tidal-forms h1 { font-size:var(--df-text-title); letter-spacing:-.035em; font-weight:600; line-height:1.2; }
 .tidal-forms #forms-total-count { font-size:1rem; font-weight:400; letter-spacing:0; color:var(--df-muted); display:inline-block; margin-left:12px; }
 .tidal-forms .forms-intro { max-width:65ch; margin-top:12px; }
 .tidal-forms .forms-heading-row>.df-button { flex:none; }
@@ -23,18 +23,18 @@ body.forms-active .app-page { padding:0; max-width:none; }
 .tidal-forms .forms-feedback:empty { display:none; }
 .tidal-forms .forms-feedback[data-kind="success"] { color:var(--df-success); }
 .tidal-forms .forms-feedback[data-kind="error"] { color:var(--df-danger); background:var(--df-danger-bg); padding:16px; border-left:3px solid currentColor; }
-.tidal-forms .forms-controls { display:flex; gap:16px; align-items:end; flex-wrap:wrap; border-top:1px solid var(--df-divider); padding-top:24px; }
+.tidal-forms .forms-controls { display:flex; gap:16px; align-items:end; flex-wrap:wrap; border-top:1px solid var(--df-divider); padding-top:16px; }
 .tidal-forms .forms-controls label { display:grid; gap:8px; min-width:0; font-size:var(--df-text-sm); color:var(--df-muted); }
 .tidal-forms .forms-controls .df-input { font-size:1rem; color:var(--df-text); }
 .tidal-forms .forms-search { flex:1; min-width:15rem!important; }
 .tidal-forms .forms-result-count { font-size:var(--df-text-sm); margin:20px 0; color:var(--df-muted); }
 .tidal-forms .forms-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--df-divider); }
-.tidal-forms .workspace-card { display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:32px; margin:0; padding:24px 0; border:0; border-bottom:1px solid var(--df-divider); border-radius:0; box-shadow:none; background:transparent; overflow:visible; transition:none; }
+.tidal-forms .workspace-card { display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; gap:32px; margin:0; padding:16px 0; border:0; border-bottom:1px solid var(--df-divider); border-radius:0; box-shadow:none; background:transparent; overflow:visible; transition:none; }
 .tidal-forms .workspace-card:hover { transform:none; box-shadow:none; border-color:var(--df-divider); }
 .tidal-forms .forms-row-content { flex:1; min-width:0; }
 .tidal-forms .workspace-title { font-size:1.125rem; line-height:1.4; font-weight:600; white-space:normal; overflow:visible; text-overflow:clip; overflow-wrap:anywhere; margin:0; color:var(--df-text); }
-.tidal-forms .workspace-desc { display:block; white-space:pre-wrap; overflow-wrap:anywhere; overflow:visible; margin:8px 0 12px; font-size:1rem; color:var(--df-muted); -webkit-line-clamp:unset; }
-.tidal-forms .workspace-meta { display:flex; gap:8px 20px; flex-wrap:wrap; color:var(--df-muted); font-size:var(--df-text-sm); padding:0; margin:0; border:0; font-variant-numeric:tabular-nums; }
+.tidal-forms .workspace-desc { display:block; white-space:pre-wrap; overflow-wrap:anywhere; overflow:visible; margin:4px 0 8px; font-size:.875rem; color:var(--df-muted); -webkit-line-clamp:unset; }
+.tidal-forms .workspace-meta { display:flex; gap:8px 16px; flex-wrap:wrap; color:var(--df-muted); font-size:.875rem; padding:0; margin:0; border:0; font-variant-numeric:tabular-nums; }
 .tidal-forms .forms-row-actions { display:flex; gap:8px; align-items:start; flex-wrap:wrap; }
 .tidal-forms .workspace-menu-wrap { position:relative; }
 .tidal-forms .workspace-menu-wrap summary { list-style:none; }
@@ -79,7 +79,7 @@ body.forms-active .app-page { padding:0; max-width:none; }
 }
 /* Critique refinement: keep the first useful rows close to the controls on small screens. */
 .tidal-forms .forms-masthead { position:relative; }
-.tidal-forms .forms-heading-row { padding:32px 0 12px; }
+.tidal-forms .forms-heading-row { padding:24px 0 12px; }
 .tidal-forms .forms-intro { margin:0 0 24px; }
 .tidal-forms .forms-result-row { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:16px 0; }
 .tidal-forms .forms-result-count { margin:0; }
@@ -95,4 +95,21 @@ body.forms-active .app-page { padding:0; max-width:none; }
  .tidal-forms #forms-total-count { display:block; margin:4px 0 0; font-size:var(--df-text-sm); }
  .tidal-forms .forms-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .tidal-forms .forms-search { grid-column:1/-1; }
+}
+
+/* Focused PR review: hierarchy, legible metadata and explicit readiness without new surfaces. */
+.tidal-forms .forms-workspace-inner { max-width:88rem; margin-inline:auto; }
+.tidal-forms nav summary { display:inline-flex; align-items:center; gap:8px; list-style:none; }
+.tidal-forms nav summary::-webkit-details-marker { display:none; }
+.tidal-forms .forms-nav-short { display:none; }
+.tidal-forms .forms-nav-links a { padding:10px 12px; border-left:3px solid transparent; }
+.tidal-forms .forms-nav-links a[aria-current="page"] { border-left-color:var(--df-action); background:var(--df-selected); font-weight:600; }
+.tidal-forms .forms-meta-count { color:var(--df-text); }
+.tidal-forms .workspace-meta { margin-top:8px; }
+.tidal-forms .forms-empty-guidance { font-size:.875rem; color:var(--df-muted); margin-top:12px; }
+.tidal-forms .forms-empty { padding:24px 0; }
+@media(max-width:600px) {
+ .tidal-forms .forms-nav-full { display:none; }
+ .tidal-forms .forms-nav-short { display:inline; }
+ .tidal-forms .workspace-card { padding:20px 0; }
 }

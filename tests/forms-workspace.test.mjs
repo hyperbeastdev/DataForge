@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as storage from '../main/js/storage.js';
 import { createDefaultSchema,createDefaultField } from '../main/js/schema.js';
 import { readFormsWorkspace,createWorkspace,renameWorkspace,copyWorkspace,removeWorkspace } from '../main/js/forms-workspace-data.js';
-import { filterAndSortForms } from '../main/js/forms-list.js';
+import { filterAndSortForms, getFormReadiness, formDateLabel } from '../main/js/forms-list.js';
 function fixture(t) {
   t.mock.method(console,'warn',()=>{});t.mock.method(console,'error',()=>{});
   const bytes=new Map();let reject=()=>false;
@@ -56,4 +56,15 @@ test('a transient storage probe failure cannot turn a checked collection into a 
   let probes=0;reject(key=>key==='__dataforge_test__'&&++probes===1);
   assert.equal(mutate().status,'failed');assert.deepEqual([...bytes],before);
  }
+});
+test('Forms readiness keeps zero-question definitions editable while preventing the empty fill dead end',()=>{
+ const empty=createDefaultSchema('New local form','',[]);const before=JSON.stringify(empty);
+ assert.deepEqual(getFormReadiness(empty),{valid:true,empty:true,canFill:false});
+ assert.deepEqual(getFormReadiness({...empty,fields:[createDefaultField('text')]}),{valid:true,empty:false,canFill:true});
+ assert.deepEqual(getFormReadiness({...empty,fields:[{id:'bad"',type:'text',label:'Unsafe'}]}),{valid:false,empty:false,canFill:false});
+ assert.equal(JSON.stringify(empty),before);
+});
+test('Forms date labels give a readable creation date and never invent a date from missing metadata',()=>{
+ for(const value of [undefined,null,'','not-a-date'])assert.equal(formDateLabel(value),'Date unavailable');
+ assert.match(formDateLabel('2026-11-06T12:00:00Z'),/2026/);
 });

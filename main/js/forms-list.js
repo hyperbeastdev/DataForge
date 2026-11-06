@@ -79,6 +79,18 @@ export function filterAndSortForms(forms = [], recordsMap = {}, { query = '', so
   return result;
 }
 
+/** View policy only: an empty valid schema can be edited but cannot collect answers yet. */
+export function getFormReadiness(form) {
+  const valid = validateSchema(form).valid;
+  const empty = valid && form.fields.length === 0;
+  return { valid, empty, canFill: valid && !empty };
+}
+
+export function formDateLabel(value, relative = false) {
+  if (typeof value !== 'string' || !value.trim() || !Number.isFinite(new Date(value).getTime())) return 'Date unavailable';
+  return relative ? formatRelativeDate(value) : new Intl.DateTimeFormat('en-GB', { day:'numeric',month:'short',year:'numeric' }).format(new Date(value));
+}
+
 let theme = 'system';
 let operationBlocked = false;
 let editorMode = 'create';
@@ -150,6 +162,9 @@ export function refreshFormsList() {
   const focusedAction = focused?.classList.contains('btn-action-edit') ? '.btn-action-edit' : focused?.classList.contains('btn-action-fill') ? '.btn-action-fill' : '.btn-workspace-menu';
   const snapshot = readFormsWorkspace();
   const usable = snapshot.status === 'ready';
+  const trulyEmpty = usable && snapshot.forms.length === 0;
+  document.querySelector('#view-forms .forms-controls').hidden = trulyEmpty;
+  document.querySelector('#view-forms .forms-result-row').hidden = trulyEmpty;
   document.getElementById('forms-btn-create').disabled = !usable || operationBlocked;
   container.replaceChildren();
   const count = document.getElementById('forms-total-count');
@@ -173,18 +188,25 @@ export function refreshFormsList() {
   const list = node('ul','forms-list');
   for (const form of filtered) {
     const item = node('li','workspace-card'); item.dataset.formId = form.id;
-    const valid = validateSchema(form).valid;
+    const {valid,empty,canFill} = getFormReadiness(form);
     const title = node('h2','workspace-title',form.name || 'Untitled form');
-    const description = node('p','workspace-desc',form.description || 'No description');
-    const content = node('div','forms-row-content');content.append(title,description);
+    const content = node('div','forms-row-content');content.append(title);
+    if (form.description?.trim()) content.append(node('p','workspace-desc',form.description));
     const metadata = node('div','workspace-meta');
     const recordCount = recordsMap[form.id]?.length || 0;
-    metadata.append(node('span','',`${Array.isArray(form.fields)?form.fields.length:0} ${form.fields?.length===1?'question':'questions'}`),node('span','',`${recordCount} local ${recordCount===1?'record':'records'}`),node('span','',`Updated ${formatRelativeDate(form.updatedAt || form.createdAt)}`));
-    const created = node('span','',`Created ${formatRelativeDate(form.createdAt)}`);metadata.append(created);content.append(metadata);
+    metadata.append(node('span','forms-meta-count',`${Array.isArray(form.fields)?form.fields.length:0} ${form.fields?.length===1?'question':'questions'}`),node('span','forms-meta-count',`${recordCount} local ${recordCount===1?'record':'records'}`));
+    for (const [label,value,relative] of [['Updated',form.updatedAt || form.createdAt,true],['Created',form.createdAt,false]]) {
+      const date = node('time','forms-meta-date',`${label} ${formDateLabel(value,relative)}`);
+      if (formDateLabel(value)!=='Date unavailable') date.dateTime=value;
+      metadata.append(date);
+    }
+    content.append(metadata);
+    if (empty) {const help=node('p','forms-empty-guidance','Add a question before filling this form.');help.id='empty_'+form.id;content.append(help);}
     if (!valid) content.append(node('p','forms-review','Needs review · saved configuration is invalid. Existing data is retained.'));
     const actions = node('div','forms-row-actions');
-    for (const [className,label,route] of [['btn-action-edit','Edit','builder'],['btn-action-fill','Fill locally','fill']]) {
-      const button = node('button','df-button '+className,label); button.type='button';button.dataset.formId=form.id;button.disabled=!valid || operationBlocked;
+    for (const [className,label,route] of [['btn-action-edit',empty?'Add questions':'Edit','builder'],['btn-action-fill','Fill locally','fill']]) {
+      const button = node('button','df-button '+className,label); button.type='button';button.dataset.formId=form.id;button.disabled=!valid || operationBlocked || (className==='btn-action-fill'&&!canFill);
+      if (className==='btn-action-fill'&&empty) button.setAttribute('aria-describedby','empty_'+form.id);
       button.setAttribute('aria-label',`${label}: ${form.name}`);button.addEventListener('click',()=>navigateTo(`${route}?id=${form.id}`));actions.append(button);
     }
     const disclosure = node('details','workspace-menu-wrap');
@@ -255,7 +277,7 @@ export function initFormsList() {
   document.getElementById('forms-theme').addEventListener('change',event=>{theme=event.target.value;applyTheme();});
   for(const id of ['forms-search-input','forms-sort-select','forms-filter-select'])document.getElementById(id).addEventListener(id==='forms-search-input'?'input':'change',()=>{if(document.getElementById('forms-feedback').dataset.kind==='success')feedback('');refreshFormsList();});
   document.getElementById('forms-reset-filters').addEventListener('click',()=>{resetAllFilters();document.getElementById('forms-search-input').focus();});
-  document.getElementById('view-forms').addEventListener('click',event=>{if(event.target.closest('[data-action="create-workspace-form"]')){closeMenus();showEditor('create');}});
+  document.getElementById('view-forms').addEventListener('click',event=>{const link=event.target.closest('.forms-nav-links a');if(link){closeMenus();if(link.getAttribute('aria-current')==='page')document.getElementById('forms-nav-summary').focus();}if(event.target.closest('[data-action="create-workspace-form"]')){closeMenus();showEditor('create');}});
   document.addEventListener('click',event=>{if(!event.target.closest('#view-forms details'))closeMenus();});
   document.getElementById('view-forms').addEventListener('keydown',event=>{
     if(event.key==='Escape'){const menu=event.target.closest('details[open]');if(menu){event.preventDefault();menu.open=false;menu.querySelector('summary').focus();}}

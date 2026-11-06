@@ -1,0 +1,192 @@
+{
+  "date": "2026-11-06",
+  "theme": "light",
+  "engine": "Chromium",
+  "checks": [
+    {
+      "name": "true empty collection hides irrelevant filters and result count",
+      "passed": true
+    },
+    {
+      "name": "empty collection still exposes creation",
+      "passed": true
+    },
+    {
+      "name": "navigation opens by keyboard and identifies current Forms page",
+      "passed": true
+    },
+    {
+      "name": "all previous workspace destinations retained",
+      "passed": true
+    },
+    {
+      "name": "same-page navigation closes menu and restores trigger",
+      "passed": true
+    },
+    {
+      "name": "navigation Escape restores focus",
+      "passed": true
+    },
+    {
+      "name": "first saved form restores controls",
+      "passed": true
+    },
+    {
+      "name": "zero-question fill is disabled with visible associated guidance",
+      "passed": true
+    },
+    {
+      "name": "empty form offers Add questions as its direct edit action",
+      "passed": true
+    },
+    {
+      "name": "absent description creates no filler paragraph",
+      "passed": true
+    },
+    {
+      "name": "direct zero-question runner still fails closed",
+      "passed": true
+    },
+    {
+      "name": "zero-question runner creates no response or definition change",
+      "passed": true
+    },
+    {
+      "name": "saving first question enables Fill locally",
+      "passed": true
+    },
+    {
+      "name": "ready form returns to Edit label",
+      "passed": true
+    },
+    {
+      "name": "editing did not create records",
+      "passed": true
+    },
+    {
+      "name": "bad date metadata is labelled rather than invented",
+      "passed": true
+    },
+    {
+      "name": "review layout 320",
+      "passed": true
+    },
+    {
+      "name": "review layout 390",
+      "passed": true
+    },
+    {
+      "name": "phone navigation stays within viewport",
+      "passed": true
+    },
+    {
+      "name": "review layout 844",
+      "passed": true
+    },
+    {
+      "name": "review layout 768",
+      "passed": true
+    },
+    {
+      "name": "review layout 1024",
+      "passed": true
+    },
+    {
+      "name": "review layout 1280",
+      "passed": true
+    },
+    {
+      "name": "review layout 1440",
+      "passed": true
+    },
+    {
+      "name": "review layout 1920",
+      "passed": true
+    },
+    {
+      "name": "view-only sorting/theme/layout leave both stores byte-identical",
+      "passed": true
+    },
+    {
+      "name": "short ready rows use compact desktop spacing",
+      "passed": true
+    },
+    {
+      "name": "all enabled controls retain 44px targets",
+      "passed": true
+    },
+    {
+      "name": "no unexpected page errors",
+      "passed": true
+    }
+  ],
+  "widths": [
+    {
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "content": 282,
+      "title": 32,
+      "meta": 14
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "content": 352,
+      "title": 32,
+      "meta": 14
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "content": 770.484375,
+      "title": 24,
+      "meta": 14
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "content": 700.5625,
+      "title": 24,
+      "meta": 14
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "content": 936.09375,
+      "title": 24,
+      "meta": 14
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "overflow": false,
+      "content": 1171.609375,
+      "title": 24,
+      "meta": 14
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "content": 1324.8125,
+      "title": 24,
+      "meta": 14
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "content": 1408,
+      "title": 32,
+      "meta": 14
+    }
+  ],
+  "readyRowHeight": 87.1953125,
+  "errors": [],
+  "scope": "Focused Forms review; isolated real UI create/edit plus synthetic definition fixtures. No records seeded, shared screens changed, native zoom or assistive-technology certification."
+}

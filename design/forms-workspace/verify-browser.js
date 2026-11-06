@@ -63,5 +63,5 @@ async (page, workflowTheme='light') => {
   const blocked=await page.context().browser().newContext();try{await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked');}}));const b=await blocked.newPage();b.on('pageerror',e=>errors.push(e.message));await b.goto(base+'#forms');await b.waitForSelector('#view-forms.active');check('blocked reads fail closed with recovery guidance',await b.locator('#forms-btn-create').isDisabled()&&await b.locator('#forms-grid-container .df-alert').isVisible());}finally{await blocked.close();}
   check('blocked reads have no uncaught errors',errors.length===0);
   return {date:'2026-11-06',workflowTheme,engine:'Chromium',checks,geometry,errors,scope:'Real isolated local workflows; definitions are synthetic, records result from actual runner submission. No owner data, backend, physical-device or native zoom certification.'};
- } finally {await context.close();}
+ } catch(error) {throw new Error(error.message+' | route: '+await p.evaluate(()=>location.hash)+' | last check: '+checks.at(-1)?.name+' | page errors: '+errors.join('; '));} finally {await context.close();}
 }
