@@ -120,7 +120,7 @@ function renderView(route) {
   window.scrollTo(0, 0);
   if (route === 'fill') focusRunnerHeading();
   if (route === 'forms') focusFormsHeading();
-  if(!['forms','fill'].includes(route)){const heading=route==='builder'?document.getElementById('builder-form-title'):document.querySelector('.view-section.active h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
+  if(!['forms','fill'].includes(route)){const heading=route==='builder'?document.getElementById('builder-form-title'):document.querySelector('.view-section.active h1');if(heading){if(route!=='builder')heading.tabIndex=-1;heading.focus({preventScroll:true});}}
 }
 
 /* ==========================================================================

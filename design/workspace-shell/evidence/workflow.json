@@ -17,6 +17,10 @@
       "passed": true
     },
     {
+      "name": "builder title retains native keyboard tab order",
+      "passed": true
+    },
+    {
       "name": "guard uses native themed dialog",
       "passed": true
     },
