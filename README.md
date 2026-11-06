@@ -25,7 +25,7 @@ From this directory, use `python3 -m http.server 8765 --bind 127.0.0.1 --directo
 - `main/index.html`: existing landing page.
 - `main/app.html`: hash-routed workspace, builder, and local fill flow.
 - `main/_preview.html`: static component reference; preserved.
-- `main/js/`: nine vanilla JavaScript modules.
+- `main/js/`: modular vanilla JavaScript source.
 - `main/css/`: tokens, base styles, components, landing, and page styles.
 
 Data stays in that browser's localStorage, scoped to the origin. Opening another origin, profile, or device does not share forms or records. There is no authentication, publish service, cloud database, or CSV/XLSX import/export. Responses, insights, and template-gallery pages are placeholders. JSON backup exists in Settings. There is no package manager or application build step. GitHub Actions runs dependency-free repository validation, validator tests and the merged Foundation Reliability regressions; see the [workflow guide](docs/git-workflow.md).
@@ -49,8 +49,10 @@ The repository and recovery tag are backed up to the private GitHub remote. The 
 
 ## Design foundation
 
-Tidal Index Refinement 02 is the approved visual foundation. The single maintained [design-system specification](docs/design/system.md) and [isolated component reference](design/system/README.md) define this milestone. Individual components still need screen-specific validation. The component preview, form builder and local runner opt into Tidal; other application screens retain their existing design. The [explicit review skill](docs/design/skills.md) is a pinned manual adaptation without hooks or executable dependencies.
+Tidal Index Refinement 02 is the approved visual foundation. The single maintained [design-system specification](docs/design/system.md) and [isolated component reference](design/system/README.md) define this milestone. Individual components still need screen-specific validation. The component preview, form builder, local runner and Forms workspace opt into Tidal; other application screens retain their existing design. The [explicit review skill](docs/design/skills.md) is a pinned manual adaptation without hooks or executable dependencies.
 
 The [Tidal builder handoff](docs/design/builder-integration.md) records real browser-local workflows, before/after evidence and remaining limits. Theme selection is currently in-memory for the builder and follows system preference on reload; it does not change other screens or stored settings.
 
 The [Tidal local runner handoff](docs/design/runner-integration.md) records the respondent integration, acknowledged browser-local submissions, native controls and actual verification evidence. No public collection or cross-device persistence is implied.
+
+The [Tidal Forms workspace handoff](docs/design/forms-workspace.md) records local form lifecycle operations, checked storage outcomes, native action disclosures/dialogs and real verification evidence. Dashboard and placeholder response/insight screens remain unchanged.

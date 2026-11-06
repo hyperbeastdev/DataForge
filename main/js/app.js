@@ -14,7 +14,7 @@ import { setBuilderRouteActive } from './builder-view.js';
 import * as storage from './storage.js';
 import * as state from './state.js';
 import { initDashboard, refreshDashboard } from './dashboard.js';
-import { initFormsList, refreshFormsList } from './forms-list.js';
+import { initFormsList, refreshFormsList, setFormsRouteActive, focusFormsHeading } from './forms-list.js';
 import { initBuilder, loadFormIntoBuilder, hasUnsavedChanges, discardUnsavedChanges } from './builder.js';
 import { initFormRunner, loadFormRunner, setRunnerRouteActive, focusRunnerHeading } from './form-runner.js';
 
@@ -69,6 +69,7 @@ export function navigateTo(target) { return transition(target); }
 function renderView(route) {
   setBuilderRouteActive(route === 'builder');
   setRunnerRouteActive(route === 'fill');
+  setFormsRouteActive(route === 'forms');
   // Update state
   state.setRoute(route);
 
@@ -113,6 +114,7 @@ function renderView(route) {
   // Scroll to top of content
   window.scrollTo(0, 0);
   if (route === 'fill') focusRunnerHeading();
+  if (route === 'forms') focusFormsHeading();
 }
 
 /* ==========================================================================

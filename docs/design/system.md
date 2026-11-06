@@ -8,7 +8,7 @@ Reference: PR #8, commit `71ba0a8e5b230f07298df18fa7ec9bd64c62ee38`. It is a vis
 
 Calm ocean ink, restrained structural teal, a clear question index and efficient record reading. Precision comes from hierarchy, spacing, labels and honest states. No decorative gradients, glass, glowing effects, random animations, nested-card grids or invented metrics. Fieldbook remains a contrasting reference, not a second system. The exploratory logo has not received trademark or final production approval.
 
-Executable values live in `main/css/tidal/tokens.css`; reusable opt-in classes in `main/css/tidal/components.css`; specimen-only layout stays in `design/system/showcase.css`. Each requires a `.df-system` ancestor. The component preview, builder and local runner routes now opt in. `main/app.html` loads the assets, but only the opted-in builder/runner sections and builder route-scoped overlays receive their tokens; other application screens retain their existing styles. Prefix `df-` prevents accidental collisions; there are no global body/reset rules in the reusable files. `showcase.css` is never a production import.
+Executable values live in `main/css/tidal/tokens.css`; reusable opt-in classes in `main/css/tidal/components.css`; specimen-only layout stays in `design/system/showcase.css`. Each requires a `.df-system` ancestor. The component preview, builder, local runner and Forms routes now opt in. `main/app.html` loads the assets, but only the opted-in builder/runner/Forms sections and their own overlays receive their tokens; other application screens retain their existing styles. Prefix `df-` prevents accidental collisions; there are no global body/reset rules in the reusable files. `showcase.css` is never a production import.
 
 | Role | Light | Dark |
 | --- | --- | --- |
@@ -86,3 +86,5 @@ Stage 1 preview adoption and its evidence are recorded in [the integration hando
 The [academic Tidal builder integration](builder-integration.md) preserves the local schema/storage contracts and shared validation. Theme is in-memory, selection uses stable field IDs, and native preview operates on a detached snapshot with no persistence. Faculty constraints forbid backend/runtime-framework integration for the current academic submission.
 
 The [local respondent integration](runner-integration.md) applies the same tokens and native control/error contracts to `#fill`, with content-adaptive composition, memory-only theme and acknowledged local submissions. Preview remains a separate detached draft renderer.
+
+The [Forms workspace integration](forms-workspace.md) uses ruled form rows, full wrapping names, local record metadata, native action disclosures and scoped native create/rename/delete dialogs. Checked reads distinguish true emptiness from unreadable data; mutations acknowledge storage and partial deletion failures explicitly.
