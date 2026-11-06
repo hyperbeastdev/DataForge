@@ -16,7 +16,7 @@ import * as state from './state.js';
 import { initDashboard, refreshDashboard } from './dashboard.js';
 import { initFormsList, refreshFormsList } from './forms-list.js';
 import { initBuilder, loadFormIntoBuilder, hasUnsavedChanges, discardUnsavedChanges } from './builder.js';
-import { initFormRunner, loadFormRunner } from './form-runner.js';
+import { initFormRunner, loadFormRunner, setRunnerRouteActive, focusRunnerHeading } from './form-runner.js';
 
 // Route metadata for titles
 const ROUTE_TITLES = {
@@ -27,7 +27,7 @@ const ROUTE_TITLES = {
   insights: 'Workspace Analytics',
   settings: 'Workspace Settings',
   builder: 'Form Builder',
-  fill: 'Form Preview & Fill'
+  fill: 'Local Form'
 };
 
 const VALID_ROUTES = Object.keys(ROUTE_TITLES);
@@ -68,6 +68,7 @@ export function navigateTo(target) { return transition(target); }
  */
 function renderView(route) {
   setBuilderRouteActive(route === 'builder');
+  setRunnerRouteActive(route === 'fill');
   // Update state
   state.setRoute(route);
 
@@ -111,6 +112,7 @@ function renderView(route) {
 
   // Scroll to top of content
   window.scrollTo(0, 0);
+  if (route === 'fill') focusRunnerHeading();
 }
 
 /* ==========================================================================

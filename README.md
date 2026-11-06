@@ -49,6 +49,8 @@ The repository and recovery tag are backed up to the private GitHub remote. The 
 
 ## Design foundation
 
-Tidal Index Refinement 02 is the approved visual foundation. The single maintained [design-system specification](docs/design/system.md) and [isolated component reference](design/system/README.md) define this milestone. Individual components still need screen-specific validation. The component preview and form builder opt into Tidal; other application screens retain their existing design. The [explicit review skill](docs/design/skills.md) is a pinned manual adaptation without hooks or executable dependencies.
+Tidal Index Refinement 02 is the approved visual foundation. The single maintained [design-system specification](docs/design/system.md) and [isolated component reference](design/system/README.md) define this milestone. Individual components still need screen-specific validation. The component preview, form builder and local runner opt into Tidal; other application screens retain their existing design. The [explicit review skill](docs/design/skills.md) is a pinned manual adaptation without hooks or executable dependencies.
 
 The [Tidal builder handoff](docs/design/builder-integration.md) records real browser-local workflows, before/after evidence and remaining limits. Theme selection is currently in-memory for the builder and follows system preference on reload; it does not change other screens or stored settings.
+
+The [Tidal local runner handoff](docs/design/runner-integration.md) records the respondent integration, acknowledged browser-local submissions, native controls and actual verification evidence. No public collection or cross-device persistence is implied.
