@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataForge — builder integration evidence</title>
+<style>
+body{margin:0;padding:clamp(16px,4vw,48px);font:16px/1.5 system-ui;background:#eff5f4;color:#152f35}h1{letter-spacing:-.04em}a{color:#09686a}section{margin:48px 0;border-top:1px solid #849d9f}div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}figure{margin:0}img{width:100%;height:auto;border:1px solid #849d9f}figcaption{padding:12px 0}a:focus-visible{outline:3px solid #09686a;outline-offset:4px}
+</style>
+<h1>DataForge. Tidal builder integration</h1>
+<p>Actual local application, synthetic data · 6 November 2026. Images are verification captures, not interactive application features. Click to inspect full size.</p>
+<p><a href="../../docs/design/builder-integration.md">Implementation handoff</a> · <a href="evidence/workflow-light.json">Light workflow report</a> · <a href="evidence/workflow-dark.json">Dark workflow report</a></p>
+<section><h2>Before integration</h2><div>
+<figure><a href="evidence/before-1440.png"><img src="evidence/before-1440.png" alt="Original desktop builder"></a><figcaption>Legacy desktop · 1440px</figcaption></figure>
+<figure><a href="evidence/before-390.png"><img src="evidence/before-390.png" alt="Original phone builder"></a><figcaption>Legacy phone · 390px</figcaption></figure>
+</div></section>
+<section><h2>Integrated builder</h2><div>
+<figure><a href="evidence/after-light-1440.png"><img src="evidence/after-light-1440.png" alt="Tidal desktop light builder"></a><figcaption>Desktop · Light</figcaption></figure>
+<figure><a href="evidence/after-dark-1440.png"><img src="evidence/after-dark-1440.png" alt="Tidal desktop dark builder"></a><figcaption>Desktop · Dark</figcaption></figure>
+<figure><a href="evidence/after-light-390.png"><img src="evidence/after-light-390.png" alt="Tidal phone light canvas"></a><figcaption>Phone canvas · Light</figcaption></figure>
+<figure><a href="evidence/after-dark-390.png"><img src="evidence/after-dark-390.png" alt="Tidal phone dark canvas"></a><figcaption>Phone canvas · Dark</figcaption></figure>
+</div></section>
+<section><h2>Failure recovery and temporary preview</h2><div>
+<figure><a href="evidence/save-failure-light.png"><img src="evidence/save-failure-light.png" alt="Save failure retaining dirty draft in light theme"></a><figcaption>Injected storage failure · Light</figcaption></figure>
+<figure><a href="evidence/save-failure-dark.png"><img src="evidence/save-failure-dark.png" alt="Save failure retaining dirty draft in dark theme"></a><figcaption>Injected storage failure · Dark</figcaption></figure>
+<figure><a href="evidence/preview-error-light.png"><img src="evidence/preview-error-light.png" alt="Temporary preview validation error light"></a><figcaption>Preview required error · Light</figcaption></figure>
+<figure><a href="evidence/preview-error-dark.png"><img src="evidence/preview-error-dark.png" alt="Temporary preview validation error dark"></a><figcaption>Preview required error · Dark</figcaption></figure>
+</div></section>
+<section><h2>Long labels and 200% root text sizing</h2><div>
+<figure><a href="evidence/long-text-light.png"><img src="evidence/long-text-light.png" alt="Long question labels at enlarged text in light theme"></a><figcaption>Phone · Light</figcaption></figure>
+<figure><a href="evidence/long-text-dark.png"><img src="evidence/long-text-dark.png" alt="Long question labels at enlarged text in dark theme"></a><figcaption>Phone · Dark</figcaption></figure>
+</div></section>
+</html>

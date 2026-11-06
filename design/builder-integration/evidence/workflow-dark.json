@@ -1,0 +1,371 @@
+{
+  "date": "2026-11-06",
+  "workflowTheme": "dark",
+  "engine": "Chromium",
+  "checks": [
+    {
+      "name": "eight types added through UI",
+      "passed": true
+    },
+    {
+      "name": "option editing keeps typing focus",
+      "passed": true
+    },
+    {
+      "name": "type-specific configuration persists",
+      "passed": true
+    },
+    {
+      "name": "outline selects same canvas and settings",
+      "passed": true
+    },
+    {
+      "name": "selection does not steal outline focus",
+      "passed": true
+    },
+    {
+      "name": "typing keeps focus and synchronizes label",
+      "passed": true
+    },
+    {
+      "name": "inspector Enter does not submit or reload",
+      "passed": true
+    },
+    {
+      "name": "invalid question blocks save and keeps draft",
+      "passed": true
+    },
+    {
+      "name": "invalid schema blocks preview",
+      "passed": true
+    },
+    {
+      "name": "failed save retains old data and dirty draft",
+      "passed": true
+    },
+    {
+      "name": "retry saves locally and clears dirty",
+      "passed": true
+    },
+    {
+      "name": "preview opens detached draft",
+      "passed": true
+    },
+    {
+      "name": "preview focus wraps",
+      "passed": true
+    },
+    {
+      "name": "required answer error retains values",
+      "passed": true
+    },
+    {
+      "name": "shared numeric step validation still applies",
+      "passed": true
+    },
+    {
+      "name": "all eight preview types validate",
+      "passed": true
+    },
+    {
+      "name": "preview never writes forms or records",
+      "passed": true
+    },
+    {
+      "name": "preview close restores editing and unsaved draft",
+      "passed": true
+    },
+    {
+      "name": "preview answers clear between sessions",
+      "passed": true
+    },
+    {
+      "name": "preview cannot obscure unsaved navigation guard",
+      "passed": true
+    },
+    {
+      "name": "cancelled route preserves draft",
+      "passed": true
+    },
+    {
+      "name": "cancelled direct hash restores selected form",
+      "passed": true
+    },
+    {
+      "name": "record-bearing question deletion can be cancelled",
+      "passed": true
+    },
+    {
+      "name": "keyboard reorder synchronizes selection",
+      "passed": true
+    },
+    {
+      "name": "duplicate synchronized",
+      "passed": true
+    },
+    {
+      "name": "reorder and delete preserve original fields",
+      "passed": true
+    },
+    {
+      "name": "existing records remain byte-identical",
+      "passed": true
+    },
+    {
+      "name": "route restores legacy shell",
+      "passed": true
+    },
+    {
+      "name": "legacy shell computed styles unchanged",
+      "passed": true
+    },
+    {
+      "name": "saved form reopens all eight fields",
+      "passed": true
+    },
+    {
+      "name": "light settings panel 320",
+      "passed": true
+    },
+    {
+      "name": "light outline panel 320",
+      "passed": true
+    },
+    {
+      "name": "light question labels wrap without ellipsis",
+      "passed": true
+    },
+    {
+      "name": "light settings panel 390",
+      "passed": true
+    },
+    {
+      "name": "light outline panel 390",
+      "passed": true
+    },
+    {
+      "name": "light settings panel 844",
+      "passed": true
+    },
+    {
+      "name": "light outline panel 844",
+      "passed": true
+    },
+    {
+      "name": "light settings panel 768",
+      "passed": true
+    },
+    {
+      "name": "light outline panel 768",
+      "passed": true
+    },
+    {
+      "name": "light settings panel 1024",
+      "passed": true
+    },
+    {
+      "name": "light outline panel 1024",
+      "passed": true
+    },
+    {
+      "name": "light rendered contrast",
+      "passed": true
+    },
+    {
+      "name": "dark settings panel 320",
+      "passed": true
+    },
+    {
+      "name": "dark outline panel 320",
+      "passed": true
+    },
+    {
+      "name": "dark question labels wrap without ellipsis",
+      "passed": true
+    },
+    {
+      "name": "dark settings panel 390",
+      "passed": true
+    },
+    {
+      "name": "dark outline panel 390",
+      "passed": true
+    },
+    {
+      "name": "dark settings panel 844",
+      "passed": true
+    },
+    {
+      "name": "dark outline panel 844",
+      "passed": true
+    },
+    {
+      "name": "dark settings panel 768",
+      "passed": true
+    },
+    {
+      "name": "dark outline panel 768",
+      "passed": true
+    },
+    {
+      "name": "dark settings panel 1024",
+      "passed": true
+    },
+    {
+      "name": "dark outline panel 1024",
+      "passed": true
+    },
+    {
+      "name": "dark rendered contrast",
+      "passed": true
+    },
+    {
+      "name": "200 percent text and long label reflow",
+      "passed": true
+    },
+    {
+      "name": "forced colors supported",
+      "passed": true
+    },
+    {
+      "name": "malformed form fails closed without overwrite",
+      "passed": true
+    },
+    {
+      "name": "missing form never creates or selects another",
+      "passed": true
+    },
+    {
+      "name": "no geometry overflow",
+      "passed": true
+    },
+    {
+      "name": "no unexpected page errors",
+      "passed": true
+    },
+    {
+      "name": "blocked storage route fails closed",
+      "passed": true
+    },
+    {
+      "name": "blocked storage has no uncaught errors",
+      "passed": true
+    }
+  ],
+  "geometry": [
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "panels": 1
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "panels": 1
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "panels": 2
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "panels": 1
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "panels": 2
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "overflow": false,
+      "panels": 3
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "panels": 3
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "panels": 3
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "panels": 1
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "panels": 1
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "panels": 2
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "panels": 1
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "panels": 2
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "overflow": false,
+      "panels": 3
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "panels": 3
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "panels": 3
+    }
+  ],
+  "errors": [],
+  "scope": "Actual isolated local application workflows; injected quota/blocked storage; no owner data or backend. Native browser-menu zoom and physical/screen-reader testing not certified."
+}

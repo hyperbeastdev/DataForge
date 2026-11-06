@@ -8,7 +8,7 @@ Reference: PR #8, commit `71ba0a8e5b230f07298df18fa7ec9bd64c62ee38`. It is a vis
 
 Calm ocean ink, restrained structural teal, a clear question index and efficient record reading. Precision comes from hierarchy, spacing, labels and honest states. No decorative gradients, glass, glowing effects, random animations, nested-card grids or invented metrics. Fieldbook remains a contrasting reference, not a second system. The exploratory logo has not received trademark or final production approval.
 
-Executable values live in `main/css/tidal/tokens.css`; reusable opt-in classes in `main/css/tidal/components.css`; specimen-only layout stays in `design/system/showcase.css`. Each requires a `.df-system` ancestor. Only `main/_preview.html` imports them during Stage 1; other application screens remain unchanged. Prefix `df-` prevents accidental collisions; there are no global body/reset rules in the reusable files. `showcase.css` is never a production import.
+Executable values live in `main/css/tidal/tokens.css`; reusable opt-in classes in `main/css/tidal/components.css`; specimen-only layout stays in `design/system/showcase.css`. Each requires a `.df-system` ancestor. The component preview and the builder route now opt in. `main/app.html` loads the assets, but only the builder section and its route-scoped overlays receive their tokens; other application screens retain their existing styles. Prefix `df-` prevents accidental collisions; there are no global body/reset rules in the reusable files. `showcase.css` is never a production import.
 
 | Role | Light | Dark |
 | --- | --- | --- |
@@ -82,3 +82,5 @@ Before integrating each screen, branch from current develop, document scope, kee
 UI receives view models and emits intents; controllers own route/draft/selection; storage stays behind its current contract until a separately authorized adapter extraction. No Supabase calls, migrations, framework or frontend dependency is introduced here. Keep localStorage keys/IDs/raw schema/record shapes and PR #7 tests intact. This milestone stops before applying the system across production screens.
 
 Stage 1 preview adoption and its evidence are recorded in [the integration handoff](preview-stage1.md). `main/css/tidal/preview.css` is a preview-only semantic alias bridge, not a global migration stylesheet.
+
+The [academic Tidal builder integration](builder-integration.md) preserves the local schema/storage contracts and shared validation. Theme is in-memory, selection uses stable field IDs, and native preview operates on a detached snapshot with no persistence. Faculty constraints forbid backend/runtime-framework integration for the current academic submission.

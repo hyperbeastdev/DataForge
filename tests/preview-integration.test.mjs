@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync,readFileSync } from 'node:fs';
-test('the application opts only its component preview into Tidal assets',()=>{
+test('only authorized preview and builder surfaces opt into Tidal assets',()=>{
   const optedIn=readdirSync('main').filter(f=>f.endsWith('.html')).filter(f=>/css\/tidal\//.test(readFileSync('main/'+f,'utf8')));
-  assert.deepEqual(optedIn,['_preview.html']);
+  assert.deepEqual(optedIn,['_preview.html','app.html']);
+  const app=readFileSync('main/app.html','utf8');
+  assert.match(app,/class="view-section df-system tidal-builder"/);
+  assert.doesNotMatch(app,/<body[^>]*class="[^"]*df-system/);
   const preview=readFileSync('main/_preview.html','utf8');
   assert.ok(preview.includes('css/components.css')&&preview.includes('css/tidal/components.css'),'legacy and new components coexist');
   const script=readFileSync('main/js/preview-components.js','utf8');

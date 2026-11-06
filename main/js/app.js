@@ -10,6 +10,7 @@ import { createNavigation } from './navigation.js';
  * - Workspace data backup and reset actions
  */
 
+import { setBuilderRouteActive } from './builder-view.js';
 import * as storage from './storage.js';
 import * as state from './state.js';
 import { initDashboard, refreshDashboard } from './dashboard.js';
@@ -66,6 +67,7 @@ export function navigateTo(target) { return transition(target); }
  * @param {string} route
  */
 function renderView(route) {
+  setBuilderRouteActive(route === 'builder');
   // Update state
   state.setRoute(route);
 
@@ -233,6 +235,7 @@ function getConfirmDialogElements() {
 }
 
 let currentDialogResolve = null;
+let builderReturnFocus = null;
 
 /**
  * Open confirmation modal.
@@ -251,6 +254,10 @@ export function showConfirmDialog({ title, message, confirmText = 'Confirm', isD
       return;
     }
 
+    // A native preview occupies the top layer; close it before the existing route guard asks for consent.
+    const preview=document.getElementById('builder-preview-modal');
+    builderReturnFocus=document.body.classList.contains('builder-active')?(preview?.open?document.getElementById('builder-btn-preview'):document.activeElement):null;
+    if(preview?.open)preview.close();
     currentDialogResolve = resolve;
 
     if (dialogTitle) dialogTitle.textContent = title;
@@ -276,6 +283,8 @@ function closeConfirmDialog(result = false) {
   if (!confirmDialog) return;
   confirmDialog.classList.remove('open');
   confirmDialog.setAttribute('aria-hidden', 'true');
+  if(!result&&builderReturnFocus?.isConnected&&builderReturnFocus.getClientRects().length)builderReturnFocus.focus({preventScroll:true});
+  builderReturnFocus=null;
   if (typeof currentDialogResolve === 'function') {
     currentDialogResolve(result);
     currentDialogResolve = null;
