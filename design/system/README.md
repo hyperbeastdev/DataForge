@@ -8,8 +8,8 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory .
 
 Visit `http://127.0.0.1:8765/design/system/`. The showcase uses ES modules, so use HTTP. A static preview server is not an application backend. Stop with Ctrl+C when finished. No dependencies/install/build, remote font, application import, persistence or service connection is required.
 
-- `tokens.css`: scoped semantic values, type/space/focus/motion and independent themes.
-- `components.css`: opt-in reusable classes, native controls, states, table region and dialog.
+- `../../main/css/tidal/tokens.css`: scoped semantic values, type/space/focus/motion and independent themes.
+- `../../main/css/tidal/components.css`: opt-in reusable classes, native controls, states, table region and dialog.
 - `showcase.css`, `index.html`, `showcase.js`: reference layout and temporary illustrative interactions; never import specimen layout into production.
 - `model.mjs`: pure temporary editor state; no storage or production schema rules.
 - `verify-browser.js`: reproducible browser-tool function, not an npm/CI browser dependency. It creates and closes an isolated context, loops viewports/themes/column counts and exercises keyboard/failure/mode boundaries. Localhost and screenshot paths are intentionally explicit for this workspace; adjust them for another checkout. No app data is touched.
@@ -60,3 +60,5 @@ Small exercise: add a new temporary question label to `createEditor` and corresp
 Three corrections only: the control reset uses low-specificity `:where` so button labels compute to weight 600; focused table descendants use a full 3px inset outline to avoid scroll-edge clipping (the primary variant uses its contrasting on-action color); invalid inputs retain a 1px border and add an inset error ring rather than changing border width. Normal help/error text may still take space when shown; the correction removes border-induced control/content shifts, not necessary error-message reflow.
 
 The focused browser regression failed against the old button reset (weight 400). Before correction the email input content area shrank from 356×42 to 354×40 CSS px when invalid, and an edge fixture had an outward 3px outline plus 3px offset. The updated runner verifies computed label weight and unchanged bounds/borders/padding/content dimensions for email, textarea, number and select at 390 and 1440 px in both themes. Keyboard Tab reaches both edges of an intentionally flush scroll fixture, covering filled-primary and secondary buttons; outline bounds remain inside the scrollport horizontally and vertically. Four close-up focus captures supplement the refreshed six full-page captures. The complete run passes 48 geometry cases and 63 assertions. Browser assertions remain tool-assisted, separate from CI's 17 Node tests. No application source, app tests, storage formats or Stage 1 integration changed.
+
+Stage 1 relocates the two canonical reusable stylesheets to `main/css/tidal/` so the normal application root can serve the component preview. This showcase references those same files; there is no second palette copy. See the [Stage 1 handoff](../../docs/design/preview-stage1.md).

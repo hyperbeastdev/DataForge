@@ -1,4 +1,4 @@
-/* Tidal Index v1 primitives. Opt in on a containing element; never imported by main/. */
+/* Tidal Index v1 primitives. Opt in on a containing element; only the component preview imports this in main/. */
 .df-system {
   color-scheme:light;
   --df-canvas:#f1f5f4; --df-surface:#ffffff; --df-raised:#ffffff; --df-subtle:#e8eeec;

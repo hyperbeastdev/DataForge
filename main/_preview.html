@@ -1,12 +1,17 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="tidal-preview-document">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DataForge — Component Preview</title>
+  <title>DataForge — Tidal Component Preview</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tidal/tokens.css">
+  <link rel="stylesheet" href="css/tidal/components.css">
+  <link rel="stylesheet" href="css/tidal/preview.css">
+  <script src="js/preview-components.js" defer></script>
   <style>
     /* Preview-only styles — not part of the design system */
     .preview-page {
@@ -107,12 +112,15 @@
     }
   </style>
 </head>
-<body>
-  <div class="preview-page">
-    <h1 class="preview-title">DataForge Design System</h1>
-    <p class="preview-subtitle">Component preview — all elements use tokens from tokens.css</p>
+<body class="df-system tidal-preview" data-theme="light">
+  <a class="preview-skip" href="#preview-main">Skip to components</a>
+  <main class="preview-page" id="preview-main" tabindex="-1">
+    <h1 class="preview-title">DataForge / Tidal Index</h1>
+    <p class="preview-subtitle">Stage 1 component reference · all counts, records and outcomes below are fictional appearance examples. Nothing is saved, submitted or deleted.</p>
 
 
+    <label class="preview-theme-label">Preview theme <select class="df-input" id="preview-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+    <p id="preview-status" role="status">Preview controls affect this page only.</p>
     <!-- ============================================================
          BUTTONS
          ============================================================ -->
@@ -122,34 +130,34 @@
 
       <div class="preview-row">
         <span class="preview-row-label">Variants (default size)</span>
-        <button class="btn btn-primary">
+        <button class="btn btn-primary df-button df-button--primary">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Create New Form
         </button>
-        <button class="btn btn-secondary">
+        <button class="btn btn-secondary df-button">
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
           Preview
         </button>
-        <button class="btn btn-ghost">Cancel</button>
-        <button class="btn btn-danger">Delete</button>
-        <button class="btn btn-danger-outline">Remove</button>
+        <button class="btn btn-ghost df-button df-button--quiet">Cancel</button>
+        <button class="btn btn-danger df-button df-button--danger">Delete</button>
+        <button class="btn btn-danger-outline df-button df-button--danger">Remove</button>
       </div>
 
       <div class="preview-row">
         <span class="preview-row-label">Sizes</span>
-        <button class="btn btn-primary btn-sm">Small</button>
-        <button class="btn btn-primary">Default</button>
-        <button class="btn btn-primary btn-lg">Large</button>
+        <button class="btn btn-primary btn-sm df-button df-button--primary">Small</button>
+        <button class="btn btn-primary df-button df-button--primary">Default</button>
+        <button class="btn btn-primary btn-lg df-button df-button--primary">Large</button>
       </div>
 
       <div class="preview-row">
         <span class="preview-row-label">States</span>
-        <button class="btn btn-primary" disabled>Disabled</button>
-        <button class="btn btn-secondary" disabled>Disabled</button>
-        <button class="btn btn-icon btn-secondary" aria-label="Settings">
+        <button class="btn btn-primary df-button df-button--primary" disabled>Disabled</button>
+        <button class="btn btn-secondary df-button" disabled>Disabled</button>
+        <button class="btn btn-icon btn-secondary df-button df-button--icon" aria-label="Settings">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         </button>
-        <button class="btn btn-icon btn-ghost" aria-label="More">
+        <button class="btn btn-icon btn-ghost df-button df-button--quiet df-button--icon" aria-label="More">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
         </button>
       </div>
@@ -166,24 +174,25 @@
       <div class="preview-grid-2">
         <!-- Normal input -->
         <div class="form-group">
-          <label class="form-label">Amount <span class="required-mark">*</span></label>
-          <input type="number" class="form-input" placeholder="Enter amount">
+          <label class="form-label" for="preview-field-1">Amount <span class="required-mark">*</span></label>
+          <input id="preview-field-1" required type="number" class="form-input df-input" placeholder="Enter amount">
         </div>
 
         <!-- Input with error -->
         <div class="form-group">
-          <label class="form-label">Email <span class="required-mark">*</span></label>
-          <input type="email" class="form-input input-error" value="abc@">
-          <span class="form-error">
+          <label class="form-label" for="preview-field-2">Email <span class="required-mark">*</span></label>
+          <input id="preview-field-2" required aria-invalid="true" aria-describedby="preview-field-2-error" type="email" class="form-input input-error df-input" value="abc@">
+          <span class="form-error" id="preview-field-2-error">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             Enter a valid email address.
           </span>
+          <button type="button" class="df-button" id="preview-check-email">Check email example</button>
         </div>
 
         <!-- Select -->
         <div class="form-group">
-          <label class="form-label">Category</label>
-          <select class="form-select">
+          <label class="form-label" for="preview-field-3">Category</label>
+          <select id="preview-field-3" class="form-select df-input">
             <option value="" disabled selected>Select category</option>
             <option>Food</option>
             <option>Shopping</option>
@@ -194,47 +203,47 @@
 
         <!-- Date -->
         <div class="form-group">
-          <label class="form-label">Date</label>
-          <input type="date" class="form-input">
+          <label class="form-label" for="preview-field-4">Date</label>
+          <input id="preview-field-4" type="date" class="form-input df-input">
         </div>
 
         <!-- Disabled input -->
         <div class="form-group">
-          <label class="form-label">Disabled Field</label>
-          <input type="text" class="form-input" value="Read only" disabled>
+          <label class="form-label" for="preview-field-5">Disabled Field</label>
+          <input id="preview-field-5" type="text" class="form-input df-input" value="Read only" disabled>
         </div>
 
         <!-- Input with hint -->
         <div class="form-group">
-          <label class="form-label">Placeholder</label>
-          <input type="text" class="form-input" placeholder="Enter amount">
-          <span class="form-hint">This text appears inside the empty field</span>
+          <label class="form-label" for="preview-field-6">Placeholder</label>
+          <input id="preview-field-6" aria-describedby="preview-field-6-help" type="text" class="form-input df-input" placeholder="Enter amount">
+          <span class="form-hint" id="preview-field-6-help">This text appears inside the empty field</span>
         </div>
       </div>
 
       <div style="margin-top: 20px;">
         <!-- Textarea -->
         <div class="form-group" style="max-width: 480px;">
-          <label class="form-label">Description</label>
-          <textarea class="form-textarea" placeholder="Add a note..."></textarea>
+          <label class="form-label" for="preview-field-7">Description</label>
+          <textarea id="preview-field-7" class="form-textarea df-input" placeholder="Add a note..."></textarea>
         </div>
       </div>
 
       <div style="margin-top: 20px;">
         <!-- Radio group -->
         <div class="form-group">
-          <label class="form-label">Payment Method</label>
-          <div class="form-radio-group">
-            <label class="form-radio-label">
-              <input type="radio" name="payment" checked> UPI
+          <label class="form-label" for="preview-field-8">Payment Method</label>
+          <div class="form-radio-group" role="radiogroup" aria-label="Example payment method">
+            <label class="form-radio-label df-choice">
+              <input id="preview-field-8" type="radio" name="payment" checked> UPI
             </label>
-            <label class="form-radio-label">
+            <label class="form-radio-label df-choice">
               <input type="radio" name="payment"> Card
             </label>
-            <label class="form-radio-label">
+            <label class="form-radio-label df-choice">
               <input type="radio" name="payment"> Cash
             </label>
-            <label class="form-radio-label">
+            <label class="form-radio-label df-choice">
               <input type="radio" name="payment"> Other
             </label>
           </div>
@@ -320,7 +329,7 @@
           <p class="card-description">Track your spending and understand your money goes.</p>
           <div class="card-footer">
             <span class="text-secondary" style="font-size: var(--text-xs);">Updated today</span>
-            <button class="btn btn-sm btn-secondary">Open</button>
+            <button class="btn btn-sm btn-secondary df-button">Open</button>
           </div>
         </div>
 
@@ -332,7 +341,7 @@
           <p class="card-description">Record study sessions and review your learning habits.</p>
           <div class="card-footer">
             <span class="text-secondary" style="font-size: var(--text-xs);">Updated yesterday</span>
-            <button class="btn btn-sm btn-secondary">Open</button>
+            <button class="btn btn-sm btn-secondary df-button">Open</button>
           </div>
         </div>
       </div>
@@ -362,15 +371,16 @@
       <h2 class="preview-section-title">Table</h2>
       <p class="preview-section-desc">Data table with sortable headers, hover rows, and action buttons.</p>
 
-      <div class="table-container">
-        <table class="table">
+      <div class="table-container df-table-region" tabindex="0" role="region" aria-label="Fictional expense table, horizontally scrollable">
+        <table class="table df-table">
+          <caption>Fictional records · sorting and editing are not connected</caption>
           <thead>
             <tr>
-              <th class="sortable">Date ↕</th>
-              <th>Category</th>
-              <th class="sortable">Amount ↕</th>
-              <th>Payment</th>
-              <th>Actions</th>
+              <th >Date</th>
+              <th scope="col">Category</th>
+              <th >Amount</th>
+              <th scope="col">Payment</th>
+              <th scope="col">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -381,10 +391,10 @@
               <td>UPI</td>
               <td>
                 <div class="table-actions">
-                  <button class="btn btn-icon btn-ghost" aria-label="Edit">
+                  <button class="btn btn-icon btn-ghost df-button df-button--quiet df-button--icon" aria-label="Edit">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                   </button>
-                  <button class="btn btn-icon btn-ghost" aria-label="Delete" style="color: var(--color-danger-500);">
+                  <button class="btn btn-icon btn-ghost df-button df-button--quiet df-button--icon" aria-label="Delete" style="color: var(--color-danger-500);">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                   </button>
                 </div>
@@ -397,10 +407,10 @@
               <td>Card</td>
               <td>
                 <div class="table-actions">
-                  <button class="btn btn-icon btn-ghost" aria-label="Edit">
+                  <button class="btn btn-icon btn-ghost df-button df-button--quiet df-button--icon" aria-label="Edit">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                   </button>
-                  <button class="btn btn-icon btn-ghost" aria-label="Delete" style="color: var(--color-danger-500);">
+                  <button class="btn btn-icon btn-ghost df-button df-button--quiet df-button--icon" aria-label="Delete" style="color: var(--color-danger-500);">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                   </button>
                 </div>
@@ -413,10 +423,10 @@
               <td>UPI</td>
               <td>
                 <div class="table-actions">
-                  <button class="btn btn-icon btn-ghost" aria-label="Edit">
+                  <button class="btn btn-icon btn-ghost df-button df-button--quiet df-button--icon" aria-label="Edit">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
                   </button>
-                  <button class="btn btn-icon btn-ghost" aria-label="Delete" style="color: var(--color-danger-500);">
+                  <button class="btn btn-icon btn-ghost df-button df-button--quiet df-button--icon" aria-label="Delete" style="color: var(--color-danger-500);">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                   </button>
                 </div>
@@ -437,7 +447,7 @@
       <div style="max-width: 360px;">
         <div class="search-input-wrapper">
           <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" class="search-input" placeholder="Search forms, templates...">
+          <input type="text" aria-label="Search appearance example" class="search-input df-input" placeholder="Search forms, templates...">
         </div>
       </div>
     </section>
@@ -501,27 +511,17 @@
          ============================================================ -->
     <section class="preview-section">
       <h2 class="preview-section-title">Dialog</h2>
-      <p class="preview-section-desc">Confirmation dialog for destructive actions. CSS-transitioned visibility.</p>
+      <p class="preview-section-desc">Native modal confirmation with safe initial focus, Escape cancellation and return focus.</p>
 
-      <div class="preview-dialog-demo">
-        <div class="dialog-overlay open" style="position: static; background: var(--color-gray-100); border-radius: var(--radius-lg);">
-          <div class="dialog" style="transform: none;">
-            <div class="dialog-header">
-              <h3 class="dialog-title">Delete Form</h3>
-              <button class="dialog-close" aria-label="Close">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-              </button>
-            </div>
-            <div class="dialog-body">
-              <p>Are you sure you want to delete <strong>Monthly Expenses</strong>? This will permanently remove the form and all 32 associated records. This action cannot be undone.</p>
-            </div>
-            <div class="dialog-footer">
-              <button class="btn btn-secondary">Cancel</button>
-              <button class="btn btn-danger">Delete Form</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <button class="df-button" id="preview-open-dialog" type="button">Open example confirmation</button>
+      <dialog class="df-dialog" id="preview-dialog" aria-labelledby="preview-dialog-title" aria-describedby="preview-dialog-description">
+        <h3 id="preview-dialog-title">Delete example form?</h3>
+        <p id="preview-dialog-description">This demonstrates confirmation only. No working forms or responses will be deleted.</p>
+        <form method="dialog" class="preview-row">
+          <button class="df-button" value="cancel" autofocus>Keep example</button>
+          <button class="df-button df-button--danger" value="confirm">Confirm example</button>
+        </form>
+      </dialog>
     </section>
 
 
@@ -533,10 +533,10 @@
       <p class="preview-section-desc">Slide-in notifications for success, error, warning, and info events.</p>
 
       <div class="preview-toast-demo">
-        <div class="toast toast-success" style="animation: none;">
+        <div class="toast toast-success df-alert df-alert--success" style="animation: none;">
           <svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           <div class="toast-content">
-            <div class="toast-title">Record saved</div>
+            <div class="toast-title">Record saved · appearance only</div>
             <div class="toast-message">Your expense of ₹2,300 has been recorded.</div>
           </div>
           <button class="toast-dismiss" aria-label="Dismiss">
@@ -544,7 +544,7 @@
           </button>
         </div>
 
-        <div class="toast toast-error" style="animation: none;">
+        <div class="toast toast-error df-alert df-alert--danger" style="animation: none;">
           <svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
           <div class="toast-content">
             <div class="toast-title">Validation failed</div>
@@ -555,7 +555,7 @@
           </button>
         </div>
 
-        <div class="toast toast-warning" style="animation: none;">
+        <div class="toast toast-warning df-alert df-alert--warning" style="animation: none;">
           <svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <div class="toast-content">
             <div class="toast-title">Unsaved changes</div>
@@ -566,7 +566,7 @@
           </button>
         </div>
 
-        <div class="toast toast-info" style="animation: none;">
+        <div class="toast toast-info df-alert" style="animation: none;">
           <svg class="toast-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
           <div class="toast-content">
             <div class="toast-title">Tip</div>
@@ -594,7 +594,7 @@
           </div>
           <h3 class="empty-state-title">No forms yet</h3>
           <p class="empty-state-description">Create your first form to start collecting data. You can also begin with a template.</p>
-          <button class="btn btn-primary">
+          <button class="btn btn-primary df-button df-button--primary">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             Create New Form
           </button>
@@ -602,6 +602,6 @@
       </div>
     </section>
 
-  </div>
+  </main>
 </body>
 </html>
