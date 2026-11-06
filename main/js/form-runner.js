@@ -1,3 +1,4 @@
+import { applyTheme,bindThemeSelect } from './theme.js';
 /** Browser-local respondent controller. Preview owns a separate renderer and state. */
 import * as storage from './storage.js';
 import * as state from './state.js';
@@ -8,19 +9,13 @@ import { submitLocalResponse, runnerComposition } from './runner-submission.js';
 let currentForm = null;
 let isSubmitting = false;
 let completed = false;
-let theme = 'system';
-const media = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+
 
 function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
-}
-
-function applyTheme() {
-  const section = document.getElementById('view-fill');
-  if (section) section.dataset.theme = theme === 'system' ? (media?.matches ? 'dark' : 'light') : theme;
 }
 
 export function setRunnerRouteActive(active) {
@@ -41,13 +36,12 @@ function frame(container) {
   masthead.append(element('span', 'respondent-wordmark', 'DataForge.'));
   const label = element('label', 'respondent-theme', 'Theme');
   const select = element('select', 'df-input');
-  select.id = 'runner-theme';
+  select.id = 'runner-theme';select.setAttribute('data-theme-select','');
   for (const [value, text] of [['system','System'],['light','Light'],['dark','Dark']]) {
     const option = element('option', '', text); option.value = value; select.append(option);
   }
-  select.value = theme;
-  select.addEventListener('change', () => { theme = select.value; applyTheme(); });
-  label.append(select); masthead.append(label); shell.append(masthead); container.append(shell);
+  bindThemeSelect(select);
+  label.append(select); masthead.append(label);const status=element('p','df-help');status.setAttribute('data-theme-status','');masthead.append(status); shell.append(masthead); container.append(shell);
   applyTheme();
   return shell;
 }
@@ -280,5 +274,5 @@ function renderSuccess(container, form) {
 }
 
 export function initFormRunner() {
-  media?.addEventListener('change',applyTheme);
+
 }

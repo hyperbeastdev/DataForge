@@ -274,6 +274,7 @@ function getModalElements() {
 /**
  * Open the Create New Form dialog.
  */
+let createReturnFocus=null;
 export function openCreateFormDialog() {
   const { createDialog, nameInput, descInput, nameError, btnSubmit } = getModalElements();
   if (!createDialog) return;
@@ -294,13 +295,13 @@ export function openCreateFormDialog() {
     btnSubmit.disabled = false;
   }
 
+  createReturnFocus=document.activeElement;
+  createDialog.showModal();
   createDialog.classList.add('open');
   createDialog.setAttribute('aria-hidden', 'false');
 
   // Focus input
-  setTimeout(() => {
-    nameInput?.focus();
-  }, 100);
+  nameInput?.focus();
 }
 
 /**
@@ -309,7 +310,9 @@ export function openCreateFormDialog() {
 export function closeCreateFormDialog() {
   const { createDialog } = getModalElements();
   if (!createDialog) return;
+  if(createDialog.open)createDialog.close();
   createDialog.classList.remove('open');
+  if(createReturnFocus?.isConnected)createReturnFocus.focus({preventScroll:true});
   createDialog.setAttribute('aria-hidden', 'true');
 }
 
@@ -388,6 +391,7 @@ function handleCreateFormSubmit(e) {
 export function initDashboard() {
   const { createDialog, createFormEl, nameInput, nameError, btnCancel, btnClose } = getModalElements();
 
+  createDialog?.addEventListener('cancel',event=>{event.preventDefault();closeCreateFormDialog();});
   // Bind all triggers that open the Create Form dialog
   document.addEventListener('click', (e) => {
     // 1. Any element with data-action="create-form" or #btn-create-form-welcome

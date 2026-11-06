@@ -1,3 +1,5 @@
+import { reloadThemePreference } from './theme.js';
+import { initWorkspaceShell,updateWorkspaceShell } from './workspace-shell.js';
 import { createNavigation } from './navigation.js';
 /**
  * DataForge Application Entry & Router
@@ -70,6 +72,7 @@ function renderView(route) {
   setBuilderRouteActive(route === 'builder');
   setRunnerRouteActive(route === 'fill');
   setFormsRouteActive(route === 'forms');
+  updateWorkspaceShell(route,state.getState().selectedFormId);
   // Update state
   state.setRoute(route);
 
@@ -115,6 +118,7 @@ function renderView(route) {
   window.scrollTo(0, 0);
   if (route === 'fill') focusRunnerHeading();
   if (route === 'forms') focusFormsHeading();
+  if(!['forms','fill'].includes(route)){const heading=route==='builder'?document.getElementById('builder-form-title'):document.querySelector('.view-section.active h1');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
 }
 
 /* ==========================================================================
@@ -260,7 +264,7 @@ export function showConfirmDialog({ title, message, confirmText = 'Confirm', isD
 
     // A native preview occupies the top layer; close it before the existing route guard asks for consent.
     const preview=document.getElementById('builder-preview-modal');
-    builderReturnFocus=document.body.classList.contains('builder-active')?(preview?.open?document.getElementById('builder-btn-preview'):document.activeElement):null;
+    builderReturnFocus=preview?.open?document.getElementById('builder-btn-preview'):document.activeElement;
     if(preview?.open)preview.close();
     currentDialogResolve = resolve;
 
@@ -276,6 +280,7 @@ export function showConfirmDialog({ title, message, confirmText = 'Confirm', isD
       }
     }
 
+    confirmDialog.showModal();
     confirmDialog.classList.add('open');
     confirmDialog.setAttribute('aria-hidden', 'false');
     dialogBtnCancel?.focus();
@@ -285,6 +290,7 @@ export function showConfirmDialog({ title, message, confirmText = 'Confirm', isD
 function closeConfirmDialog(result = false) {
   const { confirmDialog } = getConfirmDialogElements();
   if (!confirmDialog) return;
+  if(confirmDialog.open)confirmDialog.close();
   confirmDialog.classList.remove('open');
   confirmDialog.setAttribute('aria-hidden', 'true');
   if(!result&&builderReturnFocus?.isConnected&&builderReturnFocus.getClientRects().length)builderReturnFocus.focus({preventScroll:true});
@@ -305,6 +311,7 @@ if (typeof document !== 'undefined') {
     state.initState();
 
     // 2. Initialize Modules
+    initWorkspaceShell();
     initDashboard();
     initFormsList();
     initBuilder();
@@ -352,6 +359,7 @@ if (typeof document !== 'undefined') {
     });
 
     // 7. Confirmation Dialog Event Bindings
+    confirmDialog?.addEventListener('cancel',event=>{event.preventDefault();closeConfirmDialog(false);});
     dialogBtnClose?.addEventListener('click', () => closeConfirmDialog(false));
     dialogBtnCancel?.addEventListener('click', () => closeConfirmDialog(false));
     dialogBtnConfirm?.addEventListener('click', () => closeConfirmDialog(true));
@@ -393,6 +401,7 @@ if (typeof document !== 'undefined') {
       if (confirmed) {
         const cleared = storage.clearAllData();
         state.initState();
+        reloadThemePreference();
         showToast(cleared ? 'Storage Cleared' : 'Reset Failed', cleared ? 'All local workspace data has been deleted.' : 'Some data could not be removed.', cleared ? 'warning' : 'error');
       }
     });

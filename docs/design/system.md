@@ -88,3 +88,5 @@ The [academic Tidal builder integration](builder-integration.md) preserves the l
 The [local respondent integration](runner-integration.md) applies the same tokens and native control/error contracts to `#fill`, with content-adaptive composition, memory-only theme and acknowledged local submissions. Preview remains a separate detached draft renderer.
 
 The [Forms workspace integration](forms-workspace.md) uses ruled form rows, full wrapping names, local record metadata, native action disclosures and scoped native create/rename/delete dialogs. Checked reads distinguish true emptiness from unreadable data; mutations acknowledge storage and partial deletion failures explicitly.
+
+The [unified workspace shell](workspace-shell.md) replaces independent page theme state with one checked browser-local preference in the existing settings object. Owner routes share navigation/current-page/focus; respondent routes remain navigation-free. Legacy owner content receives semantic aliases without a content redesign. Earlier memory-only per-page theme notes describe prior milestones and are superseded by this integration contract.

@@ -1,24 +1,13 @@
-// Presentation only: no persistence, schema mutation or application routing.
-let theme = 'system';
-const media = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
-export function applyBuilderTheme() {
-  if (typeof document === 'undefined') return;
-  const resolved = theme === 'system' ? (media?.matches ? 'dark' : 'light') : theme;
-  for (const id of ['view-builder','builder-preview-modal']) {
-    const element=document.getElementById(id);
-    if(element) element.dataset.theme=resolved;
-  }
-  if(document.body.classList.contains('builder-active'))for(const id of ['confirm-dialog','toast-container']){const element=document.getElementById(id);if(element)element.dataset.theme=resolved;}
-}
-media?.addEventListener('change',applyBuilderTheme);
+import { applyTheme } from './theme.js';
+export const applyBuilderTheme=applyTheme;
 export function setBuilderRouteActive(active) {
   if(typeof document==='undefined')return;
   document.body.classList.toggle('builder-active',active);
   const confirmation=document.getElementById('confirm-dialog');
-  confirmation?.classList.toggle('df-system',active);
+  confirmation?.classList.add('df-system');
   confirmation?.classList.toggle('tidal-builder-overlay',active);
   const toasts=document.getElementById('toast-container');
-  toasts?.classList.toggle('df-system',active);
+  toasts?.classList.add('df-system');
   toasts?.classList.toggle('tidal-builder-toasts',active);
   if(!active) {
     toasts?.removeAttribute('data-theme');
@@ -28,11 +17,7 @@ export function setBuilderRouteActive(active) {
   }
   applyBuilderTheme();
 }
-export function initBuilderTheme() {
-  const select=document.getElementById('builder-theme');
-  select?.addEventListener('change',()=>{theme=select.value;applyBuilderTheme();});
-  applyBuilderTheme();
-}
+export function initBuilderTheme() {applyTheme();}
 export function renderOutline(fields, selected) {
   if(typeof document==='undefined')return;
   const outline=document.getElementById('builder-outline');

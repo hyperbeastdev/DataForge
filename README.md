@@ -56,3 +56,5 @@ The [Tidal builder handoff](docs/design/builder-integration.md) records real bro
 The [Tidal local runner handoff](docs/design/runner-integration.md) records the respondent integration, acknowledged browser-local submissions, native controls and actual verification evidence. No public collection or cross-device persistence is implied.
 
 The [Tidal Forms workspace handoff](docs/design/forms-workspace.md) records local form lifecycle operations, checked storage outcomes, native action disclosures/dialogs and real verification evidence. Dashboard and placeholder response/insight screens remain unchanged.
+
+The [unified shell handoff](docs/design/workspace-shell.md) supersedes earlier independent memory-only theme notes: one Light/Dark/System preference uses the existing browser settings key, with explicit session-only behavior on failure. Respondents remain free of administrator navigation.

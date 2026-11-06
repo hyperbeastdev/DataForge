@@ -15,13 +15,15 @@
   <link rel="stylesheet" href="css/tidal/builder.css">
   <link rel="stylesheet" href="css/tidal/runner.css">
   <link rel="stylesheet" href="css/tidal/forms.css">
+  <link rel="stylesheet" href="css/tidal/workspace.css">
 </head>
 <body>
+          <header id="workspace-shell" class="df-system workspace-header forms-masthead"><a href="#forms" class="workspace-wordmark">DataForge.</a><span id="workspace-location">Forms</span><nav aria-label="Workspace navigation"><details><summary id="forms-nav-summary" aria-label="Workspace menu"><span class="forms-nav-full">Workspace</span><span class="forms-nav-short">Menu</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="forms-nav-links"><a href="#forms" data-route="forms">Forms</a><a href="#dashboard" data-route="dashboard">Dashboard</a><a href="#settings" data-route="settings">Settings</a><a id="workspace-builder-link" data-route="builder" hidden>Builder</a><a href="#templates" data-route="templates">Templates (placeholder)</a><a href="#responses" data-route="responses">Responses (placeholder)</a><a href="#insights" data-route="insights">Insights (placeholder)</a></div></details></nav><label class="forms-theme"><span>Theme</span><select id="workspace-theme" data-theme-select class="df-input"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><p data-theme-status role="status" class="workspace-theme-status"></p></header>
 
   <!-- ================================================================
        APPLICATION LAYOUT
        ================================================================ -->
-  <div class="app-layout">
+  <div class="app-layout df-system">
 
     <!-- ================================================================
          SIDEBAR NAVIGATION
@@ -277,7 +279,7 @@
              ------------------------------------------------------------ -->
         <section class="view-section df-system tidal-forms" data-theme="light" id="view-forms" data-route="forms" aria-label="Forms workspace">
           <div class="forms-workspace-inner">
-          <header class="forms-masthead"><span class="forms-wordmark">DataForge.</span><nav aria-label="Workspace navigation"><details><summary id="forms-nav-summary" aria-label="Workspace menu"><span class="forms-nav-full">Workspace</span><span class="forms-nav-short">Menu</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="forms-nav-links"><a href="#forms" aria-current="page">Forms</a><a href="#dashboard">Dashboard</a><a href="#settings">Settings</a><a href="#templates">Templates (placeholder)</a><a href="#responses">Responses (placeholder)</a><a href="#insights">Insights (placeholder)</a></div></details></nav><label class="forms-theme"><span>Theme</span><select id="forms-theme" class="df-input"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label></header>
+
           <div class="forms-heading-row"><div><h1 id="forms-heading" tabindex="-1">Forms <span id="forms-total-count">0 forms</span></h1></div><button id="forms-btn-create" type="button" class="df-button df-button--primary" data-action="create-workspace-form">Create form</button></div><p class="forms-intro">Browser-local forms and records. Available only in this browser and profile.</p>
           <p id="forms-feedback" class="forms-feedback" role="status" tabindex="-1"></p>
           <div class="forms-controls"><label class="forms-search">Search<input id="forms-search-input" type="search" class="df-input" placeholder="Name or description" autocomplete="off"></label><label>Sort<select id="forms-sort-select" class="df-input"><option value="updated_desc">Updated</option><option value="created_desc">Newest</option><option value="created_asc">Oldest</option><option value="name_asc">Name (A–Z)</option><option value="responses_desc">Most records</option></select></label><label>Activity<select id="forms-filter-select" class="df-input"><option value="all">All forms</option><option value="has_responses">With records</option><option value="empty">No records</option></select></label></div>
@@ -471,7 +473,7 @@
              7. FORM BUILDER VIEW (#builder) — Milestone 6
              ------------------------------------------------------------ -->
         <section class="view-section df-system tidal-builder" data-theme="light" id="view-builder" data-route="builder" aria-label="Form Builder">
-          <div class="builder-identity"><span class="builder-wordmark">DataForge.</span><span>Form builder / browser-local workspace</span></div>
+
           <!-- Builder Top Bar / Actions -->
           <div class="builder-toolbar">
             <div class="builder-toolbar-left">
@@ -485,7 +487,7 @@
             </div>
 
             <div class="builder-toolbar-right">
-              <label class="builder-theme-label">Theme<select id="builder-theme" class="df-input"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><span class="builder-form-id-pill" id="builder-form-id-badge">ID: --</span>
+              <span class="builder-form-id-pill" id="builder-form-id-badge">ID: --</span>
               <button type="button" class="btn btn-secondary btn-sm df-button" id="builder-btn-preview" title="Test fillable preview of this form">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 <span>Preview</span>
@@ -769,12 +771,12 @@
   <!-- ================================================================
        TOAST NOTIFICATIONS CONTAINER
        ================================================================ -->
-  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <div class="toast-container df-system" id="toast-container" aria-live="polite"></div>
 
   <!-- ================================================================
        CREATE NEW FORM MODAL DIALOG
        ================================================================ -->
-  <div class="dialog-overlay" id="create-form-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="create-form-dialog-title">
+  <dialog class="df-system workspace-dialog dialog-overlay" id="create-form-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="create-form-dialog-title">
     <div class="dialog">
       <form id="create-form-element" novalidate>
         <div class="dialog-header">
@@ -807,12 +809,12 @@
         </div>
       </form>
     </div>
-  </div>
+  </dialog>
 
   <!-- ================================================================
        REUSABLE CONFIRMATION DIALOG
        ================================================================ -->
-  <div class="dialog-overlay" id="confirm-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+  <dialog class="df-system workspace-dialog dialog-overlay" id="confirm-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
     <div class="dialog">
       <div class="dialog-header">
         <h3 class="dialog-title" id="dialog-title">Confirm Action</h3>
@@ -828,7 +830,7 @@
         <button type="button" class="btn btn-danger" id="dialog-btn-confirm">Confirm</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- ================================================================
        FORM BUILDER PREVIEW MODAL
