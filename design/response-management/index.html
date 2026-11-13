@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataForge Responses · Application evidence</title>
+<style>
+  body { max-width: 72rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.5 system-ui; }
+  img { display: block; width: 100%; height: auto; border: 1px solid #8d9e9b; }
+  figure { margin: 0 0 1.5rem; }
+  figcaption { margin-bottom: .5rem; font-weight: 600; }
+  .mobile { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; align-items: start; }
+</style>
+<h1>Responses workspace</h1>
+<p>Chromium captures of the actual application with isolated synthetic data. The first two captures compare the placeholder with the working collection after real local submissions. The remaining captures exercise question columns, responsive detail and a write failure.</p>
+<p><a href="../../docs/design/response-management.md">Architecture and critique</a> · <a href="evidence/workflow.json">Browser assertions</a></p>
+<figure><figcaption>Before · Placeholder</figcaption><a href="evidence/before-1440.png"><img src="evidence/before-1440.png" alt="The former Responses placeholder with a feature roadmap"></a></figure>
+<figure><figcaption>After · Workspace-wide responses</figcaption><a href="evidence/workspace-light-1440.png"><img src="evidence/workspace-light-1440.png" alt="Three saved responses from two forms in a desktop table"></a></figure>
+<figure><figcaption>After · Form-specific question columns</figcaption><a href="evidence/questions-light-1440.png"><img src="evidence/questions-light-1440.png" alt="The same field appears under each of its submitted labels after a form edit"></a></figure>
+<div class="mobile">
+  <figure><figcaption>Mobile · Light</figcaption><a href="evidence/list-light-390.png"><img src="evidence/list-light-390.png" alt="Light mobile form scope with linked response summaries"></a></figure>
+  <figure><figcaption>Mobile · Dark</figcaption><a href="evidence/list-dark-390.png"><img src="evidence/list-dark-390.png" alt="Dark mobile form scope with linked response summaries"></a></figure>
+  <figure><figcaption>Mobile · Complete record</figcaption><a href="evidence/detail-dark-390.png"><img src="evidence/detail-dark-390.png" alt="Historical response detail with missing metadata and wrapped long answers"></a></figure>
+</div>
+<figure><figcaption>Desktop · Historical record detail</figcaption><a href="evidence/detail-dark-1440.png"><img src="evidence/detail-dark-1440.png" alt="Desktop detail preserving retired fields and complete stored answers"></a></figure>
+<figure><figcaption>Failed deletion · Response retained</figcaption><a href="evidence/delete-failure-dark-1440.png"><img src="evidence/delete-failure-dark-1440.png" alt="Delete confirmation remains open with failure guidance after the browser rejects the write"></a></figure>

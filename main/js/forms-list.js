@@ -209,7 +209,7 @@ export function refreshFormsList() {
     for (const [className,label,handler] of [
       ['btn-action-rename','Rename',()=>openRenameDialog(form.id)],
       ['btn-action-duplicate','Duplicate form only',()=>duplicateWorkspace(form.id)],
-      ['btn-action-responses','Response workspace (placeholder)',()=>navigateTo(`responses?id=${form.id}`)],
+      ['btn-action-responses','View responses',()=>navigateTo(`responses?id=${encodeURIComponent(form.id)}`)],
       ['btn-action-delete','Delete form and records',()=>deleteWorkspace(form.id)]
     ]) {
       const button = node('button','df-button '+className,label);button.type='button';button.dataset.formId=form.id;

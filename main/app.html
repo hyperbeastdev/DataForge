@@ -16,9 +16,10 @@
   <link rel="stylesheet" href="css/tidal/runner.css">
   <link rel="stylesheet" href="css/tidal/forms.css">
   <link rel="stylesheet" href="css/tidal/workspace.css">
+  <link rel="stylesheet" href="css/tidal/responses.css">
 </head>
 <body>
-          <header id="workspace-shell" class="df-system workspace-header forms-masthead"><a href="#forms" class="workspace-wordmark">DataForge.</a><span id="workspace-location">Forms</span><nav aria-label="Workspace navigation"><details><summary id="forms-nav-summary" aria-label="Workspace menu"><span class="forms-nav-full">Workspace</span><span class="forms-nav-short">Menu</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="forms-nav-links"><a href="#forms" data-route="forms">Forms</a><a href="#dashboard" data-route="dashboard">Dashboard</a><a href="#settings" data-route="settings">Settings</a><a id="workspace-builder-link" data-route="builder" hidden>Builder</a><a href="#templates" data-route="templates">Templates (placeholder)</a><a href="#responses" data-route="responses">Responses (placeholder)</a><a href="#insights" data-route="insights">Insights (placeholder)</a></div></details></nav><label class="forms-theme"><span>Theme</span><select id="workspace-theme" data-theme-select class="df-input"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><p data-theme-status role="status" class="workspace-theme-status"></p></header>
+          <header id="workspace-shell" class="df-system workspace-header forms-masthead"><a href="#forms" class="workspace-wordmark">DataForge.</a><span id="workspace-location">Forms</span><nav aria-label="Workspace navigation"><details><summary id="forms-nav-summary" aria-label="Workspace menu"><span class="forms-nav-full">Workspace</span><span class="forms-nav-short">Menu</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="forms-nav-links"><a href="#forms" data-route="forms">Forms</a><a href="#responses" data-route="responses">Responses</a><a href="#dashboard" data-route="dashboard">Dashboard</a><a href="#settings" data-route="settings">Settings</a><a id="workspace-builder-link" data-route="builder" hidden>Builder</a><a href="#templates" data-route="templates">Templates (placeholder)</a><a href="#insights" data-route="insights">Insights (placeholder)</a></div></details></nav><label class="forms-theme"><span>Theme</span><select id="workspace-theme" data-theme-select class="df-input"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><p data-theme-status role="status" class="workspace-theme-status"></p></header>
 
   <!-- ================================================================
        APPLICATION LAYOUT
@@ -330,44 +331,38 @@
         </section>
 
 
-        <!-- ------------------------------------------------------------
-             4. RESPONSES VIEW (#responses) — Placeholder for Milestone 8
-             ------------------------------------------------------------ -->
-        <section class="view-section" id="view-responses" data-route="responses" aria-label="Responses">
-          <div class="page-header">
-            <h1 class="page-title">Collected Responses &amp; Records</h1>
-            <p class="page-subtitle">View, sort, filter, inspect, and modify collected records.</p>
-          </div>
-
-          <div class="placeholder-card">
-            <div class="placeholder-icon-wrap" style="background: var(--color-success-50); color: var(--color-success-600);">
-              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+        <!-- Browser-local response management -->
+        <section class="view-section df-system tidal-responses" id="view-responses" data-route="responses" aria-label="Responses workspace">
+          <div id="responses-list">
+            <header class="responses-header">
+              <h1 id="responses-heading" tabindex="-1">Responses</h1>
+              <p id="responses-scope-note">Submissions saved in this browser and profile.</p>
+            </header>
+            <div class="responses-controls">
+              <label for="responses-form">Form
+                <select id="responses-form" class="df-input"></select>
+              </label>
+              <label for="responses-search">Search
+                <input id="responses-search" type="search" class="df-input" placeholder="Answers or record ID" autocomplete="off">
+              </label>
+              <label for="responses-sort">Sort
+                <select id="responses-sort" class="df-input">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="form">Form name</option>
+                </select>
+              </label>
             </div>
-            <div class="placeholder-badge" style="background: var(--color-success-50); color: var(--color-success-600);">Milestone 8 · Records Engine</div>
-            <h2 class="placeholder-title">Interactive Data Table &amp; Records</h2>
-            <p class="placeholder-desc">Inspect submissions matching each form's unique dynamic schema with multi-column sorting, search filters, and record edit/delete capabilities.</p>
-
-            <div class="placeholder-feature-list">
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Schema-driven dynamic columns</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Column sorting &amp; search</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Inline record editor</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>JSON data export</span>
-              </div>
-            </div>
-
-            <a href="#dashboard" class="btn btn-secondary">Return to Dashboard</a>
+            <p id="responses-count" class="responses-count" role="status" aria-atomic="true"></p>
+            <div id="responses-results"></div>
+            <nav class="responses-pagination" id="responses-pagination" aria-label="Response pages" hidden>
+              <p id="responses-page-number"></p>
+              <button type="button" id="responses-prev" class="df-button">Previous</button>
+              <button type="button" id="responses-next" class="df-button">Next</button>
+            </nav>
           </div>
+          <article id="response-detail" hidden></article>
+          <p id="responses-feedback" class="df-sr-only" role="status"></p>
         </section>
 
 
@@ -839,6 +834,16 @@
     <header class="builder-preview-header"><h2 id="builder-preview-title">Respondent preview</h2><button type="button" class="df-button" id="builder-preview-btn-close">Return to editing</button></header>
     <div id="builder-preview-content"></div>
     <button type="button" class="df-button" id="builder-preview-btn-dismiss">Close preview</button>
+  </dialog>
+
+  <dialog id="response-delete-dialog" class="df-system df-dialog tidal-response-dialog" aria-labelledby="response-delete-title" aria-describedby="response-delete-description">
+    <h2 id="response-delete-title">Delete response?</h2>
+    <p id="response-delete-description"></p>
+    <p id="response-delete-error" class="df-error" role="alert" hidden></p>
+    <div class="response-dialog-actions">
+      <button type="button" id="response-delete-cancel" class="df-button" autofocus>Keep response</button>
+      <button type="button" id="response-delete-confirm" class="df-button df-button--danger">Delete response</button>
+    </div>
   </dialog>
 
   <dialog id="forms-editor-dialog" class="df-system df-dialog tidal-forms-dialog" data-theme="light" aria-labelledby="forms-editor-title" aria-describedby="forms-editor-note">
