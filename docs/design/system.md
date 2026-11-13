@@ -90,3 +90,5 @@ The [local respondent integration](runner-integration.md) applies the same token
 The [Forms workspace integration](forms-workspace.md) uses ruled form rows, full wrapping names, local record metadata, native action disclosures and scoped native create/rename/delete dialogs. Checked reads distinguish true emptiness from unreadable data; mutations acknowledge storage and partial deletion failures explicitly.
 
 The [unified workspace shell](workspace-shell.md) replaces independent page theme state with one checked browser-local preference in the existing settings object. Owner routes share navigation/current-page/focus; respondent routes remain navigation-free. Legacy owner content receives semantic aliases without a content redesign. Earlier memory-only per-page theme notes describe prior milestones and are superseded by this integration contract.
+
+The [browser-local response management workspace](response-management.md) implements the variable-column table and narrow record list against existing local submissions. It keeps historical question metadata separate from current form definitions and uses the unified theme and navigation.

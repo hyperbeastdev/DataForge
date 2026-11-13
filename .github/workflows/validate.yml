@@ -41,5 +41,7 @@ jobs:
         run: node --test scripts/validate.test.mjs
       - name: Foundation reliability regression tests
         run: node --experimental-default-type=module --test tests/foundation.test.mjs tests/builder-integration.test.mjs tests/runner-integration.test.mjs tests/forms-workspace.test.mjs tests/theme.test.mjs
+      - name: Response management regression tests
+        run: node --experimental-default-type=module --test tests/response-management.test.mjs
       - name: Design foundation contracts
         run: node --test tests/design-system.test.mjs tests/preview-integration.test.mjs

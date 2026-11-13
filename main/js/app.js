@@ -18,6 +18,7 @@ import * as state from './state.js';
 import { initDashboard, refreshDashboard, closeCreateFormDialog } from './dashboard.js';
 import { initFormsList, refreshFormsList, setFormsRouteActive, focusFormsHeading } from './forms-list.js';
 import { initBuilder, loadFormIntoBuilder, hasUnsavedChanges, discardUnsavedChanges } from './builder.js';
+import { initResponses, setResponsesDestination, focusResponsesHeading } from './responses-view.js';
 import { initFormRunner, loadFormRunner, setRunnerRouteActive, focusRunnerHeading } from './form-runner.js';
 
 // Route metadata for titles
@@ -45,9 +46,11 @@ const VALID_ROUTES = Object.keys(ROUTE_TITLES);
 export function parseDestination(target) {
   const [part, query = ''] = (target || '').replace(/^#\/?/, '').split('?');
   const route = VALID_ROUTES.includes(part) ? part : 'dashboard';
-  const id = new URLSearchParams(query).get('id');
-  const key = `#${route}${id ? '?id=' + encodeURIComponent(id) : ''}`;
-  return { route, id, key };
+  const params = new URLSearchParams(query);
+  const id = params.get('id');
+  const recordId = route === 'responses' && id ? params.get('record') : null;
+  const key = `#${route}${id ? '?id=' + encodeURIComponent(id) : ''}${recordId ? '&record=' + encodeURIComponent(recordId) : ''}`;
+  return { route, id, key, recordId };
 }
 const transition = createNavigation({
   parse: parseDestination,
@@ -59,21 +62,23 @@ const transition = createNavigation({
     discardUnsavedChanges();
     if (window.location.hash !== destination.key) window.history.pushState(null, '', destination.key);
     state.setState({ selectedFormId: destination.id }, 'SELECT_DESTINATION');
-    renderView(destination.route);
+    renderView(destination);
   }
 });
 export function navigateTo(target) { return transition(target); }
 
 /**
  * Switch active DOM view section and update sidebar.
- * @param {string} route
+ * @param {{route:string,id:string|null,recordId:string|null}} destination
  */
-function renderView(route) {
+function renderView(destination) {
+  const { route } = destination;
   if(document.getElementById('create-form-dialog')?.open)closeCreateFormDialog();
   if(document.getElementById('confirm-dialog')?.open)closeConfirmDialog(false);
   setBuilderRouteActive(route === 'builder');
   setRunnerRouteActive(route === 'fill');
   setFormsRouteActive(route === 'forms');
+  setResponsesDestination(route === 'responses' ? destination : null);
   updateWorkspaceShell(route,state.getState().selectedFormId);
   // Update state
   state.setRoute(route);
@@ -120,7 +125,8 @@ function renderView(route) {
   window.scrollTo(0, 0);
   if (route === 'fill') focusRunnerHeading();
   if (route === 'forms') focusFormsHeading();
-  if(!['forms','fill'].includes(route)){const heading=route==='builder'?document.getElementById('builder-form-title'):document.querySelector('.view-section.active h1');if(heading){if(route!=='builder')heading.tabIndex=-1;heading.focus({preventScroll:true});}}
+  if (route === 'responses') focusResponsesHeading();
+  if(!['forms','fill','responses'].includes(route)){const heading=route==='builder'?document.getElementById('builder-form-title'):document.querySelector('.view-section.active h1');if(heading){if(route!=='builder')heading.tabIndex=-1;heading.focus({preventScroll:true});}}
 }
 
 /* ==========================================================================
@@ -318,6 +324,7 @@ if (typeof document !== 'undefined') {
     initFormsList();
     initBuilder();
     initFormRunner();
+    initResponses(navigateTo);
 
     // 3. Subscribe to State changes to keep Dashboard, My Forms, and UI synchronized
     state.subscribe((currentState, prevState, action) => {

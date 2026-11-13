@@ -208,6 +208,56 @@ export function getAllRecordsMap() {
   return (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) ? parsed : {};
 }
 
+// Management reads must distinguish a missing key from an unreadable one.
+export function readLocalJson(key, emptyValue) {
+  let raw;
+  try {
+    const storage = getStorage();
+    if (!storage) return { status: 'unavailable' };
+    raw = storage.getItem(key);
+  } catch {
+    return { status: 'unavailable' };
+  }
+  try {
+    return { status: 'ready', raw, value: raw === null ? emptyValue : JSON.parse(raw) };
+  } catch {
+    return { status: 'malformed' };
+  }
+}
+
+export function readRecordSnapshot() {
+  const snapshot = readLocalJson(STORAGE_KEYS.RECORDS, {});
+  if (snapshot.status !== 'ready') return snapshot;
+  const { value } = snapshot;
+  return value && typeof value === 'object' && !Array.isArray(value)
+    ? snapshot : { status: 'malformed' };
+}
+
+export function writeRecordSnapshot(snapshot, recordsMap) {
+  if (snapshot.status !== 'ready') return snapshot.status;
+  try {
+    // DataForge emits JSON.stringify's numeric representation. Treat other number
+    // spellings as read-only: reparsing externally written bytes can round them.
+    const jsonTokens = /"(?:[^"\\]|\\.)*"|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/gs;
+    for (const [, number] of (snapshot.raw ?? '').matchAll(jsonTokens)) {
+      if (number !== undefined && JSON.stringify(Number(number)) !== number) return 'unsafe-number';
+    }
+    const serialized = JSON.stringify(recordsMap, (_, value) => {
+      // A legacy JSON number outside the supported range must not become null.
+      if (typeof value === 'number' && !Number.isFinite(value)) throw new RangeError('Unsupported stored number');
+      return value;
+    });
+    const storage = getStorage();
+    if (!storage) return 'unavailable';
+    // This detects intervening changes before the write; localStorage has no compare-and-swap.
+    if (storage.getItem(STORAGE_KEYS.RECORDS) !== snapshot.raw) return 'conflict';
+    storage.setItem(STORAGE_KEYS.RECORDS, serialized);
+    return 'saved';
+  } catch {
+    return 'failed';
+  }
+}
+
 /**
  * Save records map.
  * @param {Record<string, Array<Object>>} recordsMap
@@ -252,7 +302,11 @@ export function saveRecords(formId, records) {
  */
 export function addRecord(formId, recordData, fieldMeta = null) {
   if (!formId || !recordData) return null;
-  const records = getRecords(formId);
+  const snapshot = readRecordSnapshot();
+  if (snapshot.status !== 'ready') return null;
+  const map = snapshot.value;
+  const records = Object.hasOwn(map, formId) ? map[formId] : [];
+  if (!Array.isArray(records)) return null;
   const now = new Date().toISOString();
   const newRecord = {
     id: 'rec_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 5),
@@ -264,8 +318,9 @@ export function addRecord(formId, recordData, fieldMeta = null) {
   if (fieldMeta && typeof fieldMeta === 'object') {
     newRecord.fieldMeta = { ...fieldMeta };
   }
-  records.unshift(newRecord);
-  return saveRecords(formId, records) ? newRecord : null;
+  if (records.some(record => record?.id === newRecord.id)) return null;
+  const next = { ...map, [formId]: [newRecord, ...records] };
+  return writeRecordSnapshot(snapshot, next) === 'saved' ? newRecord : null;
 }
 
 /**
