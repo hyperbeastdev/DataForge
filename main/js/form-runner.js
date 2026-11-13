@@ -33,7 +33,17 @@ function frame(container) {
   container.replaceChildren();
   const shell = element('div', 'respondent-shell');
   const masthead = element('header', 'respondent-masthead');
-  masthead.append(element('span', 'respondent-wordmark', 'DataForge.'));
+  const brand=element('span', 'respondent-wordmark df-brand');
+  brand.setAttribute('role', 'img');
+  brand.setAttribute('aria-label', 'DataForge');
+  for(const [theme,asset] of [['light','05-teal-black-lockup.svg'],['dark','06-white-lockup.svg']]){
+    const image=document.createElement('img');
+    image.className='df-brand-'+theme;
+    image.src='media/brand/'+asset;
+    image.width=386;image.height=89;image.alt='';
+    brand.append(image);
+  }
+  masthead.append(brand);
   const status = element('p', 'df-help');
   status.setAttribute('data-theme-status', '');
   status.setAttribute('role', 'status');

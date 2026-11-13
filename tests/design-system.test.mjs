@@ -11,6 +11,11 @@ test('both themes meet text/action/status and essential boundary contrast budget
   assert.equal(themes.length,2);
   for(const theme of themes){for(const [fg,bg,min] of [['text','surface',4.5],['muted','surface',4.5],['muted','canvas',4.5],['text','selected',4.5],['on-action','action',4.5],['on-action','action-hover',4.5],['control','surface',3],['focus','surface',3],['focus','selected',3],['focus','canvas',3],...['danger','success','warning','info'].map(x=>[x,x+'-bg',4.5])])assert.ok(contrast(theme[fg],theme[bg])>=min,`${fg}/${bg}: ${contrast(theme[fg],theme[bg])}`);}
 });
+test('the entry field focus color contrasts with both control and surrounding surfaces',()=>{
+  for(const theme of themes)for(const surface of ['surface','canvas','raised','selected','subtle']){
+    assert.ok(contrast(theme.action,theme[surface])>=3,`action/${surface}`);
+  }
+});
 test('selection and edits preserve separate draft values; invalid or preview commands cannot mutate them',()=>{
  const editor=createEditor();editor.rename('A longer name');assert.equal(editor.select(1),true);editor.rename('Access arrangements');assert.deepEqual(editor.snapshot().labels,['A longer name','Access arrangements']);assert.equal(editor.select(99),false);assert.equal(editor.preview(),true);assert.equal(editor.rename('lost'),false);assert.equal(editor.select(0),false);editor.edit();assert.deepEqual(editor.snapshot().labels,['A longer name','Access arrangements']);const snapshot=editor.snapshot();snapshot.labels[0]='external mutation';assert.equal(editor.snapshot().labels[0],'A longer name');
 });

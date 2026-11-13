@@ -27,9 +27,6 @@
 .tidal-preview .btn-sm { font-size:var(--df-text-sm); }
 .tidal-preview .btn-danger { color:var(--df-danger); background:var(--df-danger-bg); border-color:var(--df-danger); }
 .tidal-preview .btn-primary:hover { color:var(--df-on-action); }
-.tidal-preview .df-input:focus { border-color:var(--df-control); box-shadow:none; }
-.tidal-preview .df-input:focus-visible { outline:var(--df-focus-width) solid var(--df-focus); outline-offset:var(--df-focus-offset); }
-.tidal-preview .df-input[aria-invalid="true"],.tidal-preview .df-input[aria-invalid="true"]:is(:hover,:focus) { border-color:var(--df-danger); box-shadow:inset 0 0 0 1px var(--df-danger); }
 .tidal-preview .form-radio-group { flex-wrap:wrap; }
 .tidal-preview .toggle { min-height:var(--df-target); }
 .tidal-preview .toggle-input:focus-visible + .toggle-track { outline-color:var(--df-focus); }

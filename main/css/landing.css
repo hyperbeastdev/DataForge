@@ -54,7 +54,6 @@ a { color: inherit; }
 .skip:focus { translate: none; }
 .mast { display: flex; flex-wrap: wrap; padding-block: .65rem; gap: clamp(.75rem, 3vw, 2.25rem); align-items: center; min-height: 5.25rem; border-bottom: 1px solid var(--line); }
 .wordmark { min-height: 2.75rem; display: inline-flex; align-items: center; gap: .45rem; color: var(--ink); text-decoration: none; font-size: 1.35rem; font-weight: 650; letter-spacing: -.055em; }
-.wordmark span { color: var(--action); margin-inline-start: -.45rem; }
 .mast-walk { display: inline-flex; align-items: center; min-height: 2.75rem; margin-inline-start: auto; color: var(--muted); text-underline-offset: .25em; }
 .button { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.25rem; min-height: 3rem; padding: .55rem 1rem; color: var(--on-action); background: var(--action); text-decoration: none; border-radius: .2rem; font-weight: 650; }
 .button--small { min-height: 2.75rem; }

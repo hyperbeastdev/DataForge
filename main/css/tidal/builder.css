@@ -66,7 +66,6 @@ body.builder-active .app-page { padding:0; max-width:none; }
 .tidal-builder .canvas-field-preview { margin-top:12px; pointer-events:none; }
 .tidal-builder :is(.form-input,.form-select,.form-textarea),.tidal-builder .canvas-field-preview input { font-size:1rem; min-height:44px; color:var(--df-text); background:var(--df-surface); border:1px solid var(--df-control); }
 .tidal-builder .canvas-field-preview :is(input,select,textarea) { opacity:1; }
-.tidal-builder .form-input:focus-visible,.tidal-builder .form-select:focus-visible,.tidal-builder .builder-desc-input:focus-visible { outline:3px solid var(--df-focus); outline-offset:3px; box-shadow:none; }
 .tidal-builder .inspector-label { font-size:.875rem; color:var(--df-text); }
 .tidal-builder .inspector-form { gap:20px; }
 .tidal-builder .inspector-switch-row { min-height:44px; }

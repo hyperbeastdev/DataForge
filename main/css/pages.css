@@ -696,7 +696,7 @@
   background: transparent;
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-md);
-  transition: all var(--duration-fast) var(--easing-default);
+  transition: border-color var(--duration-fast) var(--easing-default);
   width: 100%;
   max-width: 340px;
 }
@@ -704,13 +704,6 @@
 .builder-title-input:hover {
   border-color: var(--color-border);
   background: var(--color-bg);
-}
-
-.builder-title-input:focus {
-  border-color: var(--color-primary);
-  background: var(--color-bg);
-  outline: none;
-  box-shadow: 0 0 0 3px var(--color-primary-50);
 }
 
 .builder-form-id-pill {
@@ -909,19 +902,12 @@
   resize: none;
   font-family: inherit;
   line-height: var(--leading-normal);
-  transition: all var(--duration-fast);
+  transition: border-color var(--duration-fast) var(--easing-default);
 }
 
 .builder-desc-input:hover {
   border-color: var(--color-border);
   background: var(--color-bg);
-}
-
-.builder-desc-input:focus {
-  border-color: var(--color-primary);
-  background: var(--color-bg);
-  outline: none;
-  box-shadow: 0 0 0 2px var(--color-primary-50);
 }
 
 .canvas-fields-list {
