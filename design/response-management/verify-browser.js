@@ -67,6 +67,12 @@ async page => {
     localStorage.setItem('dataforge_records', JSON.stringify(map));
   }, { form, other });
 
+
+  const setTheme = async (selector, theme) => {
+    const control = p.locator(selector);
+    if (await control.getAttribute('data-appearance') === theme) await control.locator('[data-theme-toggle]').click();
+    await control.locator('[data-theme-toggle]').click();
+  };
   try {
     await goto('#responses');
     check('initial successful read shows zero responses', await text('No responses yet').isVisible());
@@ -177,7 +183,7 @@ async page => {
     check('reading legacy and malformed data preserves original bytes', JSON.stringify(await saved()) === JSON.stringify(fixtureBytes));
 
     for (const theme of ['light', 'dark']) {
-      await el('#workspace-theme').selectOption(theme);
+      await setTheme('#workspace-theme',theme);
       for (const [width, height] of [[320, 740], [390, 844], [768, 1024], [844, 390], [1024, 768], [1440, 900], [1920, 1080]]) {
         await p.setViewportSize({ width, height });
         for (const [view, hash] of [['list', '#responses?id=' + form.id], ['detail', '#responses?id=' + form.id + '&record=' + encodeURIComponent('legacy/survey&01')]]) {

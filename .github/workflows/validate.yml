@@ -45,3 +45,5 @@ jobs:
         run: node --experimental-default-type=module --test tests/response-management.test.mjs
       - name: Design foundation contracts
         run: node --test tests/design-system.test.mjs tests/preview-integration.test.mjs
+      - name: Landing progressive enhancement
+        run: node --test tests/landing.test.mjs

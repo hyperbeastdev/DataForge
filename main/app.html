@@ -17,9 +17,10 @@
   <link rel="stylesheet" href="css/tidal/forms.css">
   <link rel="stylesheet" href="css/tidal/workspace.css">
   <link rel="stylesheet" href="css/tidal/responses.css">
+  <link rel="stylesheet" href="css/theme-control.css">
 </head>
 <body>
-          <header id="workspace-shell" class="df-system workspace-header forms-masthead"><a href="#forms" class="workspace-wordmark">DataForge.</a><span id="workspace-location">Forms</span><nav aria-label="Workspace navigation"><details><summary id="forms-nav-summary" aria-label="Workspace menu"><span class="forms-nav-full">Workspace</span><span class="forms-nav-short">Menu</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="forms-nav-links"><a href="#forms" data-route="forms">Forms</a><a href="#responses" data-route="responses">Responses</a><a href="#dashboard" data-route="dashboard">Dashboard</a><a href="#settings" data-route="settings">Settings</a><a id="workspace-builder-link" data-route="builder" hidden>Builder</a><a href="#templates" data-route="templates">Templates (placeholder)</a><a href="#insights" data-route="insights">Insights (placeholder)</a></div></details></nav><label class="forms-theme"><span>Theme</span><select id="workspace-theme" data-theme-select class="df-input"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><p data-theme-status role="status" class="workspace-theme-status"></p></header>
+          <header id="workspace-shell" class="df-system workspace-header forms-masthead"><a href="#forms" class="workspace-wordmark">DataForge.</a><span id="workspace-location">Forms</span><nav aria-label="Workspace navigation"><details><summary id="forms-nav-summary" aria-label="Workspace menu"><span class="forms-nav-full">Workspace</span><span class="forms-nav-short">Menu</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="forms-nav-links"><a href="#forms" data-route="forms">Forms</a><a href="#responses" data-route="responses">Responses</a><a href="#dashboard" data-route="dashboard">Dashboard</a><a href="#settings" data-route="settings">Settings</a><a id="workspace-builder-link" data-route="builder" hidden>Builder</a><a href="#templates" data-route="templates">Templates (placeholder)</a><a href="#insights" data-route="insights">Insights (placeholder)</a></div></details></nav><span data-workspace-theme></span><p data-theme-status role="status" class="workspace-theme-status"></p></header>
 
   <!-- ================================================================
        APPLICATION LAYOUT
@@ -417,6 +418,14 @@
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-6); max-width: 720px;">
+            <div class="form-group">
+              <label class="form-label" for="settings-appearance">Appearance</label>
+              <select id="settings-appearance" class="form-select">
+                <option value="system">Follow device theme</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
             <!-- Storage Information Card -->
             <div class="card">
               <div class="card-header">
