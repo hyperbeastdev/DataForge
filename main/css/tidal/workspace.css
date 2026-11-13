@@ -28,6 +28,8 @@
 .workspace-active .app-layout :is(.btn,.form-input,.form-select) { min-height:44px; }
 .workspace-active .app-layout .btn { border-radius:var(--df-radius-control); }
 .workspace-active .app-layout .view-section { transition:opacity var(--df-panel) var(--df-ease); transform:none; }
+/* Route headings receive focus for announcements and the next Tab destination. */
+.workspace-active .view-section h1[tabindex="-1"]:focus { outline:none; }
 .workspace-dialog { position:fixed; inset:0; margin:auto; width:min(36rem,calc(100% - 32px)); height:auto; max-height:calc(100dvh - 32px); overflow:auto; border:1px solid var(--df-control); border-radius:var(--df-radius-panel); padding:0; background:var(--df-raised); color:var(--df-text); opacity:1; visibility:visible; }
 .workspace-dialog:not([open]) { display:none!important; }
 .workspace-dialog[open] { display:block!important; }
