@@ -257,3 +257,22 @@ a { color: inherit; }
 .demo-label { flex-wrap: wrap; }
 .closing { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem; }
 .closing p { max-width: 42ch; color: var(--muted); }
+
+/* Fit the full scene on laptop displays with less vertical space. The runtime
+   still checks the actual height before pinning, including at enlarged text sizes. */
+@media (min-width: 40.01rem) and (max-height: 51rem) {
+ .film-sticky { padding-block: .5rem; }
+ .film-topline { padding-block: .4rem .65rem; }
+ .film-layout { padding-block: .75rem; }
+ .film-stage { padding-block: .25rem 2.5rem; }
+ .demo-sheet { min-height: 29rem; padding: 1rem 1.25rem; }
+ .sheet-mast { margin-bottom: .65rem; }
+ .demo-fields { margin-block: .85rem; }
+ .demo-field { margin-top: .65rem; }
+ .sheet-footer { padding-top: .75rem; }
+ .scene-progress { margin-block: 1rem .75rem; }
+}
+.scroll-cue[hidden] { display: none; }
+.is-reduced .is-record .demo-field { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: .5rem; align-content: start; }
+.is-reduced .is-record .demo-label { max-width: none; }
+.is-reduced .is-record .demo-input { position: static; width: auto; min-height: 0; padding-block: 0; }
