@@ -1,3 +1,5 @@
+import { isExampleForm, isExampleRecord, reservedExampleId } from './example-data.js';
+
 /**
  * DataForge Storage Layer
  * 
@@ -123,7 +125,7 @@ export function getForms() {
  * @returns {boolean}
  */
 export function saveForms(forms) {
-  if (!Array.isArray(forms)) {
+  if (!Array.isArray(forms) || forms.some(form => reservedExampleId(form?.id))) {
     console.warn('DataForge: saveForms expects an array.');
     return false;
   }
@@ -147,11 +149,14 @@ export function getFormById(formId) {
  * @returns {boolean}
  */
 export function saveForm(form) {
-  if (!form || !form.id) {
+  if (!form || !form.id || reservedExampleId(form.id)) {
     console.warn('DataForge: Cannot save a form without an id.');
     return false;
   }
-  const forms = getForms();
+  const snapshot = readLocalJson(STORAGE_KEYS.FORMS, []);
+  if (snapshot.status !== 'ready' || !Array.isArray(snapshot.value)
+    || snapshot.value.some(item => !item || typeof item.id !== 'string')) return false;
+  const forms = snapshot.value;
   const existingIdx = forms.findIndex(f => f && f.id === form.id);
   const now = new Date().toISOString();
   
@@ -177,8 +182,10 @@ export function saveForm(form) {
  * @returns {boolean}
  */
 export function deleteForm(formId, deleteAssociatedRecords = true) {
-  if (!formId) return false;
-  const forms = getForms();
+  if (!formId || reservedExampleId(formId)) return false;
+  const snapshot = readLocalJson(STORAGE_KEYS.FORMS, []);
+  if (snapshot.status !== 'ready' || !Array.isArray(snapshot.value)) return false;
+  const forms = snapshot.value;
   const updatedForms = forms.filter(f => f && f.id !== formId);
   const formDeleted = saveForms(updatedForms);
 
@@ -235,6 +242,8 @@ export function readRecordSnapshot() {
 
 export function writeRecordSnapshot(snapshot, recordsMap) {
   if (snapshot.status !== 'ready') return snapshot.status;
+  if (!recordsMap || typeof recordsMap !== 'object' || Array.isArray(recordsMap)
+    || Object.values(recordsMap).some(records => Array.isArray(records) && records.some(record => reservedExampleId(record?.id)))) return 'protected';
   try {
     // DataForge emits JSON.stringify's numeric representation. Treat other number
     // spellings as read-only: reparsing externally written bytes can round them.
@@ -264,8 +273,8 @@ export function writeRecordSnapshot(snapshot, recordsMap) {
  * @returns {boolean}
  */
 export function saveAllRecordsMap(recordsMap) {
-  if (!recordsMap || typeof recordsMap !== 'object') return false;
-  return safeSet(STORAGE_KEYS.RECORDS, recordsMap);
+  const snapshot = readRecordSnapshot();
+  return writeRecordSnapshot(snapshot, recordsMap) === 'saved';
 }
 
 /**
@@ -288,9 +297,9 @@ export function getRecords(formId) {
  */
 export function saveRecords(formId, records) {
   if (!formId || !Array.isArray(records)) return false;
-  const map = getAllRecordsMap();
-  map[formId] = records;
-  return saveAllRecordsMap(map);
+  const snapshot = readRecordSnapshot();
+  if (snapshot.status !== 'ready' || (Object.hasOwn(snapshot.value, formId) && !Array.isArray(snapshot.value[formId]))) return false;
+  return writeRecordSnapshot(snapshot, { ...snapshot.value, [formId]: records }) === 'saved';
 }
 
 /**
@@ -301,7 +310,7 @@ export function saveRecords(formId, records) {
  * @returns {Object|null} The created record
  */
 export function addRecord(formId, recordData, fieldMeta = null) {
-  if (!formId || !recordData) return null;
+  if (!formId || !recordData || (reservedExampleId(formId) && !isExampleForm(formId))) return null;
   const snapshot = readRecordSnapshot();
   if (snapshot.status !== 'ready') return null;
   const map = snapshot.value;
@@ -331,8 +340,12 @@ export function addRecord(formId, recordData, fieldMeta = null) {
  * @returns {Object|null}
  */
 export function updateRecord(formId, recordId, updatedData) {
-  if (!formId || !recordId || !updatedData) return null;
-  const records = getRecords(formId);
+  if (!formId || !recordId || !updatedData || isExampleRecord(formId, recordId)) return null;
+  const snapshot = readRecordSnapshot();
+  if (snapshot.status !== 'ready' || !Object.hasOwn(snapshot.value, formId)) return null;
+  const records = snapshot.value[formId];
+  if (!Array.isArray(records) || records.some(record => !record || typeof record.id !== 'string')
+    || records.filter(record => record.id === recordId).length !== 1) return null;
   const idx = records.findIndex(r => r.id === recordId);
   if (idx === -1) return null;
 
@@ -347,7 +360,7 @@ export function updateRecord(formId, recordId, updatedData) {
   };
 
   records[idx] = updated;
-  return saveRecords(formId, records) ? updated : null;
+  return writeRecordSnapshot(snapshot, { ...snapshot.value, [formId]: records }) === 'saved' ? updated : null;
 }
 
 /**
@@ -357,10 +370,14 @@ export function updateRecord(formId, recordId, updatedData) {
  * @returns {boolean}
  */
 export function deleteRecord(formId, recordId) {
-  if (!formId || !recordId) return false;
-  const records = getRecords(formId);
+  if (!formId || !recordId || isExampleRecord(formId, recordId)) return false;
+  const snapshot = readRecordSnapshot();
+  if (snapshot.status !== 'ready' || !Object.hasOwn(snapshot.value, formId)) return false;
+  const records = snapshot.value[formId];
+  if (!Array.isArray(records) || records.some(record => !record || typeof record.id !== 'string')
+    || records.filter(record => record.id === recordId).length !== 1) return false;
   const updated = records.filter(r => r.id !== recordId);
-  return saveRecords(formId, updated);
+  return writeRecordSnapshot(snapshot, { ...snapshot.value, [formId]: updated }) === 'saved';
 }
 
 /**
@@ -370,10 +387,13 @@ export function deleteRecord(formId, recordId) {
  */
 export function deleteRecordsForForm(formId) {
   if (!formId) return false;
-  const map = getAllRecordsMap();
-  if (formId in map) {
+  const snapshot = readRecordSnapshot();
+  if (snapshot.status !== 'ready') return false;
+  const map = snapshot.value;
+  if (Object.hasOwn(map, formId)) {
+    if (!Array.isArray(map[formId])) return false;
     delete map[formId];
-    return saveAllRecordsMap(map);
+    return writeRecordSnapshot(snapshot, map) === 'saved';
   }
   return true;
 }
@@ -430,12 +450,17 @@ export function saveSettings(partialSettings) {
  * @returns {Object}
  */
 export function exportAllData() {
+  const forms = readLocalJson(STORAGE_KEYS.FORMS, []);
+  const records = readRecordSnapshot();
+  const settings = readLocalJson(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS);
+  if (forms.status !== 'ready' || !Array.isArray(forms.value) || records.status !== 'ready'
+    || settings.status !== 'ready' || !settings.value || typeof settings.value !== 'object' || Array.isArray(settings.value)) return null;
   return {
     version: '1.0.0',
     exportedAt: new Date().toISOString(),
-    forms: getForms(),
-    records: getAllRecordsMap(),
-    settings: getSettings()
+    forms: forms.value,
+    records: records.value,
+    settings: settings.value
   };
 }
 

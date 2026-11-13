@@ -18,13 +18,14 @@
   <link rel="stylesheet" href="css/tidal/workspace.css">
   <link rel="stylesheet" href="css/tidal/responses.css">
   <link rel="stylesheet" href="css/tidal/dashboard.css">
+  <link rel="stylesheet" href="css/tidal/release.css">
   <link rel="stylesheet" href="css/theme-control.css">
   <link rel="stylesheet" href="css/brand.css">
   <link rel="icon" href="media/brand/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="media/brand/apple-touch-icon.png">
 </head>
 <body>
-          <header id="workspace-shell" class="df-system workspace-header forms-masthead"><a href="#forms" class="workspace-wordmark" aria-label="DataForge forms"><span class="df-brand" role="img" aria-label="DataForge"><img class="df-brand-light" src="media/brand/05-teal-black-lockup.svg" width="386" height="89" alt=""><img class="df-brand-dark" src="media/brand/06-white-lockup.svg" width="386" height="89" alt=""></span></a><span id="workspace-location">Forms</span><nav aria-label="Workspace navigation"><details><summary id="forms-nav-summary" aria-label="Workspace menu"><span class="forms-nav-full">Workspace</span><span class="forms-nav-short">Menu</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="forms-nav-links"><a href="#forms" data-route="forms">Forms</a><a href="#responses" data-route="responses">Responses</a><a href="#dashboard" data-route="dashboard">Dashboard</a><a href="#settings" data-route="settings">Settings</a><a id="workspace-builder-link" data-route="builder" hidden>Builder</a><a href="#templates" data-route="templates">Templates (placeholder)</a><a href="#insights" data-route="insights">Insights (placeholder)</a></div></details></nav><span data-workspace-theme></span><p data-theme-status role="status" class="workspace-theme-status"></p></header>
+          <header id="workspace-shell" class="df-system workspace-header forms-masthead"><a href="#forms" class="workspace-wordmark" aria-label="DataForge forms"><span class="df-brand" role="img" aria-label="DataForge"><img class="df-brand-light" src="media/brand/05-teal-black-lockup.svg" width="386" height="89" alt=""><img class="df-brand-dark" src="media/brand/06-white-lockup.svg" width="386" height="89" alt=""></span></a><span id="workspace-location">Forms</span><nav aria-label="Workspace navigation"><details><summary id="forms-nav-summary" aria-label="Workspace menu"><span class="forms-nav-full">Workspace</span><span class="forms-nav-short">Menu</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="forms-nav-links"><a href="#forms" data-route="forms">Forms</a><a href="#responses" data-route="responses">Responses</a><a href="#dashboard" data-route="dashboard">Dashboard</a><a href="#settings" data-route="settings">Settings</a><a id="workspace-builder-link" data-route="builder" hidden>Builder</a><a href="#templates" data-route="templates">Templates</a><a href="#insights" data-route="insights">Insights</a></div></details></nav><span data-workspace-theme></span><p data-theme-status role="status" class="workspace-theme-status"></p></header>
 
   <!-- ================================================================
        APPLICATION LAYOUT
@@ -136,42 +137,35 @@
              ------------------------------------------------------------ -->
         <section class="view-section active" id="view-dashboard" data-route="dashboard" aria-label="Dashboard">
           <header class="dash-heading">
-            <div>
-              <h1>Your workspace</h1>
-              <p>Forms and responses saved in this browser.</p>
-            </div>
-            <button type="button" class="df-button df-button--primary" id="btn-create-form-welcome" data-action="create-form">
-              <span aria-hidden="true">+</span> Create form
-            </button>
+            <div><h1>Your workspace</h1><p>Explore eight example forms. Collect your own answers on this device.</p></div>
+            <div class="release-actions"><a class="df-button" href="#templates">Browse templates</a><button type="button" class="df-button df-button--primary" id="btn-create-form-welcome" data-action="create-form"><span aria-hidden="true">+</span> Create form</button></div>
           </header>
-          <div class="dash-layout">
-            <section aria-labelledby="dash-recent-title">
-              <header class="dash-section-heading">
-                <h2 id="dash-recent-title">Recent forms</h2>
-                <a class="dash-link" href="#forms">All forms <span aria-hidden="true">→</span></a>
-              </header>
-              <div id="dashboard-recent-forms"></div>
-            </section>
-            <section aria-labelledby="dash-activity-title">
-              <header class="dash-section-heading"><h2 id="dash-activity-title">Activity</h2></header>
-              <dl class="dash-counts">
-                <div><dt>Saved forms</dt><dd id="metric-total-forms">—</dd></div>
-                <div><dt>Total responses</dt><dd id="metric-total-responses">—</dd></div>
-                <div><dt>Responses in the past 7 days</dt><dd id="metric-recent-responses">—</dd></div>
-              </dl>
-              <a class="dash-link" href="#responses">View responses <span aria-hidden="true">→</span></a>
-            </section>
+          <div id="dashboard-feedback"></div>
+          <dl class="dashboard-summary">
+            <div><dt>Forms in your workspace</dt><dd id="metric-total-forms">—</dd></div>
+            <div><dt>Fictional example responses</dt><dd id="metric-example-responses">—</dd></div>
+            <div><dt>Responses added on this device</dt><dd id="metric-local-responses">—</dd></div>
+          </dl>
+          <div class="dashboard-source" role="group" aria-label="Activity and latest responses source">
+            <span>Activity &amp; latest responses</span>
+            <button type="button" data-dashboard-source="all" aria-pressed="true">All responses</button>
+            <button type="button" data-dashboard-source="example" aria-pressed="false">Examples</button>
+            <button type="button" data-dashboard-source="local" aria-pressed="false">On this device</button>
           </div>
+          <div class="dashboard-overview">
+            <section class="dashboard-activity"><header class="dash-section-heading"><h2>Response activity</h2><a href="#insights" class="dash-link">Explore insights →</a></header><div id="dashboard-activity"></div></section>
+            <section><header class="dash-section-heading"><h2>Latest responses</h2><a href="#responses" class="dash-link">View all →</a></header><ul id="dashboard-latest" class="dashboard-latest"></ul></section>
+          </div>
+          <section><header class="dash-section-heading"><h2>Recent forms</h2><a class="dash-link" href="#forms">All forms →</a></header><div id="dashboard-recent-forms"></div></section>
+          <section class="dashboard-templates"><header class="dash-section-heading"><h2>Start something new</h2><a class="dash-link" href="#templates">All templates →</a></header><div id="dashboard-templates"></div></section>
         </section>
-
-
         <!-- ------------------------------------------------------------
              2. MY FORMS VIEW (#forms) — Milestone 5
              ------------------------------------------------------------ -->
         <section class="view-section df-system tidal-forms" data-theme="light" id="view-forms" data-route="forms" aria-label="Forms workspace">
           <div class="forms-workspace-inner">
 
-          <div class="forms-heading-row"><div><h1 id="forms-heading" tabindex="-1">Forms <span id="forms-total-count">0 forms</span></h1></div><button id="forms-btn-create" type="button" class="df-button df-button--primary" data-action="create-workspace-form">Create form</button></div><p class="forms-intro">Browser-local forms and records. Available only in this browser and profile.</p>
+          <div class="forms-heading-row"><div><h1 id="forms-heading" tabindex="-1">Forms <span id="forms-total-count">0 forms</span></h1></div><button id="forms-btn-create" type="button" class="df-button df-button--primary" data-action="create-workspace-form">Create form</button></div><p class="forms-intro">Protected examples are included on every device. Your own forms and new responses stay in this browser.</p>
           <p id="forms-feedback" class="forms-feedback" role="status" tabindex="-1"></p>
           <div class="forms-controls"><label class="forms-search">Search<input id="forms-search-input" type="search" class="df-input" placeholder="Name or description" autocomplete="off"></label><label>Sort<select id="forms-sort-select" class="df-input"><option value="updated_desc">Updated</option><option value="created_desc">Newest</option><option value="created_asc">Oldest</option><option value="name_asc">Name (A–Z)</option><option value="responses_desc">Most records</option></select></label><label>Activity<select id="forms-filter-select" class="df-input"><option value="all">All forms</option><option value="has_responses">With records</option><option value="empty">No records</option></select></label></div>
           <div class="forms-result-row"><p id="forms-result-count" class="forms-result-count" role="status"></p><button type="button" id="forms-reset-filters" class="df-button" hidden>Reset</button></div>
@@ -181,43 +175,17 @@
 
 
         <!-- ------------------------------------------------------------
-             3. TEMPLATES VIEW (#templates) — Placeholder for Milestone 10
+             3. TEMPLATES VIEW (#templates)
              ------------------------------------------------------------ -->
-        <section class="view-section" id="view-templates" data-route="templates" aria-label="Templates">
-          <div class="page-header">
-            <h1 class="page-title">Prebuilt Form Templates</h1>
-            <p class="page-subtitle">Jumpstart your data collection with carefully calibrated industry templates.</p>
+        <section class="view-section tidal-release" id="view-templates" data-route="templates" aria-label="Templates">
+          <header class="release-heading"><div><p class="release-eyebrow">START WITH A STRUCTURE</p><h1>Templates</h1><p>Eight starting points. Preview the questions, explore an example, or make one your own.</p></div></header>
+          <div class="release-controls">
+            <label>Search templates<input id="templates-search" class="df-input" type="search" placeholder="Find a starting point"></label>
+            <label>Category<select id="templates-category" class="df-input"><option value="all">All categories</option><option>Events</option><option>Feedback</option><option>Personal</option></select></label>
           </div>
-
-          <div class="placeholder-card">
-            <div class="placeholder-icon-wrap" style="background: var(--color-warning-50); color: var(--color-warning-600);">
-              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-            </div>
-            <div class="placeholder-badge" style="background: var(--color-warning-50); color: var(--color-warning-600);">Milestone 10 · Templates</div>
-            <h2 class="placeholder-title">One-Click Seed Templates</h2>
-            <p class="placeholder-desc">Ready-to-use schemas with realistic field definitions, input validations, and analytical insight mappings.</p>
-
-            <div class="placeholder-feature-list">
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Expense Tracker (Budgeting)</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Study Log (Habits &amp; Hours)</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Feedback Survey (Ratings)</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Demonstration record seeds</span>
-              </div>
-            </div>
-
-            <a href="#dashboard" class="btn btn-secondary">Return to Dashboard</a>
-          </div>
+          <p id="templates-count" class="release-muted" role="status"></p>
+          <p id="templates-feedback" class="release-warning" role="alert"></p>
+          <ul id="templates-list" class="template-list"></ul>
         </section>
 
 
@@ -235,6 +203,9 @@
               <label for="responses-search">Search
                 <input id="responses-search" type="search" class="df-input" placeholder="Answers or record ID" autocomplete="off">
               </label>
+              <label for="responses-source">Source
+                <select id="responses-source" class="df-input"><option value="all">All responses</option><option value="example">Examples</option><option value="local">Added on this device</option></select>
+              </label>
               <label for="responses-sort">Sort
                 <select id="responses-sort" class="df-input">
                   <option value="newest">Newest first</option>
@@ -243,6 +214,7 @@
                 </select>
               </label>
             </div>
+            <div class="release-actions"><button type="button" id="responses-export" class="df-button">Export filtered CSV</button><span id="responses-export-scope" class="release-muted"></span></div>
             <p id="responses-count" class="responses-count" role="status" aria-atomic="true"></p>
             <div id="responses-results"></div>
             <nav class="responses-pagination" id="responses-pagination" aria-label="Response pages" hidden>
@@ -257,43 +229,19 @@
 
 
         <!-- ------------------------------------------------------------
-             5. INSIGHTS VIEW (#insights) — Placeholder for Milestone 9
+             5. INSIGHTS VIEW (#insights)
              ------------------------------------------------------------ -->
-        <section class="view-section" id="view-insights" data-route="insights" aria-label="Insights">
-          <div class="page-header">
-            <h1 class="page-title">Workspace Analytics &amp; Insights</h1>
-            <p class="page-subtitle">Derived metrics, frequency distributions, and analytical summaries.</p>
+        <section class="view-section tidal-release" id="view-insights" data-route="insights" aria-label="Insights">
+          <header class="release-heading"><div><p class="release-eyebrow">UNDERSTAND YOUR RESPONSES</p><h1>Insights</h1><p>Calculated from readable submissions. Fictional examples and local answers are identified below.</p></div></header>
+          <div class="release-controls">
+            <label>Form<select id="insights-form" class="df-input"></select></label>
+            <label>Response source<select id="insights-source" class="df-input"><option value="all">All responses</option><option value="example">Examples</option><option value="local">Added on this device</option></select></label>
+            <label>From (UTC)<input id="insights-from" class="df-input" type="date"></label>
+            <label>To (UTC)<input id="insights-to" class="df-input" type="date"></label>
+            <button id="insights-reset" class="df-button" type="button">Reset filters</button>
           </div>
-
-          <div class="placeholder-card">
-            <div class="placeholder-icon-wrap" style="background: var(--color-info-50); color: var(--color-info-600);">
-              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            </div>
-            <div class="placeholder-badge" style="background: var(--color-info-50); color: var(--color-info-600);">Milestone 9 · Insight Engine</div>
-            <h2 class="placeholder-title">Computed Analytical Summaries</h2>
-            <p class="placeholder-desc">Automated mathematical aggregates: sum, average, min, max, rating scores, frequency bars, and categorical donut distributions.</p>
-
-            <div class="placeholder-feature-list">
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Sum, Mean, Min, Max stats</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Native CSS horizontal bars</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>SVG donut distributions</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Honest metrics (no fake zeros)</span>
-              </div>
-            </div>
-
-            <a href="#dashboard" class="btn btn-secondary">Return to Dashboard</a>
-          </div>
+          <div id="insights-feedback"></div>
+          <div id="insights-content" aria-live="polite"></div>
         </section>
 
 
@@ -345,7 +293,7 @@
                 <h3 class="card-title">Data Backup &amp; Reset</h3>
                 <span class="badge badge-warning">Caution</span>
               </div>
-              <p class="card-description">Export your complete workspace as a JSON backup or reset local storage.</p>
+              <p class="card-description">Download a JSON backup of your local forms, responses and settings. Built-in examples are bundled with the app and remain available after local reset.</p>
 
               <div style="margin-top: var(--space-4); display: flex; gap: var(--space-3); flex-wrap: wrap;">
                 <button type="button" class="btn btn-secondary" id="btn-export-backup">
@@ -661,6 +609,10 @@
     </div>
   </div>
 
+  <dialog id="template-preview-dialog" class="df-system workspace-dialog template-preview" aria-labelledby="template-preview-title">
+    <header class="release-heading"><h2 id="template-preview-title"></h2><button type="button" class="df-button" id="template-preview-close">Close preview</button></header>
+    <div id="template-preview-content"></div>
+  </dialog>
   <!-- ================================================================
        TOAST NOTIFICATIONS CONTAINER
        ================================================================ -->

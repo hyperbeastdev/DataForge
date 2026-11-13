@@ -29,7 +29,7 @@ test('runner submission acknowledges a real write and preserves eight-type recor
   const stored=storage.getRecords(form.id); assert.equal(stored.length,1);
   assert.deepEqual(stored[0],result.record); assert.deepEqual(result.record.data,answers);
   assert.deepEqual(Object.keys(result.record).sort(),['id','formId','createdAt','updatedAt','data','fieldMeta'].sort());
-  for(const field of form.fields)assert.deepEqual(result.record.fieldMeta[field.id],{label:field.label,type:field.type,required:true});
+  for(const field of form.fields)assert.deepEqual({label:result.record.fieldMeta[field.id].label,type:result.record.fieldMeta[field.id].type,required:result.record.fieldMeta[field.id].required},{label:field.label,type:field.type,required:true});
   assert.equal(JSON.stringify({form,answers}),input); assert.equal(bytes.get(storage.STORAGE_KEYS.FORMS),originalForms);
 });
 

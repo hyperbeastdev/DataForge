@@ -1,6 +1,7 @@
+import { responseCsv } from './csv-export.js';
 import { DEFAULT_SETTINGS, STORAGE_KEYS, readLocalJson } from './storage.js';
 import {
-  readResponses, removeResponse, responseId, formName, responseTime, answerText, submittedFields, responseResults
+  readWorkspaceResponses, removeResponse, responseId, formName, responseTime, answerText, submittedFields, responseResults
 } from './response-data.js';
 import { refreshData } from './state.js';
 import { applyTheme } from './theme.js';
@@ -15,7 +16,7 @@ const columnLimit = 6;
 let navigate;
 let destination;
 let collection;
-let filters = { query: '', sort: 'newest', page: 1 };
+let filters = { query: '', sort: 'newest', page: 1, source: 'all' };
 let entryFromList;
 let returnFocus;
 let pendingDelete;
@@ -100,9 +101,10 @@ function syncControls() {
   formSelect.value = id ?? '';
   byId('responses-search').value = filters.query;
   byId('responses-sort').value = filters.sort;
+  byId('responses-source').value = filters.source;
   byId('responses-scope-note').textContent = id === null
-    ? 'Submissions saved in this browser and profile.'
-    : formName(collection, id) + ' · Submissions saved in this browser and profile.';
+    ? 'Fictional examples and responses added on this device.'
+    : formName(collection, id) + ' · Fictional examples and responses added on this device.';
 }
 
 function returnToList() {
@@ -111,7 +113,7 @@ function returnToList() {
 }
 
 function reloadFromStorage() {
-  collection = readResponses();
+  collection = readWorkspaceResponses();
   render();
   focusResponsesHeading();
 }
@@ -128,6 +130,9 @@ function renderList() {
   syncControls();
   const container = byId('responses-results');
   container.replaceChildren();
+  byId('responses-export').disabled = true;
+  byId('responses-export-scope').textContent = '';
+  for (const issue of collection.issues ?? []) container.append(message('Local data needs attention', issue, { kind: 'warning' }));
   byId('responses-count').textContent = '';
   byId('responses-pagination').hidden = true;
   const failed = collection.status !== 'ready';
@@ -148,6 +153,8 @@ function renderList() {
   const pageSize = Number.isInteger(configuredSize) && configuredSize >= 1 && configuredSize <= 50
     ? configuredSize : DEFAULT_SETTINGS.recordsPerPage;
   const result = responseResults(collection, { ...filters, formId: destination.id, pageSize });
+  byId('responses-export').disabled = result.count === 0;
+  byId('responses-export-scope').textContent = result.count + ' readable responses · all matching pages' + (result.invalid || result.malformed ? ' · invalid entries excluded' : '');
   if (result.invalid || result.malformed) {
     const parts = [];
     if (result.invalid) parts.push(result.invalid + (result.invalid === 1 ? ' record could' : ' records could') + ' not be displayed.');
@@ -229,7 +236,7 @@ function renderTable({ rows, columns }) {
     const { record, formId } = entry;
     const row = body.insertRow();
     const open = responseLink(entry, '', 'response-open');
-    open.append(time(record.createdAt), element('span', record.id, 'response-reference'));
+    open.append(time(record.createdAt), element('span', entry.source === 'example' ? 'Fictional example' : 'Added on this device', 'release-source'), element('span', record.id, 'response-reference'));
     const first = row.insertCell();
     first.append(open);
     if (destination.id === null) {
@@ -262,7 +269,7 @@ function renderMobileList(rows) {
     const { record, formId } = entry;
     const open = responseLink(entry, '');
     const count = Object.keys(record.data).length;
-    open.append(time(record.createdAt));
+    open.append(time(record.createdAt), element('span', entry.source === 'example' ? 'Fictional example' : 'Added on this device', 'release-source'));
     if (destination.id === null) open.append(element('span', formName(collection, formId), 'response-form-name'));
     open.append(element('span', record.id + ' · ' + count + (count === 1 ? ' stored value' : ' stored values'), 'response-reference'));
     item.append(open);
@@ -304,9 +311,9 @@ function renderDetail() {
     return;
   }
   const { record } = entry;
-  toolbar.append(action('Delete response', event => openDelete(entry, event.currentTarget), 'df-button df-button--danger'));
+  if (entry.source !== 'example') toolbar.append(action('Delete response', event => openDelete(entry, event.currentTarget), 'df-button df-button--danger'));
   const header = element('header', '', 'response-detail-header');
-  header.append(heading, element('p', formName(collection, id) + ' · ' + id, 'response-meta'),
+  header.append(element('p', entry.source === 'example' ? 'FICTIONAL EXAMPLE · PROTECTED' : 'ADDED ON THIS DEVICE', 'release-eyebrow'), heading, element('p', formName(collection, id) + ' · ' + id, 'response-meta'),
     element('p', 'Record ID: ' + record.id, 'response-reference'));
   for (const [label, value] of [['Submitted', record.createdAt], ['Last updated', record.updatedAt]]) {
     const line = element('p', label + ': ', 'response-meta');
@@ -350,6 +357,7 @@ function render() {
 }
 
 function openDelete(entry, opener) {
+  if (entry.source === 'example') return;
   pendingDelete = { entry, opener };
   const { formId, record } = entry;
   byId('response-delete-description').textContent = 'Permanently delete ' + record.id + ' from '
@@ -362,6 +370,7 @@ function openDelete(entry, opener) {
 }
 
 const deletionErrors = {
+  protected: 'This built-in example is protected.',
   unavailable: 'Response storage is unavailable. Check browser storage access and retry.',
   malformed: 'Response storage could not be read. This attempt made no changes. Close this dialog and retry reading after checking storage.',
   missing: 'This response is no longer present. This attempt made no changes. Close this dialog to refresh.',
@@ -408,6 +417,30 @@ export function initResponses(onNavigate) {
       byId('response-delete-cancel').focus();
     }
   });
+  byId('responses-source').addEventListener('change', event => {
+    filters.source = event.target.value;
+    filters.page = 1;
+    renderList();
+  });
+  byId('responses-export').addEventListener('click', () => {
+    collection = readWorkspaceResponses();
+    const result = responseResults(collection, { ...filters, formId: destination.id, pageSize: 10 });
+    if (!result.count) {
+      renderList();
+      byId('responses-feedback').textContent = 'No readable responses match the export.';
+      return;
+    }
+    const csv = responseCsv(collection, result.matches);
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const download = link('', url);
+    download.download = 'dataforge-responses-' + new Date().toISOString().slice(0, 10) + '.csv';
+    document.body.append(download);
+    download.click();
+    download.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    byId('responses-feedback').textContent = result.count + ' readable responses exported. Source is included in the CSV.';
+    renderList();
+  });
   byId('responses-form').addEventListener('change', event => navigate(collectionLink(event.target.value || null)));
   byId('responses-search').addEventListener('input', event => {
     filters.query = event.target.value;
@@ -435,7 +468,7 @@ export function initResponses(onNavigate) {
   window.addEventListener('storage', event => {
     if (!destination || dialog.open || (event.key !== null && !Object.values(STORAGE_KEYS).includes(event.key))) return;
     const focused = document.activeElement;
-    collection = readResponses();
+    collection = readWorkspaceResponses();
     render();
     if (focused && !focused.isConnected) {
       returnFocus = focused.getAttribute('href');
@@ -465,7 +498,7 @@ export function setResponsesDestination(next) {
   } else if (entryFromList?.url !== detailLink({ formId: next.id, record: { id: next.recordId } })) {
     entryFromList = null;
   }
-  collection = readResponses();
+  collection = readWorkspaceResponses();
   render();
 }
 

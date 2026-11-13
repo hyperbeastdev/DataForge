@@ -1,6 +1,7 @@
+import { getWorkspaceForm } from './workspace-data.js';
+import { isExampleForm } from './example-data.js';
 import { applyTheme,createThemeControl } from './theme.js';
 /** Browser-local respondent controller. Preview owns a separate renderer and state. */
-import * as storage from './storage.js';
 import * as state from './state.js';
 import { validateSchema } from './schema.js';
 import { validateFieldValue } from './validation.js';
@@ -77,7 +78,7 @@ export function loadFormRunner(formId) {
     unavailable(container, 'Choose a local form', 'Open a saved form from the local workspace. Nothing has been submitted.');
     return;
   }
-  const saved = storage.getFormById(formId);
+  const saved = getWorkspaceForm(formId);
   if (!saved) {
     unavailable(container, 'This local form is unavailable', 'It may be missing, or browser storage may be blocked or unreadable. Forms are available only in the browser and profile where they were saved. Existing data has not been replaced.');
     return;
@@ -173,7 +174,7 @@ function renderFormRunner(container, form) {
   const layout = element('div', 'respondent-layout');
   layout.dataset.composition = runnerComposition(form);
   const context = element('div', 'respondent-context');
-  context.append(element('p', 'respondent-eyebrow', 'LOCAL FORM'), element('h1', 'respondent-title', form.name));
+  context.append(element('p', 'respondent-eyebrow', isExampleForm(form.id) ? 'EXAMPLE FORM · YOUR ANSWERS STAY LOCAL' : 'LOCAL FORM'), element('h1', 'respondent-title', form.name));
   if (form.description) context.append(element('p', 'respondent-description', form.description));
   context.append(element('p', 'respondent-meta', `${form.fields.length} ${form.fields.length === 1 ? 'question' : 'questions'} · Required questions are marked *`));
   const formEl = element('form', 'respondent-form');
