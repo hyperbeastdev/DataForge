@@ -1,0 +1,281 @@
+{
+  "checks": [
+    {
+      "name": "light create dialog autofocus uses teal underline",
+      "passed": true
+    },
+    {
+      "name": "light keyboard moves to description with underline",
+      "passed": true
+    },
+    {
+      "name": "light dialog close retains visible keyboard outline",
+      "passed": true
+    },
+    {
+      "name": "light 390 dialog reflows",
+      "passed": true
+    },
+    {
+      "name": "light 1440 dialog reflows",
+      "passed": true
+    },
+    {
+      "name": "light editable builder title",
+      "passed": true
+    },
+    {
+      "name": "light builder description",
+      "passed": true
+    },
+    {
+      "name": "light inspector label",
+      "passed": true
+    },
+    {
+      "name": "light inspector placeholder",
+      "passed": true
+    },
+    {
+      "name": "light preview input[type=\"text\"]",
+      "passed": true
+    },
+    {
+      "name": "light preview input[type=\"number\"]",
+      "passed": true
+    },
+    {
+      "name": "light preview input[type=\"email\"]",
+      "passed": true
+    },
+    {
+      "name": "light preview input[type=\"date\"]",
+      "passed": true
+    },
+    {
+      "name": "light preview select",
+      "passed": true
+    },
+    {
+      "name": "light preview textarea",
+      "passed": true
+    },
+    {
+      "name": "light preview and focus do not write forms or records",
+      "passed": true
+    },
+    {
+      "name": "light invalid submission retains underline and focus",
+      "passed": true
+    },
+    {
+      "name": "light error remains associated",
+      "passed": true
+    },
+    {
+      "name": "light runner input[type=\"text\"]",
+      "passed": true
+    },
+    {
+      "name": "light runner input[type=\"number\"]",
+      "passed": true
+    },
+    {
+      "name": "light runner input[type=\"email\"]",
+      "passed": true
+    },
+    {
+      "name": "light runner input[type=\"date\"]",
+      "passed": true
+    },
+    {
+      "name": "light runner select",
+      "passed": true
+    },
+    {
+      "name": "light runner textarea",
+      "passed": true
+    },
+    {
+      "name": "light all eight field types submit and persist",
+      "passed": true
+    },
+    {
+      "name": "light Forms search",
+      "passed": true
+    },
+    {
+      "name": "light Responses search",
+      "passed": true
+    },
+    {
+      "name": "light component #preview-field-1",
+      "passed": true
+    },
+    {
+      "name": "light component #preview-field-2",
+      "passed": true
+    },
+    {
+      "name": "light component #preview-field-3",
+      "passed": true
+    },
+    {
+      "name": "light component #preview-field-4",
+      "passed": true
+    },
+    {
+      "name": "light component #preview-field-7",
+      "passed": true
+    },
+    {
+      "name": "light error transition preserves field size",
+      "passed": true
+    },
+    {
+      "name": "light forced colors retains visible field outline",
+      "passed": true
+    },
+    {
+      "name": "dark create dialog autofocus uses teal underline",
+      "passed": true
+    },
+    {
+      "name": "dark keyboard moves to description with underline",
+      "passed": true
+    },
+    {
+      "name": "dark dialog close retains visible keyboard outline",
+      "passed": true
+    },
+    {
+      "name": "dark 390 dialog reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 dialog reflows",
+      "passed": true
+    },
+    {
+      "name": "dark editable builder title",
+      "passed": true
+    },
+    {
+      "name": "dark builder description",
+      "passed": true
+    },
+    {
+      "name": "dark inspector label",
+      "passed": true
+    },
+    {
+      "name": "dark inspector placeholder",
+      "passed": true
+    },
+    {
+      "name": "dark preview input[type=\"text\"]",
+      "passed": true
+    },
+    {
+      "name": "dark preview input[type=\"number\"]",
+      "passed": true
+    },
+    {
+      "name": "dark preview input[type=\"email\"]",
+      "passed": true
+    },
+    {
+      "name": "dark preview input[type=\"date\"]",
+      "passed": true
+    },
+    {
+      "name": "dark preview select",
+      "passed": true
+    },
+    {
+      "name": "dark preview textarea",
+      "passed": true
+    },
+    {
+      "name": "dark preview and focus do not write forms or records",
+      "passed": true
+    },
+    {
+      "name": "dark invalid submission retains underline and focus",
+      "passed": true
+    },
+    {
+      "name": "dark error remains associated",
+      "passed": true
+    },
+    {
+      "name": "dark runner input[type=\"text\"]",
+      "passed": true
+    },
+    {
+      "name": "dark runner input[type=\"number\"]",
+      "passed": true
+    },
+    {
+      "name": "dark runner input[type=\"email\"]",
+      "passed": true
+    },
+    {
+      "name": "dark runner input[type=\"date\"]",
+      "passed": true
+    },
+    {
+      "name": "dark runner select",
+      "passed": true
+    },
+    {
+      "name": "dark runner textarea",
+      "passed": true
+    },
+    {
+      "name": "dark all eight field types submit and persist",
+      "passed": true
+    },
+    {
+      "name": "dark Forms search",
+      "passed": true
+    },
+    {
+      "name": "dark Responses search",
+      "passed": true
+    },
+    {
+      "name": "dark component #preview-field-1",
+      "passed": true
+    },
+    {
+      "name": "dark component #preview-field-2",
+      "passed": true
+    },
+    {
+      "name": "dark component #preview-field-3",
+      "passed": true
+    },
+    {
+      "name": "dark component #preview-field-4",
+      "passed": true
+    },
+    {
+      "name": "dark component #preview-field-7",
+      "passed": true
+    },
+    {
+      "name": "dark error transition preserves field size",
+      "passed": true
+    },
+    {
+      "name": "dark forced colors retains visible field outline",
+      "passed": true
+    },
+    {
+      "name": "no browser exceptions",
+      "passed": true
+    }
+  ],
+  "errors": []
+}
