@@ -34,8 +34,9 @@ export function applyTheme() {
   const label=`Switch to ${next} theme. Current theme: ${resolved}${preference==='system'?' (system)':''}.`;
   button.setAttribute('aria-label',label);
   button.title=label;
-  control.querySelector('[data-theme-system]').hidden=preference==='system';
  }
+ const appearance=document.getElementById('settings-appearance');
+ if(appearance)appearance.value=preference;
  for(const status of document.querySelectorAll('[data-theme-status]')){
   if(status.dataset.themeMessage!==message){
    status.dataset.themeMessage=message;status.textContent=message;
@@ -58,9 +59,8 @@ export function createThemeControl(id) {
   <svg class="theme-icon theme-icon--dark" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
    <path d="M20.8 14.2A9.1 9.1 0 0 1 9.8 3.2a9.1 9.1 0 1 0 11 11Z"/>
   </svg>
- </button><button type="button" class="theme-system df-button df-button--quiet" data-theme-system hidden>Use system</button>`;
+ </button>`;
  const toggle=control.querySelector('[data-theme-toggle]');
- const system=control.querySelector('[data-theme-system]');
  function choose(next) {
   const before=control.dataset.appearance;
   preference=next;
@@ -74,7 +74,6 @@ export function createThemeControl(id) {
    [{opacity:0,transform:'rotate(-70deg) scale(.65)'},{opacity:1,transform:'rotate(0deg) scale(1)'}],motion);
  }
  toggle.addEventListener('click',()=>choose(control.dataset.appearance==='dark'?'light':'dark'));
- system.addEventListener('click',()=>{choose('system');toggle.focus();});
  return control;
 }
 function persistPreference(){const saved=writeTheme(source(),preference);failed=!saved;message=saved?'Theme preference saved in this browser.':'Theme applied for this session only. Preference could not be saved; check browser storage and retry.';applyTheme();return saved;}
@@ -84,6 +83,10 @@ export function initTheme() {
  if(result.status==='ready')preference=result.theme;else {failed=true;message='Theme preference could not be read. Using System for this session; existing settings are retained.';}
  document.querySelector('[data-workspace-theme]')?.replaceWith(createThemeControl('workspace-theme'));
  document.querySelector('[data-landing-theme]')?.replaceWith(createThemeControl('landing-theme'));
+ document.getElementById('settings-appearance')?.addEventListener('change',event=>{
+  preference=event.currentTarget.value;
+  persistPreference();
+ });
  media?.addEventListener('change',applyTheme);
  window.addEventListener('storage',event=>{if(event.key!==KEY&&event.key!==null)return;const next=readTheme(source());if(next.status==='ready'){preference=next.theme;failed=false;message='Theme preference updated from this browser.';}else {failed=true;message='Theme preference could not be read; current session appearance retained.';}applyTheme();});
  applyTheme();

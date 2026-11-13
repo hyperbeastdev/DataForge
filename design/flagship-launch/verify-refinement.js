@@ -14,7 +14,14 @@ async page => {
   check('theme writes retain unrelated settings',await p.evaluate(()=>{const s=JSON.parse(localStorage.getItem('dataforge_settings'));return s.theme==='dark'&&s.recordsPerPage===73&&s.custom.keep;}));
   await p.reload();check('landing reload keeps explicit choice',await p.locator('html').getAttribute('data-theme')==='dark');
   await p.emulateMedia({colorScheme:'light'});check('explicit choice overrides OS',await p.locator('html').getAttribute('data-theme')==='dark');
-  await p.locator('[data-theme-system]').click();check('return to System follows OS',await p.locator('html').getAttribute('data-theme')==='light'&&await p.locator('[data-theme-toggle]').evaluate(e=>e===document.activeElement));
+  const iconOnly=()=>p.locator('.theme-control:visible').evaluate(e=>e.querySelectorAll('button').length===1&&!e.textContent.trim());
+  check('manual landing theme keeps one icon only',await iconOnly());
+  await p.goto(base+'app.html#settings');
+  const appearance=p.getByLabel('Appearance',{exact:true});
+  check('Settings reflects saved override',await appearance.inputValue()==='dark'&&await iconOnly());
+  await appearance.selectOption('system');
+  await p.goto(base);
+  check('Settings restores automatic appearance on landing',await p.locator('#landing-theme').getAttribute('data-preference')==='system'&&await p.locator('html').getAttribute('data-theme')==='light'&&await iconOnly());
   await p.emulateMedia({colorScheme:'dark'});await p.waitForFunction(()=>document.documentElement.dataset.theme==='dark');check('System responds to OS changes',true);
   for(const theme of ['light','dark']) {
    await p.emulateMedia({colorScheme:theme});
@@ -39,6 +46,7 @@ async page => {
   const id=await p.evaluate(async()=>{const s=await import('/js/schema.js'),store=await import('/js/storage.js');const f=s.createDefaultSchema('Theme regression','Synthetic test',[{...s.createDefaultField('text'),label:'Name',required:true}]);if(!store.saveForm(f))throw Error('save failed');return f.id;});
   const before=await p.evaluate(()=>({forms:localStorage.getItem('dataforge_forms'),records:localStorage.getItem('dataforge_records')}));
   await p.goto(base+'app.html#fill?id='+id);await p.locator('#view-fill input').fill('Retained answer');await toggle();
+  check('runner header keeps one icon only',await iconOnly());
   check('runner answers survive theme change',await p.locator('#view-fill input').inputValue()==='Retained answer');
   check('runner retains respondent-only shell',!await p.locator('#workspace-shell').isVisible()&&await p.locator('#runner-theme [data-theme-toggle]').isVisible());
   check('theme changes preserve form and response bytes',await p.evaluate(before=>localStorage.getItem('dataforge_forms')===before.forms&&localStorage.getItem('dataforge_records')===before.records,before));
@@ -55,7 +63,7 @@ async page => {
    await p.emulateMedia({colorScheme:theme});
    for(const [width,height] of [[320,740],[390,844],[844,390],[1440,1000]]) {
     await p.setViewportSize({width,height});await p.goto(base);await toggle();
-    check(theme+' header '+width+' fits with System reset',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    check(theme+' header '+width+' fits with icon alone',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    }
   }
   await p.setViewportSize({width:390,height:844});await p.goto(base);await p.evaluate(()=>document.documentElement.style.fontSize='200%');await toggle();

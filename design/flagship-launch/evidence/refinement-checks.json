@@ -25,7 +25,15 @@
       "passed": true
     },
     {
-      "name": "return to System follows OS",
+      "name": "manual landing theme keeps one icon only",
+      "passed": true
+    },
+    {
+      "name": "Settings reflects saved override",
+      "passed": true
+    },
+    {
+      "name": "Settings restores automatic appearance on landing",
       "passed": true
     },
     {
@@ -265,6 +273,10 @@
       "passed": true
     },
     {
+      "name": "runner header keeps one icon only",
+      "passed": true
+    },
+    {
       "name": "runner answers survive theme change",
       "passed": true
     },
@@ -289,35 +301,35 @@
       "passed": true
     },
     {
-      "name": "light header 320 fits with System reset",
+      "name": "light header 320 fits with icon alone",
       "passed": true
     },
     {
-      "name": "light header 390 fits with System reset",
+      "name": "light header 390 fits with icon alone",
       "passed": true
     },
     {
-      "name": "light header 844 fits with System reset",
+      "name": "light header 844 fits with icon alone",
       "passed": true
     },
     {
-      "name": "light header 1440 fits with System reset",
+      "name": "light header 1440 fits with icon alone",
       "passed": true
     },
     {
-      "name": "dark header 320 fits with System reset",
+      "name": "dark header 320 fits with icon alone",
       "passed": true
     },
     {
-      "name": "dark header 390 fits with System reset",
+      "name": "dark header 390 fits with icon alone",
       "passed": true
     },
     {
-      "name": "dark header 844 fits with System reset",
+      "name": "dark header 844 fits with icon alone",
       "passed": true
     },
     {
-      "name": "dark header 1440 fits with System reset",
+      "name": "dark header 1440 fits with icon alone",
       "passed": true
     },
     {

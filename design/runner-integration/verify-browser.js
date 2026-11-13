@@ -12,8 +12,8 @@ async (page, workflowTheme = 'light') => {
 
   const setTheme = async (selector, theme) => {
     const control = p.locator(selector);
-    if (theme === 'system') { if (await control.getAttribute('data-preference') !== 'system') await control.locator('[data-theme-system]').click(); }
-    else { if (await control.getAttribute('data-appearance') === theme) await control.locator('[data-theme-toggle]').click(); await control.locator('[data-theme-toggle]').click(); }
+    if (await control.getAttribute('data-appearance') === theme) await control.locator('[data-theme-toggle]').click();
+    await control.locator('[data-theme-toggle]').click();
   };
   try {
     await p.goto(base);await p.waitForFunction(()=>location.hash==='#dashboard');const legacyShell=await shell();
@@ -96,7 +96,11 @@ async (page, workflowTheme = 'light') => {
     // Compact case uses a saved schema; no response fixtures or fictional public functionality.
     const compact=await p.evaluate(async()=>{const s=await import('./js/schema.js');const store=await import('./js/storage.js');const f=s.createDefaultSchema('Quick attendance','Enter your name to record attendance on this device.',[s.createDefaultField('text')]);store.saveForm(f);return f.id;});
     await p.goto(base+'#fill?id='+compact);await p.waitForSelector('#runner-submission-form');check('short form stays compact',await p.locator('.respondent-layout').getAttribute('data-composition')==='compact');await capture('compact-'+workflowTheme);
-    await setTheme('#runner-theme','system');await p.emulateMedia({colorScheme:'dark'});await p.waitForFunction(()=>document.getElementById('view-fill').dataset.theme==='dark');check('system theme follows dark preference',await p.locator('#view-fill').getAttribute('data-theme')==='dark');await setTheme('#runner-theme','light');await p.emulateMedia({colorScheme:'light'});await p.emulateMedia({colorScheme:'dark'});check('explicit theme wins over system',await p.locator('#view-fill').getAttribute('data-theme')==='light');await setTheme('#runner-theme',workflowTheme);
+    const settings=await context.newPage();
+    await settings.goto(base+'#settings');
+    await settings.locator('#settings-appearance').selectOption('system');
+    await p.waitForFunction(()=>document.getElementById('runner-theme').dataset.preference==='system');
+    await settings.close();await p.emulateMedia({colorScheme:'dark'});await p.waitForFunction(()=>document.getElementById('view-fill').dataset.theme==='dark');check('system theme follows dark preference',await p.locator('#view-fill').getAttribute('data-theme')==='dark');await setTheme('#runner-theme','light');await p.emulateMedia({colorScheme:'light'});await p.emulateMedia({colorScheme:'dark'});check('explicit theme wins over system',await p.locator('#view-fill').getAttribute('data-theme')==='light');await setTheme('#runner-theme',workflowTheme);
     await p.evaluate(()=>{const forms=JSON.parse(localStorage.getItem('dataforge_forms'));forms.push({id:'bad_schema',name:'Invalid',fields:[{id:'unsafe"',label:'Bad',type:'text'}]});localStorage.setItem('dataforge_forms',JSON.stringify(forms));});const malformed=await raw();
     await p.goto(base+'#fill?id=bad_schema');await p.waitForSelector('.respondent-unavailable');check('invalid schema fails closed without overwrite',await p.locator('#runner-btn-submit').count()===0&&JSON.stringify(await raw())===JSON.stringify(malformed));
     await p.goto(base+'#fill?id=missing');await p.waitForSelector('.respondent-unavailable');check('missing form does not fall back or create data',await p.locator('#runner-btn-submit').count()===0&&JSON.stringify(await raw())===JSON.stringify(malformed));

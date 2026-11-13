@@ -4,7 +4,7 @@ async page=>{
  for(const [name,path] of [['builder','design/builder-integration/verify-browser.js'],['runner','design/runner-integration/verify-browser.js'],['forms','design/forms-workspace/verify-browser.js']]){
   let src=await read(path);src=src.replaceAll('#builder-theme','#workspace-theme').replaceAll('#forms-theme','#workspace-theme');
   src=src.replace(/await p\.locator\('(#[^']*-theme)'\)\.selectOption\(([^)]+)\)/g,"await setTheme('$1',$2)");
-  if(!src.includes('const setTheme ='))src=src.replace('try {', `const setTheme = async (selector, theme) => {const control=p.locator(selector);if(theme==='system'){if(await control.getAttribute('data-preference')!=='system')await control.locator('[data-theme-system]').click();}else{if(await control.getAttribute('data-appearance')===theme)await control.locator('[data-theme-toggle]').click();await control.locator('[data-theme-toggle]').click();}};try {`);
+  if(!src.includes('const setTheme ='))src=src.replace('try {', `const setTheme = async (selector, theme) => {const control=p.locator(selector);if(await control.getAttribute('data-appearance')===theme)await control.locator('[data-theme-toggle]').click();await control.locator('[data-theme-toggle]').click();};try {`);
   src=src.replace(/await p\.screenshot\(\{path:[^\n]+?fullPage:true\}\);/g,'void 0;');
   src=src.replace(/const capture=async name=>\{[^\n]+\};/, 'const capture=async()=>{};');
   src=src.replace(/await p\.waitForFunction\(\(\)=>getComputedStyle\(document\.querySelector\('\.app-content'\)\)\.marginLeft==='240px'[^;]+;/g,"await p.waitForFunction(()=>document.body.classList.contains('workspace-active'));");

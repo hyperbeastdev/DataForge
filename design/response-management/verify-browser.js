@@ -70,8 +70,8 @@ async page => {
 
   const setTheme = async (selector, theme) => {
     const control = p.locator(selector);
-    if (theme === 'system') { if (await control.getAttribute('data-preference') !== 'system') await control.locator('[data-theme-system]').click(); }
-    else { if (await control.getAttribute('data-appearance') === theme) await control.locator('[data-theme-toggle]').click(); await control.locator('[data-theme-toggle]').click(); }
+    if (await control.getAttribute('data-appearance') === theme) await control.locator('[data-theme-toggle]').click();
+    await control.locator('[data-theme-toggle]').click();
   };
   try {
     await goto('#responses');

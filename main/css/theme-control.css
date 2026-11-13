@@ -1,15 +1,12 @@
 /* One control for landing, administrator shell and respondent masthead. */
 .theme-control { display:flex; align-items:center; gap:.25rem; margin-inline-start:auto; color:var(--df-action,var(--action,#096b6b)); }
-.theme-control .theme-toggle, .theme-control .theme-system {
+.theme-control .theme-toggle {
  font:inherit; border:1px solid transparent; background:transparent; color:inherit;
- cursor:pointer; min-height:44px; border-radius:.25rem;
-}
-.theme-control .theme-toggle { display:grid; place-items:center; width:44px; min-width:44px; padding:0; border-radius:50%; }
+ cursor:pointer; min-height:44px;
+ display:grid; place-items:center; width:44px; min-width:44px; padding:0; border-radius:50%; }
 .theme-icon { grid-area:1/1; width:22px; height:22px; opacity:0; pointer-events:none; }
 .theme-control[data-appearance="light"] .theme-icon--light,
 .theme-control[data-appearance="dark"] .theme-icon--dark { opacity:1; }
-.theme-control .theme-system { font-size:.8125rem; padding:.5rem; color:var(--df-muted,var(--muted,#53686b)); }
-.theme-control .theme-system[hidden] { display:none; }
 .theme-control button:hover { background:var(--df-subtle,var(--panel,#e8eeec)); }
 .theme-control button:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
 .theme-control button:active { border-color:currentColor; }
