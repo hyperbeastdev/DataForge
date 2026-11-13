@@ -1,0 +1,372 @@
+{
+  "checks": [
+    {
+      "name": "light 320 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light 390 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light 430 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light 844 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light 768 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light 1024 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light 1280 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light 1440 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light 1920 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "light skip link receives keyboard focus",
+      "passed": true
+    },
+    {
+      "name": "light skip target receives focus",
+      "passed": true
+    },
+    {
+      "name": "light build anchor",
+      "passed": true
+    },
+    {
+      "name": "light fill anchor",
+      "passed": true
+    },
+    {
+      "name": "light review anchor",
+      "passed": true
+    },
+    {
+      "name": "light 200% text reflow",
+      "passed": true
+    },
+    {
+      "name": "light forced colors focus visible",
+      "passed": true
+    },
+    {
+      "name": "dark 320 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark 390 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark 430 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark 844 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark 768 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark 1024 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark 1280 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 layout/images/reduced motion",
+      "passed": true
+    },
+    {
+      "name": "dark skip link receives keyboard focus",
+      "passed": true
+    },
+    {
+      "name": "dark skip target receives focus",
+      "passed": true
+    },
+    {
+      "name": "dark build anchor",
+      "passed": true
+    },
+    {
+      "name": "dark fill anchor",
+      "passed": true
+    },
+    {
+      "name": "dark review anchor",
+      "passed": true
+    },
+    {
+      "name": "dark 200% text reflow",
+      "passed": true
+    },
+    {
+      "name": "dark forced colors focus visible",
+      "passed": true
+    },
+    {
+      "name": "anchor exists: #main",
+      "passed": true
+    },
+    {
+      "name": "anchor exists: #top",
+      "passed": true
+    },
+    {
+      "name": "anchor exists: #walkthrough",
+      "passed": true
+    },
+    {
+      "name": "local link resolves: app.html",
+      "passed": true
+    },
+    {
+      "name": "anchor exists: #build",
+      "passed": true
+    },
+    {
+      "name": "anchor exists: #fill",
+      "passed": true
+    },
+    {
+      "name": "anchor exists: #review",
+      "passed": true
+    },
+    {
+      "name": "local link resolves: media/launch/builder.jpg",
+      "passed": true
+    },
+    {
+      "name": "local link resolves: media/launch/respondent.jpg",
+      "passed": true
+    },
+    {
+      "name": "local link resolves: media/launch/record.jpg",
+      "passed": true
+    },
+    {
+      "name": "landing leaves storage untouched",
+      "passed": true
+    },
+    {
+      "name": "CTA reaches actual dashboard",
+      "passed": true
+    },
+    {
+      "name": "no console/page errors",
+      "passed": true
+    },
+    {
+      "name": "no failed resources",
+      "passed": true
+    },
+    {
+      "name": "light no-JS content remains",
+      "passed": true
+    },
+    {
+      "name": "light no-JS native navigation",
+      "passed": true
+    },
+    {
+      "name": "light no-JS app link resolves",
+      "passed": true
+    },
+    {
+      "name": "dark no-JS content remains",
+      "passed": true
+    },
+    {
+      "name": "dark no-JS native navigation",
+      "passed": true
+    },
+    {
+      "name": "dark no-JS app link resolves",
+      "passed": true
+    },
+    {
+      "name": "opening has bounded typography motion",
+      "passed": true
+    },
+    {
+      "name": "active chapter feedback",
+      "passed": true
+    },
+    {
+      "name": "motion stops when reduced preference changes",
+      "passed": true
+    }
+  ],
+  "geometry": [
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "light",
+      "width": 430,
+      "height": 932,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "dark",
+      "width": 430,
+      "height": 932,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "images": true,
+      "animations": 0
+    }
+  ],
+  "errors": [],
+  "failedRequests": []
+}
