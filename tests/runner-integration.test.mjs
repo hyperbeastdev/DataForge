@@ -58,10 +58,9 @@ test('runner refuses corrupt persisted records rather than replacing them',t=>{
   assert.equal(submitLocalResponse(form,answers).status,'failed');assert.equal(bytes.get(storage.STORAGE_KEYS.RECORDS),'{broken');
 });
 
-test('respondent composition responds to context without expanding short forms',()=>{
-  assert.equal(runnerComposition({description:'A short invitation.'}),'compact');
-  assert.equal(runnerComposition({description:'x'.repeat(240)}),'compact');
-  assert.equal(runnerComposition({description:'x'.repeat(241)}),'spacious');
-  assert.equal(runnerComposition({description:'a\nb\nc\nd'}),'spacious');
-  assert.equal(runnerComposition({}),'compact');
+test('respondent composition uses available context and keeps blank descriptions compact',()=>{
+  for(const description of ['Venue - Uni-Polis, LPU\nTime - 8:00 AM - 3:00 PM','A short invitation.','x'.repeat(240),'x'.repeat(241),'a\nb\nc\nd']){
+    assert.equal(runnerComposition({description}),'spacious');
+  }
+  for(const form of [{},{description:''},{description:' \n '}])assert.equal(runnerComposition(form),'compact');
 });
