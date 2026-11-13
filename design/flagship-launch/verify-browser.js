@@ -44,6 +44,29 @@ async (page) => {
           await p.screenshot({ path: output + theme + '-' + width + '.png' });
         }
       }
+      // Short laptop viewports previously disabled playback even with motion enabled.
+      for (const [width, height] of [[1366, 768], [1280, 720]]) {
+        await p.setViewportSize({ width, height });
+        await p.goto(base);
+        await p.locator('.film.is-pinned').waitFor({ timeout: 3000 });
+        await scrollTo(.39);
+        check(theme + ' ' + width + '×' + height + ' scroll types the name',
+          await p.locator('[data-value="name"]').textContent() === 'Sam ');
+        check(theme + ' ' + width + '×' + height + ' scroll updates scene text',
+          await p.locator('#scene-title').textContent() === 'Make room for an answer.');
+        await scrollTo(1);
+        check(theme + ' ' + width + '×' + height + ' scroll reaches the record',
+          await p.locator('.demo-sheet.is-record').count() === 1);
+      }
+      await p.setViewportSize({ width: 1280, height: 580 });
+      await p.goto(base);
+      await p.locator('html[data-enhanced]').waitFor();
+      check(theme + ' short viewport gives scene instructions',
+        (await p.locator('#walkthrough-instructions').textContent()).startsWith('Choose a scene')
+        && !await p.locator('.scroll-cue').isVisible());
+      await p.locator('[data-scene="5"]').click();
+      check(theme + ' short viewport shows complete record',
+        await p.locator('[data-value="notes"]').textContent() === 'Step-free route if available.');
       await p.setViewportSize({ width: 1280, height: 800 }); await p.goto(base);
       await p.waitForFunction(() => document.querySelector('.film').classList.contains('is-pinned'));
       for (const [progress, text] of [[.39, 'Sam '],[.44,'Sam Lee'],[.1,''],[.44,'Sam Lee']]) {
@@ -64,6 +87,8 @@ async (page) => {
       await p.locator('[data-scene="3"]').click();
       check(theme + ' reduced motion complete value', await p.locator('[data-value="notes"]').textContent() === 'Step-free route if available.');
       check(theme + ' reduced motion static transforms', await p.locator('.demo-sheet').evaluate(el => getComputedStyle(el).transform === 'none'));
+      await p.locator('[data-scene="5"]').click();
+      check(theme + ' reduced motion record answers use static layout', await p.locator('.demo-input').evaluateAll(nodes => nodes.every(node => getComputedStyle(node).transform === 'none')));
       check(theme + ' reduced motion no active animations', await p.evaluate(() => document.getAnimations().every(a => a.playState !== 'running')));
       await p.setViewportSize({ width: 390, height: 844 });
       await p.evaluate(() => document.documentElement.style.fontSize = '200%');
