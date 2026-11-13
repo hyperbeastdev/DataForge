@@ -1,3 +1,4 @@
+import { applyTheme } from './theme.js';
 /**
  * DataForge My Forms & Workspace Management Module
  * 
@@ -91,25 +92,18 @@ export function formDateLabel(value, relative = false) {
   return relative ? formatRelativeDate(value) : new Intl.DateTimeFormat('en-GB', { day:'numeric',month:'short',year:'numeric' }).format(new Date(value));
 }
 
-let theme = 'system';
 let operationBlocked = false;
 let editorMode = 'create';
 let activeFormId = null;
 let returnId = null;
 let returnAction = ".btn-workspace-menu";
-const media = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+
 
 function node(tag, classes, text) {
   const element = document.createElement(tag);
   if (classes) element.className = classes;
   if (text !== undefined) element.textContent = text;
   return element;
-}
-function applyTheme() {
-  const resolved = theme === 'system' ? (media?.matches ? 'dark' : 'light') : theme;
-  for (const id of ['view-forms','forms-editor-dialog','forms-delete-dialog']) {
-    const element = document.getElementById(id); if (element) element.dataset.theme = resolved;
-  }
 }
 export function setFormsRouteActive(active) {
   if (typeof document === 'undefined') return;
@@ -273,8 +267,6 @@ export function deleteWorkspace(id) {
 }
 
 export function initFormsList() {
-  media?.addEventListener('change',applyTheme);
-  document.getElementById('forms-theme').addEventListener('change',event=>{theme=event.target.value;applyTheme();});
   for(const id of ['forms-search-input','forms-sort-select','forms-filter-select'])document.getElementById(id).addEventListener(id==='forms-search-input'?'input':'change',()=>{if(document.getElementById('forms-feedback').dataset.kind==='success')feedback('');refreshFormsList();});
   document.getElementById('forms-reset-filters').addEventListener('click',()=>{resetAllFilters();document.getElementById('forms-search-input').focus();});
   document.getElementById('view-forms').addEventListener('click',event=>{const link=event.target.closest('.forms-nav-links a');if(link){closeMenus();if(link.getAttribute('aria-current')==='page')document.getElementById('forms-nav-summary').focus();}if(event.target.closest('[data-action="create-workspace-form"]')){closeMenus();showEditor('create');}});

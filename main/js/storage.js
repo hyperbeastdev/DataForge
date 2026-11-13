@@ -16,7 +16,7 @@ export const STORAGE_KEYS = {
 
 // Default initial settings
 export const DEFAULT_SETTINGS = {
-  theme: 'light',
+  theme: 'system',
   recordsPerPage: 10,
   autoSaveDelayMs: 400,
   installedVersion: '1.0.0'

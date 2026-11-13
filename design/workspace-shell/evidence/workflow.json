@@ -1,0 +1,557 @@
+{
+  "checks": [
+    {
+      "name": "missing preference starts System without persisting",
+      "passed": true
+    },
+    {
+      "name": "theme persists preserving unrelated settings",
+      "passed": true
+    },
+    {
+      "name": "accepted hash navigation closes an old shared dialog",
+      "passed": true
+    },
+    {
+      "name": "shared create is native and dark",
+      "passed": true
+    },
+    {
+      "name": "builder title retains native keyboard tab order",
+      "passed": true
+    },
+    {
+      "name": "guard uses native themed dialog",
+      "passed": true
+    },
+    {
+      "name": "safe action starts focused",
+      "passed": true
+    },
+    {
+      "name": "cancel retains builder draft and committed active page",
+      "passed": true
+    },
+    {
+      "name": "light dashboard consistent current nav",
+      "passed": true
+    },
+    {
+      "name": "light dashboard synchronized theme",
+      "passed": true
+    },
+    {
+      "name": "light forms consistent current nav",
+      "passed": true
+    },
+    {
+      "name": "light forms synchronized theme",
+      "passed": true
+    },
+    {
+      "name": "light settings consistent current nav",
+      "passed": true
+    },
+    {
+      "name": "light settings synchronized theme",
+      "passed": true
+    },
+    {
+      "name": "light builder consistent current nav",
+      "passed": true
+    },
+    {
+      "name": "light builder synchronized theme",
+      "passed": true
+    },
+    {
+      "name": "dark dashboard consistent current nav",
+      "passed": true
+    },
+    {
+      "name": "dark dashboard synchronized theme",
+      "passed": true
+    },
+    {
+      "name": "dark forms consistent current nav",
+      "passed": true
+    },
+    {
+      "name": "dark forms synchronized theme",
+      "passed": true
+    },
+    {
+      "name": "dark settings consistent current nav",
+      "passed": true
+    },
+    {
+      "name": "dark settings synchronized theme",
+      "passed": true
+    },
+    {
+      "name": "dark builder consistent current nav",
+      "passed": true
+    },
+    {
+      "name": "dark builder synchronized theme",
+      "passed": true
+    },
+    {
+      "name": "all route sizes reflow",
+      "passed": true
+    },
+    {
+      "name": "failed write applies session theme with visible warning",
+      "passed": true
+    },
+    {
+      "name": "retry saves current session choice without changing theme",
+      "passed": true
+    },
+    {
+      "name": "saved preference survives reload",
+      "passed": true
+    },
+    {
+      "name": "System responds to media changes",
+      "passed": true
+    },
+    {
+      "name": "explicit preference overrides system",
+      "passed": true
+    },
+    {
+      "name": "respondent has no administrator header",
+      "passed": true
+    },
+    {
+      "name": "runner choice uses same preference",
+      "passed": true
+    },
+    {
+      "name": "owner returns with respondent-selected theme",
+      "passed": true
+    },
+    {
+      "name": "actual submission persisted",
+      "passed": true
+    },
+    {
+      "name": "corrupt settings never overwritten",
+      "passed": true
+    },
+    {
+      "name": "cancel reset preserves all forms and records",
+      "passed": true
+    },
+    {
+      "name": "confirmed reset returns preference to unsaved System",
+      "passed": true
+    },
+    {
+      "name": "blocked settings reports read failure and availability honestly",
+      "passed": true
+    },
+    {
+      "name": "no unexpected page errors",
+      "passed": true
+    }
+  ],
+  "geometry": [
+    {
+      "route": "dashboard",
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false
+    },
+    {
+      "route": "dashboard",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false
+    },
+    {
+      "route": "forms",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false
+    },
+    {
+      "route": "settings",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false
+    },
+    {
+      "route": "builder",
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "engine": "Chromium",
+  "scope": "Actual isolated local workflows; system/explicit themes, persistent preference failures, native guards, runner record. No owner data, physical devices or screen-reader certification."
+}
