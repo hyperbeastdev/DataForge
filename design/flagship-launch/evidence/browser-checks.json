@@ -1,223 +1,760 @@
 {
+  "browser": "157.0.8103.51",
   "checks": [
     {
-      "name": "light 320 layout/images/reduced motion",
+      "name": "light 320 scene 0",
       "passed": true
     },
     {
-      "name": "light 390 layout/images/reduced motion",
+      "name": "light 320 scene 1",
       "passed": true
     },
     {
-      "name": "light 430 layout/images/reduced motion",
+      "name": "light 320 scene 2",
       "passed": true
     },
     {
-      "name": "light 844 layout/images/reduced motion",
+      "name": "light 320 scene 3",
       "passed": true
     },
     {
-      "name": "light 768 layout/images/reduced motion",
+      "name": "light 320 scene 4",
       "passed": true
     },
     {
-      "name": "light 1024 layout/images/reduced motion",
+      "name": "light 320 scene 5",
       "passed": true
     },
     {
-      "name": "light 1280 layout/images/reduced motion",
+      "name": "light 320 completed record values",
       "passed": true
     },
     {
-      "name": "light 1440 layout/images/reduced motion",
+      "name": "light 390 scene 0",
       "passed": true
     },
     {
-      "name": "light 1920 layout/images/reduced motion",
+      "name": "light 390 scene 1",
       "passed": true
     },
     {
-      "name": "light skip link receives keyboard focus",
+      "name": "light 390 scene 2",
       "passed": true
     },
     {
-      "name": "light skip target receives focus",
+      "name": "light 390 scene 3",
       "passed": true
     },
     {
-      "name": "light build anchor",
+      "name": "light 390 scene 4",
       "passed": true
     },
     {
-      "name": "light fill anchor",
+      "name": "light 390 scene 5",
       "passed": true
     },
     {
-      "name": "light review anchor",
+      "name": "light 390 completed record values",
       "passed": true
     },
     {
-      "name": "light 200% text reflow",
+      "name": "light 430 scene 0",
       "passed": true
     },
     {
-      "name": "light forced colors focus visible",
+      "name": "light 430 scene 1",
       "passed": true
     },
     {
-      "name": "dark 320 layout/images/reduced motion",
+      "name": "light 430 scene 2",
       "passed": true
     },
     {
-      "name": "dark 390 layout/images/reduced motion",
+      "name": "light 430 scene 3",
       "passed": true
     },
     {
-      "name": "dark 430 layout/images/reduced motion",
+      "name": "light 430 scene 4",
       "passed": true
     },
     {
-      "name": "dark 844 layout/images/reduced motion",
+      "name": "light 430 scene 5",
       "passed": true
     },
     {
-      "name": "dark 768 layout/images/reduced motion",
+      "name": "light 430 completed record values",
       "passed": true
     },
     {
-      "name": "dark 1024 layout/images/reduced motion",
+      "name": "light 768 scene 0",
       "passed": true
     },
     {
-      "name": "dark 1280 layout/images/reduced motion",
+      "name": "light 768 scene 1",
       "passed": true
     },
     {
-      "name": "dark 1440 layout/images/reduced motion",
+      "name": "light 768 scene 2",
       "passed": true
     },
     {
-      "name": "dark 1920 layout/images/reduced motion",
+      "name": "light 768 scene 3",
       "passed": true
     },
     {
-      "name": "dark skip link receives keyboard focus",
+      "name": "light 768 scene 4",
       "passed": true
     },
     {
-      "name": "dark skip target receives focus",
+      "name": "light 768 scene 5",
       "passed": true
     },
     {
-      "name": "dark build anchor",
+      "name": "light 768 completed record values",
       "passed": true
     },
     {
-      "name": "dark fill anchor",
+      "name": "light 844 scene 0",
       "passed": true
     },
     {
-      "name": "dark review anchor",
+      "name": "light 844 scene 1",
       "passed": true
     },
     {
-      "name": "dark 200% text reflow",
+      "name": "light 844 scene 2",
       "passed": true
     },
     {
-      "name": "dark forced colors focus visible",
+      "name": "light 844 scene 3",
       "passed": true
     },
     {
-      "name": "anchor exists: #main",
+      "name": "light 844 scene 4",
       "passed": true
     },
     {
-      "name": "anchor exists: #top",
+      "name": "light 844 scene 5",
       "passed": true
     },
     {
-      "name": "anchor exists: #walkthrough",
+      "name": "light 844 completed record values",
       "passed": true
     },
     {
-      "name": "local link resolves: app.html",
+      "name": "light 1024 scene 0",
       "passed": true
     },
     {
-      "name": "anchor exists: #build",
+      "name": "light 1024 scene 1",
       "passed": true
     },
     {
-      "name": "anchor exists: #fill",
+      "name": "light 1024 scene 2",
       "passed": true
     },
     {
-      "name": "anchor exists: #review",
+      "name": "light 1024 scene 3",
       "passed": true
     },
     {
-      "name": "local link resolves: media/launch/builder.jpg",
+      "name": "light 1024 scene 4",
       "passed": true
     },
     {
-      "name": "local link resolves: media/launch/respondent.jpg",
+      "name": "light 1024 scene 5",
       "passed": true
     },
     {
-      "name": "local link resolves: media/launch/record.jpg",
+      "name": "light 1024 completed record values",
       "passed": true
     },
     {
-      "name": "landing leaves storage untouched",
+      "name": "light 1280 scene 0",
       "passed": true
     },
     {
-      "name": "CTA reaches actual dashboard",
+      "name": "light 1280 scene 1",
       "passed": true
     },
     {
-      "name": "no console/page errors",
+      "name": "light 1280 scene 2",
       "passed": true
     },
     {
-      "name": "no failed resources",
+      "name": "light 1280 scene 3",
       "passed": true
     },
     {
-      "name": "light no-JS content remains",
+      "name": "light 1280 scene 4",
       "passed": true
     },
     {
-      "name": "light no-JS native navigation",
+      "name": "light 1280 scene 5",
       "passed": true
     },
     {
-      "name": "light no-JS app link resolves",
+      "name": "light 1280 completed record values",
       "passed": true
     },
     {
-      "name": "dark no-JS content remains",
+      "name": "light 1440 scene 0",
       "passed": true
     },
     {
-      "name": "dark no-JS native navigation",
+      "name": "light 1440 scene 1",
       "passed": true
     },
     {
-      "name": "dark no-JS app link resolves",
+      "name": "light 1440 scene 2",
       "passed": true
     },
     {
-      "name": "opening has bounded typography motion",
+      "name": "light 1440 scene 3",
       "passed": true
     },
     {
-      "name": "active chapter feedback",
+      "name": "light 1440 scene 4",
       "passed": true
     },
     {
-      "name": "motion stops when reduced preference changes",
+      "name": "light 1440 scene 5",
+      "passed": true
+    },
+    {
+      "name": "light 1440 completed record values",
+      "passed": true
+    },
+    {
+      "name": "light 1920 scene 0",
+      "passed": true
+    },
+    {
+      "name": "light 1920 scene 1",
+      "passed": true
+    },
+    {
+      "name": "light 1920 scene 2",
+      "passed": true
+    },
+    {
+      "name": "light 1920 scene 3",
+      "passed": true
+    },
+    {
+      "name": "light 1920 scene 4",
+      "passed": true
+    },
+    {
+      "name": "light 1920 scene 5",
+      "passed": true
+    },
+    {
+      "name": "light 1920 completed record values",
+      "passed": true
+    },
+    {
+      "name": "light scroll types and reverses 0.39",
+      "passed": true
+    },
+    {
+      "name": "light scroll types and reverses 0.44",
+      "passed": true
+    },
+    {
+      "name": "light scroll types and reverses 0.1",
+      "passed": true
+    },
+    {
+      "name": "light scroll types and reverses 0.44",
+      "passed": true
+    },
+    {
+      "name": "light scroll opens options",
+      "passed": true
+    },
+    {
+      "name": "light scroll selects session",
+      "passed": true
+    },
+    {
+      "name": "light demonstration receipt",
+      "passed": true
+    },
+    {
+      "name": "light scroll reaches record",
+      "passed": true
+    },
+    {
+      "name": "light demo never writes storage",
+      "passed": true
+    },
+    {
+      "name": "light skip focus",
+      "passed": true
+    },
+    {
+      "name": "light main focus",
+      "passed": true
+    },
+    {
+      "name": "light keyboard scene and focus retention",
+      "passed": true
+    },
+    {
+      "name": "light reduced motion complete value",
+      "passed": true
+    },
+    {
+      "name": "light reduced motion static transforms",
+      "passed": true
+    },
+    {
+      "name": "light reduced motion no active animations",
+      "passed": true
+    },
+    {
+      "name": "light enlarged text scene 0",
+      "passed": true
+    },
+    {
+      "name": "light enlarged text scene 1",
+      "passed": true
+    },
+    {
+      "name": "light enlarged text scene 2",
+      "passed": true
+    },
+    {
+      "name": "light enlarged text scene 3",
+      "passed": true
+    },
+    {
+      "name": "light enlarged text scene 4",
+      "passed": true
+    },
+    {
+      "name": "light enlarged text scene 5",
+      "passed": true
+    },
+    {
+      "name": "light forced colors focus",
+      "passed": true
+    },
+    {
+      "name": "dark 320 scene 0",
+      "passed": true
+    },
+    {
+      "name": "dark 320 scene 1",
+      "passed": true
+    },
+    {
+      "name": "dark 320 scene 2",
+      "passed": true
+    },
+    {
+      "name": "dark 320 scene 3",
+      "passed": true
+    },
+    {
+      "name": "dark 320 scene 4",
+      "passed": true
+    },
+    {
+      "name": "dark 320 scene 5",
+      "passed": true
+    },
+    {
+      "name": "dark 320 completed record values",
+      "passed": true
+    },
+    {
+      "name": "dark 390 scene 0",
+      "passed": true
+    },
+    {
+      "name": "dark 390 scene 1",
+      "passed": true
+    },
+    {
+      "name": "dark 390 scene 2",
+      "passed": true
+    },
+    {
+      "name": "dark 390 scene 3",
+      "passed": true
+    },
+    {
+      "name": "dark 390 scene 4",
+      "passed": true
+    },
+    {
+      "name": "dark 390 scene 5",
+      "passed": true
+    },
+    {
+      "name": "dark 390 completed record values",
+      "passed": true
+    },
+    {
+      "name": "dark 430 scene 0",
+      "passed": true
+    },
+    {
+      "name": "dark 430 scene 1",
+      "passed": true
+    },
+    {
+      "name": "dark 430 scene 2",
+      "passed": true
+    },
+    {
+      "name": "dark 430 scene 3",
+      "passed": true
+    },
+    {
+      "name": "dark 430 scene 4",
+      "passed": true
+    },
+    {
+      "name": "dark 430 scene 5",
+      "passed": true
+    },
+    {
+      "name": "dark 430 completed record values",
+      "passed": true
+    },
+    {
+      "name": "dark 768 scene 0",
+      "passed": true
+    },
+    {
+      "name": "dark 768 scene 1",
+      "passed": true
+    },
+    {
+      "name": "dark 768 scene 2",
+      "passed": true
+    },
+    {
+      "name": "dark 768 scene 3",
+      "passed": true
+    },
+    {
+      "name": "dark 768 scene 4",
+      "passed": true
+    },
+    {
+      "name": "dark 768 scene 5",
+      "passed": true
+    },
+    {
+      "name": "dark 768 completed record values",
+      "passed": true
+    },
+    {
+      "name": "dark 844 scene 0",
+      "passed": true
+    },
+    {
+      "name": "dark 844 scene 1",
+      "passed": true
+    },
+    {
+      "name": "dark 844 scene 2",
+      "passed": true
+    },
+    {
+      "name": "dark 844 scene 3",
+      "passed": true
+    },
+    {
+      "name": "dark 844 scene 4",
+      "passed": true
+    },
+    {
+      "name": "dark 844 scene 5",
+      "passed": true
+    },
+    {
+      "name": "dark 844 completed record values",
+      "passed": true
+    },
+    {
+      "name": "dark 1024 scene 0",
+      "passed": true
+    },
+    {
+      "name": "dark 1024 scene 1",
+      "passed": true
+    },
+    {
+      "name": "dark 1024 scene 2",
+      "passed": true
+    },
+    {
+      "name": "dark 1024 scene 3",
+      "passed": true
+    },
+    {
+      "name": "dark 1024 scene 4",
+      "passed": true
+    },
+    {
+      "name": "dark 1024 scene 5",
+      "passed": true
+    },
+    {
+      "name": "dark 1024 completed record values",
+      "passed": true
+    },
+    {
+      "name": "dark 1280 scene 0",
+      "passed": true
+    },
+    {
+      "name": "dark 1280 scene 1",
+      "passed": true
+    },
+    {
+      "name": "dark 1280 scene 2",
+      "passed": true
+    },
+    {
+      "name": "dark 1280 scene 3",
+      "passed": true
+    },
+    {
+      "name": "dark 1280 scene 4",
+      "passed": true
+    },
+    {
+      "name": "dark 1280 scene 5",
+      "passed": true
+    },
+    {
+      "name": "dark 1280 completed record values",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 scene 0",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 scene 1",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 scene 2",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 scene 3",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 scene 4",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 scene 5",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 completed record values",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 scene 0",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 scene 1",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 scene 2",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 scene 3",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 scene 4",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 scene 5",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 completed record values",
+      "passed": true
+    },
+    {
+      "name": "dark scroll types and reverses 0.39",
+      "passed": true
+    },
+    {
+      "name": "dark scroll types and reverses 0.44",
+      "passed": true
+    },
+    {
+      "name": "dark scroll types and reverses 0.1",
+      "passed": true
+    },
+    {
+      "name": "dark scroll types and reverses 0.44",
+      "passed": true
+    },
+    {
+      "name": "dark scroll opens options",
+      "passed": true
+    },
+    {
+      "name": "dark scroll selects session",
+      "passed": true
+    },
+    {
+      "name": "dark demonstration receipt",
+      "passed": true
+    },
+    {
+      "name": "dark scroll reaches record",
+      "passed": true
+    },
+    {
+      "name": "dark demo never writes storage",
+      "passed": true
+    },
+    {
+      "name": "dark skip focus",
+      "passed": true
+    },
+    {
+      "name": "dark main focus",
+      "passed": true
+    },
+    {
+      "name": "dark keyboard scene and focus retention",
+      "passed": true
+    },
+    {
+      "name": "dark reduced motion complete value",
+      "passed": true
+    },
+    {
+      "name": "dark reduced motion static transforms",
+      "passed": true
+    },
+    {
+      "name": "dark reduced motion no active animations",
+      "passed": true
+    },
+    {
+      "name": "dark enlarged text scene 0",
+      "passed": true
+    },
+    {
+      "name": "dark enlarged text scene 1",
+      "passed": true
+    },
+    {
+      "name": "dark enlarged text scene 2",
+      "passed": true
+    },
+    {
+      "name": "dark enlarged text scene 3",
+      "passed": true
+    },
+    {
+      "name": "dark enlarged text scene 4",
+      "passed": true
+    },
+    {
+      "name": "dark enlarged text scene 5",
+      "passed": true
+    },
+    {
+      "name": "dark forced colors focus",
+      "passed": true
+    },
+    {
+      "name": "anchor #main",
+      "passed": true
+    },
+    {
+      "name": "anchor #top",
+      "passed": true
+    },
+    {
+      "name": "anchor #walkthrough",
+      "passed": true
+    },
+    {
+      "name": "local link app.html",
+      "passed": true
+    },
+    {
+      "name": "local link media/launch/builder.jpg",
+      "passed": true
+    },
+    {
+      "name": "local link media/launch/respondent.jpg",
+      "passed": true
+    },
+    {
+      "name": "local link media/launch/record.jpg",
+      "passed": true
+    },
+    {
+      "name": "CTA opens actual app",
+      "passed": true
+    },
+    {
+      "name": "no console or request errors",
+      "passed": true
+    },
+    {
+      "name": "light no-JS transcript visible",
+      "passed": true
+    },
+    {
+      "name": "light no-JS dead controls hidden",
+      "passed": true
+    },
+    {
+      "name": "light no-JS no overlap",
+      "passed": true
+    },
+    {
+      "name": "light no-JS no overflow",
+      "passed": true
+    },
+    {
+      "name": "light no-JS anchor",
+      "passed": true
+    },
+    {
+      "name": "dark no-JS transcript visible",
+      "passed": true
+    },
+    {
+      "name": "dark no-JS dead controls hidden",
+      "passed": true
+    },
+    {
+      "name": "dark no-JS no overlap",
+      "passed": true
+    },
+    {
+      "name": "dark no-JS no overflow",
+      "passed": true
+    },
+    {
+      "name": "dark no-JS anchor",
       "passed": true
     }
   ],
@@ -225,148 +762,975 @@
     {
       "theme": "light",
       "width": 320,
-      "height": 740,
+      "height": 746,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": false,
+      "active": "0"
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 746,
+      "scene": 1,
+      "overflow": false,
+      "pinned": false,
+      "active": "1"
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 751,
+      "scene": 2,
+      "overflow": false,
+      "pinned": false,
+      "active": "2"
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 746,
+      "scene": 3,
+      "overflow": false,
+      "pinned": false,
+      "active": "3"
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 746,
+      "scene": 4,
+      "overflow": false,
+      "pinned": false,
+      "active": "4"
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 754,
+      "scene": 5,
+      "overflow": false,
+      "pinned": false,
+      "active": "5"
     },
     {
       "theme": "light",
       "width": 390,
-      "height": 844,
+      "height": 700,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "0"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 700,
+      "scene": 1,
+      "overflow": false,
+      "pinned": true,
+      "active": "1"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 700,
+      "scene": 2,
+      "overflow": false,
+      "pinned": true,
+      "active": "2"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 700,
+      "scene": 3,
+      "overflow": false,
+      "pinned": true,
+      "active": "3"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 700,
+      "scene": 4,
+      "overflow": false,
+      "pinned": true,
+      "active": "4"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 700,
+      "scene": 5,
+      "overflow": false,
+      "pinned": true,
+      "active": "5"
     },
     {
       "theme": "light",
       "width": 430,
-      "height": 932,
+      "height": 700,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "0"
     },
     {
       "theme": "light",
-      "width": 844,
-      "height": 390,
+      "width": 430,
+      "height": 700,
+      "scene": 1,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "1"
+    },
+    {
+      "theme": "light",
+      "width": 430,
+      "height": 700,
+      "scene": 2,
+      "overflow": false,
+      "pinned": true,
+      "active": "2"
+    },
+    {
+      "theme": "light",
+      "width": 430,
+      "height": 700,
+      "scene": 3,
+      "overflow": false,
+      "pinned": true,
+      "active": "3"
+    },
+    {
+      "theme": "light",
+      "width": 430,
+      "height": 700,
+      "scene": 4,
+      "overflow": false,
+      "pinned": true,
+      "active": "4"
+    },
+    {
+      "theme": "light",
+      "width": 430,
+      "height": 700,
+      "scene": 5,
+      "overflow": false,
+      "pinned": true,
+      "active": "5"
     },
     {
       "theme": "light",
       "width": 768,
-      "height": 1024,
+      "height": 745,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "0"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 745,
+      "scene": 1,
+      "overflow": false,
+      "pinned": true,
+      "active": "1"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 745,
+      "scene": 2,
+      "overflow": false,
+      "pinned": true,
+      "active": "2"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 745,
+      "scene": 3,
+      "overflow": false,
+      "pinned": true,
+      "active": "3"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 745,
+      "scene": 4,
+      "overflow": false,
+      "pinned": true,
+      "active": "4"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 745,
+      "scene": 5,
+      "overflow": false,
+      "pinned": true,
+      "active": "5"
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 745,
+      "scene": 0,
+      "overflow": false,
+      "pinned": false,
+      "active": "0"
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 745,
+      "scene": 1,
+      "overflow": false,
+      "pinned": false,
+      "active": "1"
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 745,
+      "scene": 2,
+      "overflow": false,
+      "pinned": false,
+      "active": "2"
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 745,
+      "scene": 3,
+      "overflow": false,
+      "pinned": false,
+      "active": "3"
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 745,
+      "scene": 4,
+      "overflow": false,
+      "pinned": false,
+      "active": "4"
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 745,
+      "scene": 5,
+      "overflow": false,
+      "pinned": false,
+      "active": "5"
     },
     {
       "theme": "light",
       "width": 1024,
-      "height": 768,
+      "height": 745,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": false,
+      "active": "0"
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 745,
+      "scene": 1,
+      "overflow": false,
+      "pinned": false,
+      "active": "1"
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 745,
+      "scene": 2,
+      "overflow": false,
+      "pinned": false,
+      "active": "2"
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 745,
+      "scene": 3,
+      "overflow": false,
+      "pinned": false,
+      "active": "3"
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 745,
+      "scene": 4,
+      "overflow": false,
+      "pinned": false,
+      "active": "4"
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 745,
+      "scene": 5,
+      "overflow": false,
+      "pinned": false,
+      "active": "5"
     },
     {
       "theme": "light",
       "width": 1280,
-      "height": 800,
+      "height": 765,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "0"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 765,
+      "scene": 1,
+      "overflow": false,
+      "pinned": true,
+      "active": "1"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 765,
+      "scene": 2,
+      "overflow": false,
+      "pinned": true,
+      "active": "2"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 765,
+      "scene": 3,
+      "overflow": false,
+      "pinned": true,
+      "active": "3"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 765,
+      "scene": 4,
+      "overflow": false,
+      "pinned": true,
+      "active": "4"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 765,
+      "scene": 5,
+      "overflow": false,
+      "pinned": true,
+      "active": "5"
     },
     {
       "theme": "light",
       "width": 1440,
-      "height": 1000,
+      "height": 769,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "0"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 769,
+      "scene": 1,
+      "overflow": false,
+      "pinned": true,
+      "active": "1"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 769,
+      "scene": 2,
+      "overflow": false,
+      "pinned": true,
+      "active": "2"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 769,
+      "scene": 3,
+      "overflow": false,
+      "pinned": true,
+      "active": "3"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 769,
+      "scene": 4,
+      "overflow": false,
+      "pinned": true,
+      "active": "4"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 769,
+      "scene": 5,
+      "overflow": false,
+      "pinned": true,
+      "active": "5"
     },
     {
       "theme": "light",
       "width": 1920,
-      "height": 1080,
+      "height": 770,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "0"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 770,
+      "scene": 1,
+      "overflow": false,
+      "pinned": true,
+      "active": "1"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 770,
+      "scene": 2,
+      "overflow": false,
+      "pinned": true,
+      "active": "2"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 770,
+      "scene": 3,
+      "overflow": false,
+      "pinned": true,
+      "active": "3"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 770,
+      "scene": 4,
+      "overflow": false,
+      "pinned": true,
+      "active": "4"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 770,
+      "scene": 5,
+      "overflow": false,
+      "pinned": true,
+      "active": "5"
     },
     {
       "theme": "dark",
       "width": 320,
-      "height": 740,
+      "height": 746,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": false,
+      "active": "0"
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 746,
+      "scene": 1,
+      "overflow": false,
+      "pinned": false,
+      "active": "1"
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 751,
+      "scene": 2,
+      "overflow": false,
+      "pinned": false,
+      "active": "2"
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 746,
+      "scene": 3,
+      "overflow": false,
+      "pinned": false,
+      "active": "3"
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 746,
+      "scene": 4,
+      "overflow": false,
+      "pinned": false,
+      "active": "4"
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 754,
+      "scene": 5,
+      "overflow": false,
+      "pinned": false,
+      "active": "5"
     },
     {
       "theme": "dark",
       "width": 390,
-      "height": 844,
+      "height": 700,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "0"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 700,
+      "scene": 1,
+      "overflow": false,
+      "pinned": true,
+      "active": "1"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 700,
+      "scene": 2,
+      "overflow": false,
+      "pinned": true,
+      "active": "2"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 700,
+      "scene": 3,
+      "overflow": false,
+      "pinned": true,
+      "active": "3"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 700,
+      "scene": 4,
+      "overflow": false,
+      "pinned": true,
+      "active": "4"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 700,
+      "scene": 5,
+      "overflow": false,
+      "pinned": true,
+      "active": "5"
     },
     {
       "theme": "dark",
       "width": 430,
-      "height": 932,
+      "height": 700,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "0"
     },
     {
       "theme": "dark",
-      "width": 844,
-      "height": 390,
+      "width": 430,
+      "height": 700,
+      "scene": 1,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "1"
+    },
+    {
+      "theme": "dark",
+      "width": 430,
+      "height": 700,
+      "scene": 2,
+      "overflow": false,
+      "pinned": true,
+      "active": "2"
+    },
+    {
+      "theme": "dark",
+      "width": 430,
+      "height": 700,
+      "scene": 3,
+      "overflow": false,
+      "pinned": true,
+      "active": "3"
+    },
+    {
+      "theme": "dark",
+      "width": 430,
+      "height": 700,
+      "scene": 4,
+      "overflow": false,
+      "pinned": true,
+      "active": "4"
+    },
+    {
+      "theme": "dark",
+      "width": 430,
+      "height": 700,
+      "scene": 5,
+      "overflow": false,
+      "pinned": true,
+      "active": "5"
     },
     {
       "theme": "dark",
       "width": 768,
-      "height": 1024,
+      "height": 745,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "0"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 745,
+      "scene": 1,
+      "overflow": false,
+      "pinned": true,
+      "active": "1"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 745,
+      "scene": 2,
+      "overflow": false,
+      "pinned": true,
+      "active": "2"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 745,
+      "scene": 3,
+      "overflow": false,
+      "pinned": true,
+      "active": "3"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 745,
+      "scene": 4,
+      "overflow": false,
+      "pinned": true,
+      "active": "4"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 745,
+      "scene": 5,
+      "overflow": false,
+      "pinned": true,
+      "active": "5"
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 745,
+      "scene": 0,
+      "overflow": false,
+      "pinned": false,
+      "active": "0"
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 745,
+      "scene": 1,
+      "overflow": false,
+      "pinned": false,
+      "active": "1"
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 745,
+      "scene": 2,
+      "overflow": false,
+      "pinned": false,
+      "active": "2"
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 745,
+      "scene": 3,
+      "overflow": false,
+      "pinned": false,
+      "active": "3"
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 745,
+      "scene": 4,
+      "overflow": false,
+      "pinned": false,
+      "active": "4"
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 745,
+      "scene": 5,
+      "overflow": false,
+      "pinned": false,
+      "active": "5"
     },
     {
       "theme": "dark",
       "width": 1024,
-      "height": 768,
+      "height": 745,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": false,
+      "active": "0"
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 745,
+      "scene": 1,
+      "overflow": false,
+      "pinned": false,
+      "active": "1"
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 745,
+      "scene": 2,
+      "overflow": false,
+      "pinned": false,
+      "active": "2"
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 745,
+      "scene": 3,
+      "overflow": false,
+      "pinned": false,
+      "active": "3"
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 745,
+      "scene": 4,
+      "overflow": false,
+      "pinned": false,
+      "active": "4"
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 745,
+      "scene": 5,
+      "overflow": false,
+      "pinned": false,
+      "active": "5"
     },
     {
       "theme": "dark",
       "width": 1280,
-      "height": 800,
+      "height": 765,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "0"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 765,
+      "scene": 1,
+      "overflow": false,
+      "pinned": true,
+      "active": "1"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 765,
+      "scene": 2,
+      "overflow": false,
+      "pinned": true,
+      "active": "2"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 765,
+      "scene": 3,
+      "overflow": false,
+      "pinned": true,
+      "active": "3"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 765,
+      "scene": 4,
+      "overflow": false,
+      "pinned": true,
+      "active": "4"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 765,
+      "scene": 5,
+      "overflow": false,
+      "pinned": true,
+      "active": "5"
     },
     {
       "theme": "dark",
       "width": 1440,
-      "height": 1000,
+      "height": 769,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "0"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 769,
+      "scene": 1,
+      "overflow": false,
+      "pinned": true,
+      "active": "1"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 769,
+      "scene": 2,
+      "overflow": false,
+      "pinned": true,
+      "active": "2"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 769,
+      "scene": 3,
+      "overflow": false,
+      "pinned": true,
+      "active": "3"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 769,
+      "scene": 4,
+      "overflow": false,
+      "pinned": true,
+      "active": "4"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 769,
+      "scene": 5,
+      "overflow": false,
+      "pinned": true,
+      "active": "5"
     },
     {
       "theme": "dark",
       "width": 1920,
-      "height": 1080,
+      "height": 770,
+      "scene": 0,
       "overflow": false,
-      "images": true,
-      "animations": 0
+      "pinned": true,
+      "active": "0"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 770,
+      "scene": 1,
+      "overflow": false,
+      "pinned": true,
+      "active": "1"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 770,
+      "scene": 2,
+      "overflow": false,
+      "pinned": true,
+      "active": "2"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 770,
+      "scene": 3,
+      "overflow": false,
+      "pinned": true,
+      "active": "3"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 770,
+      "scene": 4,
+      "overflow": false,
+      "pinned": true,
+      "active": "4"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 770,
+      "scene": 5,
+      "overflow": false,
+      "pinned": true,
+      "active": "5"
     }
   ],
-  "errors": [],
-  "failedRequests": []
+  "errors": []
 }

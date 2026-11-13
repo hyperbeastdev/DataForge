@@ -1,66 +1,52 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
+import { SCENES, clamp, storyFrame } from '../main/js/landing-story.js';
 
-const source = readFileSync(new URL('../main/js/landing.js', import.meta.url), 'utf8');
-function fixture({ reduce = false, observer = true } = {}) {
-  let notify, change;
-  const animations = [];
-  const chapters = ['build', 'fill', 'review'].map(id => ({ id, querySelector: () => ({
-    animate: (frames, options) => {
-      const animation = { frames, options, cancelled: false, cancel() { this.cancelled = true; } };
-      animations.push(animation);
-      return animation;
-    }
-  }) }));
-  const links = chapters.map(({ id }) => ({ hash: '#' + id, attributes: {},
-    setAttribute(name, value) { this.attributes[name] = value; },
-    removeAttribute(name) { delete this.attributes[name]; }
-  }));
-  const media = { matches: reduce, addEventListener: (_, fn) => { change = fn; } };
-  const context = { document: { documentElement: { dataset: {} },
-    querySelectorAll: selector => selector === '[data-chapter]' ? chapters : links },
-  matchMedia: () => media, window: {} };
-  if (observer) {
-    context.IntersectionObserver = class {
-      constructor(fn) { notify = fn; }
-      observe() {}
-    };
-    context.window.IntersectionObserver = context.IntersectionObserver;
-  }
-  vm.runInNewContext(source, context);
-  return { chapters, links, animations, media,
-    enter(index, old) {
-      notify([...(old === undefined ? [] : [{ target: chapters[old], isIntersecting: false }]),
-        { target: chapters[index], isIntersecting: true }]);
-    }, reduce() { media.matches = true; change({ matches: true }); } };
-}
-
-test('chapter navigation tracks the visible stage without replaying motion on revisit', () => {
-  const f = fixture();
-  f.enter(0); f.enter(1, 0);
-  assert.equal(f.links[0].attributes['aria-current'], undefined);
-  assert.equal(f.links[1].attributes['aria-current'], 'location');
-  assert.equal(f.animations.length, 2);
-  assert.equal(f.animations[0].cancelled, true);
-  f.enter(0, 1);
-  assert.equal(f.animations.length, 2);
-  assert.equal(f.links[0].attributes['aria-current'], 'location');
+test('scroll frame clamps out-of-range or invalid positions', () => {
+  for (const input of [-2, NaN, Infinity, undefined]) assert.equal(clamp(input), 0);
+  assert.equal(storyFrame(2).scene, 5);
+  assert.equal(storyFrame(-1).scene, 0);
 });
 
-test('reduced motion retains chapter feedback and cancels motion when preference changes', () => {
-  const reduced = fixture({ reduce: true }); reduced.enter(2);
-  assert.equal(reduced.links[2].attributes['aria-current'], 'location');
-  assert.equal(reduced.animations.length, 0);
-  const f = fixture(); f.enter(0); f.reduce(); f.enter(1, 0);
-  assert.equal(f.animations[0].cancelled, true);
-  assert.equal(f.animations.length, 1);
-  assert.equal(f.links[1].attributes['aria-current'], 'location');
+test('the form assembles before a respondent enters answers', () => {
+  assert.deepEqual(storyFrame(0).fields, [0, 0, 0]);
+  assert.deepEqual(storyFrame(.30).fields, [1, 1, 1]);
+  assert.equal(storyFrame(.30).name, '');
+  assert.equal(storyFrame(.30).editing, true);
+  assert.equal(storyFrame(.38).name, 'Sam ');
+  assert.equal(storyFrame(.44).name, 'Sam Lee');
+  assert.equal(storyFrame(.44).editing, false);
 });
 
-test('missing IntersectionObserver leaves native chapter destinations intact', () => {
-  const f = fixture({ observer: false });
-  assert.deepEqual(f.links.map(link => link.hash), ['#build', '#fill', '#review']);
-  assert.equal(f.animations.length, 0);
+test('choice, notes and submission remain ordered on the scroll timeline', () => {
+  assert.equal(storyFrame(.50).menu, true);
+  assert.equal(storyFrame(.50).session, '');
+  assert.equal(storyFrame(.57).session, 'Afternoon');
+  assert.equal(storyFrame(.57).selected, true);
+  assert.equal(storyFrame(.61).menu, false);
+  assert.equal(storyFrame(.69).notes, 'Step-free route if available.');
+  assert.equal(storyFrame(.69).receipt, 0);
+  assert.ok(storyFrame(.725).press > .9);
+  assert.equal(storyFrame(.81).receipt, 1);
+  assert.equal(storyFrame(.81).record, false);
+  assert.equal(storyFrame(1).record, true);
+  assert.equal(storyFrame(1).receipt, 0);
+});
+
+test('scrolling backwards deterministically restores earlier state without discarding final values', () => {
+  const expected = storyFrame(.65);
+  storyFrame(1); storyFrame(.1);
+  assert.deepEqual(storyFrame(.65), expected);
+  const final = storyFrame(1);
+  assert.deepEqual([final.name, final.session, final.notes], ['Sam Lee', 'Afternoon', 'Step-free route if available.']);
+  assert.equal(storyFrame(.1).name, '');
+  assert.equal(storyFrame(.1).record, false);
+});
+
+test('reduced motion and direct scene selection have complete representative states', () => {
+  for (let i = 0; i < SCENES.length; i++) assert.equal(storyFrame(SCENES[i].at, true).scene, i);
+  assert.equal(storyFrame(.36, true).name, 'Sam Lee');
+  assert.equal(storyFrame(.51, true).notes, 'Step-free route if available.');
+  assert.equal(storyFrame(.72, true).receipt, 1);
+  assert.equal(storyFrame(.90, true).recordReveal, 1);
 });
