@@ -1,18 +1,14 @@
-/**
- * DataForge Dashboard Module
- * 
- * Responsibilities:
- * - Pure calculation of dashboard metrics (Total Forms, Total Responses, Active Templates, Recent Responses)
- * - Rendering dashboard greeting, metric cards, and recent forms
- * - Rendering honest empty states when no data exists
- * - Managing the "Create New Form" dialog workflow with client-side validation
- * - Synchronizing with centralized state and storage
- */
+import { readWorkspace } from './workspace-data.js';
+import { readWorkspaceResponses, responseResults, formName } from './response-data.js';
+import { isExampleForm } from './example-data.js';
+import { responseActivity } from './insights-data.js';
+import { TEMPLATE_CATALOG } from './template-catalog.js';
+import { element, link, feedback, bars } from './release-ui.js';
+/** Local workspace overview and create-form dialog. */
 
-import * as storage from './storage.js';
 import * as state from './state.js';
-import { BUILTIN_TEMPLATES, createDefaultSchema } from './schema.js';
-import { showToast, navigateTo } from './app.js';
+import { createWorkspace } from './forms-workspace-data.js';
+import { showToast } from './app.js';
 
 /**
  * Escape HTML to prevent XSS in user-controlled form names and descriptions.
@@ -35,11 +31,10 @@ export function escapeHtml(str) {
  * 
  * @param {Array<Object>} forms - List of form schemas
  * @param {Record<string, Array<Object>>} recordsMap - All records mapped by formId
- * @param {number} templatesCount - Number of built-in templates
  * @param {Date} [now=new Date()] - Reference date for time comparisons
- * @returns {{ totalForms: number, totalResponses: number, activeTemplates: number, recentResponses: number }}
+ * @returns {{ totalForms: number, totalResponses: number, recentResponses: number }}
  */
-export function calculateDashboardMetrics(forms = [], recordsMap = {}, templatesCount = 0, now = new Date()) {
+export function calculateDashboardMetrics(forms = [], recordsMap = {}, now = new Date()) {
   const totalForms = Array.isArray(forms) ? forms.length : 0;
   
   let totalResponses = 0;
@@ -66,7 +61,6 @@ export function calculateDashboardMetrics(forms = [], recordsMap = {}, templates
   return {
     totalForms,
     totalResponses,
-    activeTemplates: templatesCount,
     recentResponses
   };
 }
@@ -104,152 +98,65 @@ export function formatRelativeDate(isoDateString, now = new Date()) {
   return `${day} ${month} ${year}`;
 }
 
-/**
- * Generate a dynamic greeting based on the current local hour.
- * @param {Date} [now=new Date()]
- * @returns {string}
- */
-export function getDynamicGreeting(now = new Date()) {
-  const hour = now.getHours();
-  if (hour < 12) return 'Good morning';
-  if (hour < 18) return 'Good afternoon';
-  return 'Good evening';
-}
+let activitySource = 'all';
 
-/* ==========================================================================
-   DOM RENDERING FUNCTIONS
-   ========================================================================== */
-
-/**
- * Update the dynamic greeting in the dashboard banner.
- */
-export function renderDashboardGreeting() {
-  const greetingEl = document.getElementById('dashboard-greeting');
-  if (greetingEl) {
-    const greeting = getDynamicGreeting();
-    greetingEl.textContent = `${greeting} — Turn Your Data Into Meaningful Insights`;
-  }
-}
-
-/**
- * Render the four metric cards with computed metrics.
- * @param {{ totalForms: number, totalResponses: number, activeTemplates: number, recentResponses: number }} metrics
- */
-export function renderDashboardMetrics(metrics) {
-  const formsEl = document.getElementById('metric-total-forms');
-  const responsesEl = document.getElementById('metric-total-responses');
-  const templatesEl = document.getElementById('metric-active-templates');
-  const recentEl = document.getElementById('metric-recent-responses');
-
-  if (formsEl) formsEl.textContent = metrics.totalForms.toLocaleString();
-  if (responsesEl) responsesEl.textContent = metrics.totalResponses.toLocaleString();
-  if (templatesEl) templatesEl.textContent = metrics.activeTemplates.toLocaleString();
-  if (recentEl) recentEl.textContent = metrics.recentResponses.toLocaleString();
-}
-
-/**
- * Render the recent forms list or its contextual empty state.
- * @param {Array<Object>} forms
- * @param {Record<string, Array<Object>>} recordsMap
- */
-export function renderRecentForms(forms = [], recordsMap = {}) {
-  const container = document.getElementById('dashboard-recent-forms');
-  const countBadge = document.getElementById('recent-forms-count');
-  const viewAllLink = document.getElementById('recent-forms-view-all');
-
-  if (!container) return;
-
-  const count = forms.length;
-  if (countBadge) {
-    countBadge.textContent = `${count} ${count === 1 ? 'form' : 'forms'}`;
-  }
-
-  // Toggle View All visibility
-  if (viewAllLink) {
-    viewAllLink.style.display = count > 0 ? 'inline-flex' : 'none';
-  }
-
-  // Empty state when no forms exist
-  if (count === 0) {
-    container.innerHTML = `
-      <div class="empty-state" style="padding: var(--space-8) var(--space-4);">
-        <div class="empty-state-icon" style="width: 44px; height: 44px; margin-bottom: var(--space-3);">
-          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        </div>
-        <h4 style="font-size: var(--text-sm); font-weight: var(--font-semibold); color: var(--color-text); margin-bottom: 4px;">No forms created yet</h4>
-        <p style="font-size: var(--text-xs); color: var(--color-text-secondary); margin-bottom: var(--space-4); max-width: 240px; line-height: var(--leading-normal);">Create your first form workspace or start from a prebuilt template.</p>
-        <button type="button" class="btn btn-primary btn-sm" data-action="create-form">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>Create Your First Form</span>
-        </button>
-      </div>
-    `;
-    return;
-  }
-
-  // Sort by updatedAt descending (newest activity first)
-  const sortedForms = forms.slice().sort((a, b) => {
-    const timeA = new Date(a.updatedAt || a.createdAt || 0).getTime();
-    const timeB = new Date(b.updatedAt || b.createdAt || 0).getTime();
-    return timeB - timeA;
-  });
-
-  // Display top 5 most recently updated forms
-  const recentForms = sortedForms.slice(0, 5);
-
-  let html = '<div class="recent-forms-list">';
-  recentForms.forEach(form => {
-    const formRecords = recordsMap[form.id] || [];
-    const recCount = formRecords.length;
-    const badgeClass = recCount > 0 ? 'badge-primary' : 'badge-neutral';
-    const relativeTime = formatRelativeDate(form.updatedAt || form.createdAt);
-    const safeName = escapeHtml(form.name);
-    const safeDesc = form.description ? escapeHtml(form.description) : 'No description provided';
-
-    html += `
-      <div class="recent-form-item" data-form-id="${form.id}">
-        <div class="recent-form-info">
-          <div class="recent-form-header">
-            <h4 class="recent-form-name" title="${safeName}">${safeName}</h4>
-            <span class="badge ${badgeClass}" style="font-size: 11px;">${recCount} ${recCount === 1 ? 'record' : 'records'}</span>
-          </div>
-          <p class="recent-form-desc" title="${safeDesc}">${safeDesc}</p>
-          <div class="recent-form-meta">
-            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>Updated ${relativeTime}</span>
-          </div>
-        </div>
-        <div class="recent-form-actions">
-          <button type="button" class="btn btn-sm btn-secondary btn-open-form" data-form-id="${form.id}" aria-label="Open ${safeName} workspace">
-            <span>Open</span>
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-          </button>
-        </div>
-      </div>
-    `;
-  });
-  html += '</div>';
-
-  container.innerHTML = html;
-}
-
-/**
- * Master dashboard refresh routine.
- * Called on page initialization and whenever application state updates.
- */
 export function refreshDashboard() {
-  const currentState = state.getState();
-  const forms = currentState.forms || [];
-  const recordsMap = storage.getAllRecordsMap();
-  const templatesCount = BUILTIN_TEMPLATES.length;
-
-  // 1. Calculate pure metrics
-  const metrics = calculateDashboardMetrics(forms, recordsMap, templatesCount);
-
-  // 2. Render UI components
-  renderDashboardGreeting();
-  renderDashboardMetrics(metrics);
-  renderRecentForms(forms, recordsMap);
+  const container = document.getElementById('dashboard-recent-forms');
+  if (!container) return;
+  const workspace = readWorkspace();
+  const collection = readWorkspaceResponses();
+  const result = responseResults(collection, { formId: null, query: '', sort: 'newest', page: 1, pageSize: 4 });
+  const examples = result.matches.filter(entry => entry.source === 'example').length;
+  document.getElementById('metric-total-forms').textContent = workspace.forms.length.toLocaleString();
+  document.getElementById('metric-example-responses').textContent = examples.toLocaleString();
+  document.getElementById('metric-local-responses').textContent = workspace.localRecordsStatus === 'ready'
+    ? (result.count - examples).toLocaleString() : 'Unavailable';
+  const issues = [...workspace.issues];
+  if (result.invalid || result.malformed) issues.push('Some invalid records were excluded. Open Responses to review their status.');
+  feedback(document.getElementById('dashboard-feedback'), issues);
+  const activityResult = responseResults(collection, { formId: null, query: '', sort: 'newest', page: 1, pageSize: 4, source: activitySource });
+  const activity = responseActivity(activityResult.matches);
+  const activityRegion = document.getElementById('dashboard-activity');
+  activityRegion.replaceChildren();
+  if (activity.values.length) {
+    const chart = bars('Submissions over time', activity.values);
+    chart.classList.add('release-activity');
+    activityRegion.append(element('p', activity.from + ' to ' + activity.to + ' · UTC · ' + (activitySource === 'local' ? 'added on this device' : activitySource === 'example' ? 'fictional examples' : 'includes fictional examples'), 'release-muted'), chart);
+  }
+  if (!activity.values.length) activityRegion.append(element('p', workspace.localRecordsStatus !== 'ready' && activitySource === 'local'
+    ? 'Local responses are unavailable. See the storage warning above.' : activityResult.count ? 'Submission dates are unavailable.' : 'No responses added on this device yet. Fill a form locally to see its activity here.', 'release-empty release-muted'));
+  const latest = document.getElementById('dashboard-latest');
+  latest.replaceChildren();
+  for (const entry of activityResult.rows) {
+    const item = element('li');
+    const open = link(formName(collection, entry.formId), '#responses?id=' + encodeURIComponent(entry.formId) + '&record=' + encodeURIComponent(entry.record.id), 'dashboard-response-link');
+    open.append(element('span', (entry.source === 'example' ? 'Example' : 'Added on this device') + ' · ' + (entry.source === 'example' ? entry.record.createdAt.slice(0, 10) : formatRelativeDate(entry.record.createdAt)), 'release-muted'));
+    item.append(open); latest.append(item);
+  }
+  if (!activityResult.rows.length) latest.append(element('li', workspace.localRecordsStatus !== 'ready' && activitySource === 'local' ? 'Local responses could not be read.' : 'Your next local submission will appear here.', 'release-empty release-muted'));
+  const forms = [...workspace.forms].sort((a, b) => Number(isExampleForm(a.id)) - Number(isExampleForm(b.id))
+    || (isExampleForm(a.id) ? 0 : (Date.parse(b.updatedAt) || 0) - (Date.parse(a.updatedAt) || 0))).slice(0, 5);
+  const list = element('ul', '', 'dashboard-form-list');
+  for (const form of forms) {
+    const item = element('li');
+    const example = isExampleForm(form.id);
+    const rows = collection.groups.get(form.id)?.entries ?? [];
+    const body = element('div');
+    body.append(link(form.name, '#' + (example ? 'insights' : 'builder') + '?id=' + encodeURIComponent(form.id), 'dashboard-form-name'),
+      element('p', (example ? 'Protected example' : 'Local form') + ' · ' + rows.length + ' responses · ' + (form.fields?.length ?? 0) + ' questions', 'release-muted'));
+    const actions = element('div', '', 'release-actions');
+    for (const [label, route] of [['Fill locally', 'fill'], ['Responses', 'responses'], ['Insights', 'insights']]) actions.append(link(label, '#' + route + '?id=' + encodeURIComponent(form.id), 'dash-link'));
+    item.append(body, actions); list.append(item);
+  }
+  container.replaceChildren(list);
+  const templates = document.getElementById('dashboard-templates');
+  templates.replaceChildren();
+  for (const template of TEMPLATE_CATALOG.slice(0, 3)) {
+    const item = element('div');
+    item.append(element('p', template.category, 'release-eyebrow'), link(template.name + ' →', '#templates', 'dashboard-form-name'),
+      element('p', template.fields.length + ' questions · editable copy', 'release-muted'));
+    templates.append(item);
+  }
 }
 
 /* ==========================================================================
@@ -262,6 +169,7 @@ function getModalElements() {
   return {
     createDialog: document.getElementById('create-form-dialog'),
     createFormEl: document.getElementById('create-form-element'),
+    feedback: document.getElementById('create-form-feedback'),
     nameInput: document.getElementById('new-form-name'),
     nameError: document.getElementById('new-form-name-error'),
     descInput: document.getElementById('new-form-description'),
@@ -274,14 +182,17 @@ function getModalElements() {
 /**
  * Open the Create New Form dialog.
  */
+let createReturnFocus=null;
 export function openCreateFormDialog() {
-  const { createDialog, nameInput, descInput, nameError, btnSubmit } = getModalElements();
+  const { createDialog, nameInput, descInput, nameError, btnSubmit, feedback } = getModalElements();
   if (!createDialog) return;
 
+  feedback.textContent = '';
   // Reset inputs and validation state
   if (nameInput) {
     nameInput.value = '';
     nameInput.classList.remove('input-error');
+    nameInput.removeAttribute('aria-invalid');
   }
   if (descInput) {
     descInput.value = '';
@@ -294,13 +205,13 @@ export function openCreateFormDialog() {
     btnSubmit.disabled = false;
   }
 
+  createReturnFocus=document.activeElement;
+  createDialog.showModal();
   createDialog.classList.add('open');
   createDialog.setAttribute('aria-hidden', 'false');
 
   // Focus input
-  setTimeout(() => {
-    nameInput?.focus();
-  }, 100);
+  nameInput?.focus();
 }
 
 /**
@@ -309,7 +220,10 @@ export function openCreateFormDialog() {
 export function closeCreateFormDialog() {
   const { createDialog } = getModalElements();
   if (!createDialog) return;
+  if(createDialog.open)createDialog.close();
   createDialog.classList.remove('open');
+  const target=createReturnFocus?.isConnected?createReturnFocus:document.getElementById('btn-create-form-welcome');
+  target?.focus({preventScroll:true});
   createDialog.setAttribute('aria-hidden', 'true');
 }
 
@@ -322,17 +236,19 @@ function handleCreateFormSubmit(e) {
 
   if (isSubmitting) return;
 
-  const { nameInput, nameError, descInput, btnSubmit } = getModalElements();
+  const { nameInput, nameError, descInput, btnSubmit, feedback } = getModalElements();
 
   const rawName = nameInput ? nameInput.value : '';
   const trimmedName = rawName.trim();
   const rawDesc = descInput ? descInput.value : '';
   const trimmedDesc = rawDesc.trim();
 
+  feedback.textContent = '';
   // Validate required form name
   if (!trimmedName) {
     if (nameInput) {
       nameInput.classList.add('input-error');
+      nameInput.setAttribute('aria-invalid', 'true');
       nameInput.focus();
     }
     if (nameError) {
@@ -348,13 +264,9 @@ function handleCreateFormSubmit(e) {
   if (btnSubmit) btnSubmit.disabled = true;
 
   try {
-    // Create new form schema
-    const newForm = createDefaultSchema(trimmedName, trimmedDesc);
-
-    // Save using storage layer
-    const saved = storage.saveForm(newForm);
-
-    if (saved) {
+    const result = createWorkspace(trimmedName, trimmedDesc);
+    if (result.status === 'saved') {
+      const newForm = result.form;
       // Refresh centralized state
       state.refreshData();
 
@@ -367,11 +279,11 @@ function handleCreateFormSubmit(e) {
       // Refresh dashboard view
       refreshDashboard();
     } else {
-      showToast('Error', 'Failed to save form to local storage.', 'error');
+      feedback.textContent = 'Couldn’t save this form. Check browser storage and try again.';
     }
   } catch (err) {
     console.error('DataForge: Error creating form', err);
-    showToast('Error', 'An unexpected error occurred while creating the form.', 'error');
+    feedback.textContent = 'Couldn’t create this form. Your entries are still here.';
   } finally {
     isSubmitting = false;
     if (btnSubmit) btnSubmit.disabled = false;
@@ -386,8 +298,14 @@ function handleCreateFormSubmit(e) {
  * Initialize all dashboard listeners and bind modal handlers.
  */
 export function initDashboard() {
+  for (const control of document.querySelectorAll('[data-dashboard-source]')) control.addEventListener('click', () => {
+    activitySource = control.dataset.dashboardSource;
+    for (const other of document.querySelectorAll('[data-dashboard-source]')) other.setAttribute('aria-pressed', String(other === control));
+    refreshDashboard();
+  });
   const { createDialog, createFormEl, nameInput, nameError, btnCancel, btnClose } = getModalElements();
 
+  createDialog?.addEventListener('cancel',event=>{event.preventDefault();closeCreateFormDialog();});
   // Bind all triggers that open the Create Form dialog
   document.addEventListener('click', (e) => {
     // 1. Any element with data-action="create-form" or #btn-create-form-welcome
@@ -398,16 +316,10 @@ export function initDashboard() {
       return;
     }
 
-    // 2. Open form button clicked inside recent forms
-    const openBtn = e.target.closest('.btn-open-form');
-    if (openBtn) {
-      e.preventDefault();
-      const formId = openBtn.dataset.formId;
-      if (formId) {
-        state.setState({ selectedFormId: formId }, 'SELECT_FORM');
-        navigateTo('forms');
-      }
-      return;
+    if (e.target.closest('[data-action="retry-dashboard"]')) {
+      refreshDashboard();
+      const target = document.querySelector('[data-action="retry-dashboard"]') || document.getElementById('btn-create-form-welcome');
+      target.focus();
     }
   });
 
@@ -433,6 +345,7 @@ export function initDashboard() {
   nameInput?.addEventListener('input', () => {
     if (nameInput.classList.contains('input-error')) {
       nameInput.classList.remove('input-error');
+      nameInput.removeAttribute('aria-invalid');
       if (nameError) nameError.style.display = 'none';
     }
   });

@@ -10,13 +10,27 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/tidal/tokens.css">
+  <link rel="stylesheet" href="css/tidal/components.css">
+  <link rel="stylesheet" href="css/tidal/builder.css">
+  <link rel="stylesheet" href="css/tidal/runner.css">
+  <link rel="stylesheet" href="css/tidal/forms.css">
+  <link rel="stylesheet" href="css/tidal/workspace.css">
+  <link rel="stylesheet" href="css/tidal/responses.css">
+  <link rel="stylesheet" href="css/tidal/dashboard.css">
+  <link rel="stylesheet" href="css/tidal/release.css">
+  <link rel="stylesheet" href="css/theme-control.css">
+  <link rel="stylesheet" href="css/brand.css">
+  <link rel="icon" href="media/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="media/brand/apple-touch-icon.png">
 </head>
 <body>
+          <header id="workspace-shell" class="df-system workspace-header forms-masthead"><a href="#forms" class="workspace-wordmark" aria-label="DataForge forms"><span class="df-brand" role="img" aria-label="DataForge"><img class="df-brand-light" src="media/brand/05-teal-black-lockup.svg" width="386" height="89" alt=""><img class="df-brand-dark" src="media/brand/06-white-lockup.svg" width="386" height="89" alt=""></span></a><span id="workspace-location">Forms</span><nav aria-label="Workspace navigation"><details><summary id="forms-nav-summary" aria-label="Workspace menu"><span class="forms-nav-full">Workspace</span><span class="forms-nav-short">Menu</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="forms-nav-links"><a href="#forms" data-route="forms">Forms</a><a href="#responses" data-route="responses">Responses</a><a href="#dashboard" data-route="dashboard">Dashboard</a><a href="#settings" data-route="settings">Settings</a><a id="workspace-builder-link" data-route="builder" hidden>Builder</a><a href="#templates" data-route="templates">Templates</a><a href="#insights" data-route="insights">Insights</a></div></details></nav><span data-workspace-theme></span><p data-theme-status role="status" class="workspace-theme-status"></p></header>
 
   <!-- ================================================================
        APPLICATION LAYOUT
        ================================================================ -->
-  <div class="app-layout">
+  <div class="app-layout df-system">
 
     <!-- ================================================================
          SIDEBAR NAVIGATION
@@ -25,10 +39,7 @@
       <!-- Brand -->
       <div class="sidebar-brand">
         <a href="#dashboard" class="landing-logo" aria-label="DataForge Dashboard">
-          <div class="sidebar-logo">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          </div>
-          <span class="sidebar-brand-name">DataForge</span>
+          <span class="df-brand" role="img" aria-label="DataForge"><img class="df-brand-light" src="media/brand/05-teal-black-lockup.svg" width="386" height="89" alt=""><img class="df-brand-dark" src="media/brand/06-white-lockup.svg" width="386" height="89" alt=""></span>
         </a>
       </div>
 
@@ -125,330 +136,112 @@
              1. DASHBOARD VIEW (#dashboard)
              ------------------------------------------------------------ -->
         <section class="view-section active" id="view-dashboard" data-route="dashboard" aria-label="Dashboard">
-          <div class="page-header">
-            <h1 class="page-title">Dashboard Overview</h1>
-            <p class="page-subtitle">Welcome to your local data collection, management, and analysis workspace.</p>
+          <header class="dash-heading">
+            <div><h1>Your workspace</h1><p>Explore eight example forms. Collect your own answers on this device.</p></div>
+            <div class="release-actions"><a class="df-button" href="#templates">Browse templates</a><button type="button" class="df-button df-button--primary" id="btn-create-form-welcome" data-action="create-form"><span aria-hidden="true">+</span> Create form</button></div>
+          </header>
+          <div id="dashboard-feedback"></div>
+          <dl class="dashboard-summary">
+            <div><dt>Forms in your workspace</dt><dd id="metric-total-forms">—</dd></div>
+            <div><dt>Fictional example responses</dt><dd id="metric-example-responses">—</dd></div>
+            <div><dt>Responses added on this device</dt><dd id="metric-local-responses">—</dd></div>
+          </dl>
+          <div class="dashboard-source" role="group" aria-label="Activity and latest responses source">
+            <span>Activity &amp; latest responses</span>
+            <button type="button" data-dashboard-source="all" aria-pressed="true">All responses</button>
+            <button type="button" data-dashboard-source="example" aria-pressed="false">Examples</button>
+            <button type="button" data-dashboard-source="local" aria-pressed="false">On this device</button>
           </div>
-
-          <!-- Welcome Banner -->
-          <div class="dashboard-welcome">
-            <div class="welcome-content">
-              <div class="welcome-badge">
-                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                <span>Local-first · Zero External Backend</span>
-              </div>
-              <h2 class="welcome-title" id="dashboard-greeting">Turn Your Data Into Meaningful Insights</h2>
-              <p class="welcome-desc">Create custom forms, collect structured responses, and instantly analyze trends, averages, and distributions — safely stored in this browser.</p>
-            </div>
-            <div class="welcome-actions">
-              <button type="button" class="btn btn-primary" id="btn-create-form-welcome" data-action="create-form">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span>Create New Form</span>
-              </button>
-              <a href="#templates" class="btn btn-secondary">
-                <span>Browse Templates</span>
-              </a>
-            </div>
+          <div class="dashboard-overview">
+            <section class="dashboard-activity"><header class="dash-section-heading"><h2>Response activity</h2><a href="#insights" class="dash-link">Explore insights →</a></header><div id="dashboard-activity"></div></section>
+            <section><header class="dash-section-heading"><h2>Latest responses</h2><a href="#responses" class="dash-link">View all →</a></header><ul id="dashboard-latest" class="dashboard-latest"></ul></section>
           </div>
-
-          <!-- Metric Cards Row -->
-          <div class="dashboard-metrics-grid">
-            <div class="metric-card">
-              <div class="metric-icon metric-icon--primary">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              </div>
-              <div class="metric-content">
-                <div class="metric-label">Total Forms</div>
-                <div class="metric-value" id="metric-total-forms">0</div>
-                <div class="metric-note">Saved workspaces</div>
-              </div>
-            </div>
-
-            <div class="metric-card">
-              <div class="metric-icon metric-icon--success">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
-              </div>
-              <div class="metric-content">
-                <div class="metric-label">Total Responses</div>
-                <div class="metric-value" id="metric-total-responses">0</div>
-                <div class="metric-note">Collected records</div>
-              </div>
-            </div>
-
-            <div class="metric-card">
-              <div class="metric-icon metric-icon--warning">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-              </div>
-              <div class="metric-content">
-                <div class="metric-label">Active Templates</div>
-                <div class="metric-value" id="metric-active-templates">3</div>
-                <div class="metric-note">Built-in schemas</div>
-              </div>
-            </div>
-
-            <div class="metric-card">
-              <div class="metric-icon metric-icon--info">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-              </div>
-              <div class="metric-content">
-                <div class="metric-label">Recent Responses</div>
-                <div class="metric-value" id="metric-recent-responses">0</div>
-                <div class="metric-note">Last 7 days</div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quick Actions & Recent Summary -->
-          <div class="dashboard-sections-grid">
-            <!-- Left: Quick Actions -->
-            <div class="card">
-              <div class="card-header">
-                <h3 class="card-title">Quick Start Workflows</h3>
-                <span class="badge badge-primary">Core Modules</span>
-              </div>
-              <p class="card-description">Navigate directly to key areas to create, gather, or analyze data.</p>
-              
-              <div class="quick-start-grid">
-                <button type="button" class="quick-action-card" data-action="create-form" style="text-align: left; background: none; border: 1px solid var(--color-border); cursor: pointer; width: 100%;">
-                  <div class="quick-action-icon" style="background: var(--color-primary-50); color: var(--color-primary);">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-                  </div>
-                  <span class="quick-action-title">Create from Scratch</span>
-                  <span class="quick-action-desc">Design a customized schema with validations and field options.</span>
-                </button>
-
-                <a href="#templates" class="quick-action-card">
-                  <div class="quick-action-icon" style="background: var(--color-warning-50); color: var(--color-warning-600);">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-                  </div>
-                  <span class="quick-action-title">Use a Template</span>
-                  <span class="quick-action-desc">Start from Expense Tracker, Study Log, or Feedback Survey.</span>
-                </a>
-
-                <a href="#responses" class="quick-action-card">
-                  <div class="quick-action-icon" style="background: var(--color-success-50); color: var(--color-success-600);">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
-                  </div>
-                  <span class="quick-action-title">View Responses</span>
-                  <span class="quick-action-desc">Search, filter, edit, and organize submitted records.</span>
-                </a>
-
-                <a href="#insights" class="quick-action-card">
-                  <div class="quick-action-icon" style="background: var(--color-info-50); color: var(--color-info-600);">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-                  </div>
-                  <span class="quick-action-title">View Insights</span>
-                  <span class="quick-action-desc">Review automatic frequency distributions and calculated sums.</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Right: Recent Activity / Empty State -->
-            <div class="card">
-              <div class="card-header">
-                <div style="display: flex; align-items: center; gap: var(--space-2);">
-                  <h3 class="card-title">Recent Forms</h3>
-                  <span class="badge badge-neutral" id="recent-forms-count">0 forms</span>
-                </div>
-                <a href="#forms" class="btn btn-sm btn-ghost" id="recent-forms-view-all" style="padding: 2px 8px; font-size: var(--text-xs); display: none;">View All →</a>
-              </div>
-              <div id="dashboard-recent-forms">
-                <div class="empty-state" style="padding: var(--space-8) var(--space-4);">
-                  <div class="empty-state-icon" style="width: 44px; height: 44px; margin-bottom: var(--space-3);">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                  </div>
-                  <h4 style="font-size: var(--text-sm); font-weight: var(--font-semibold); margin-bottom: 4px;">No forms created yet</h4>
-                  <p style="font-size: var(--text-xs); color: var(--color-text-secondary); margin-bottom: var(--space-4); max-width: 220px;">Get started by creating your first form schema.</p>
-                  <button type="button" class="btn btn-primary btn-sm" data-action="create-form">Create Your First Form</button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <section><header class="dash-section-heading"><h2>Recent forms</h2><a class="dash-link" href="#forms">All forms →</a></header><div id="dashboard-recent-forms"></div></section>
+          <section class="dashboard-templates"><header class="dash-section-heading"><h2>Start something new</h2><a class="dash-link" href="#templates">All templates →</a></header><div id="dashboard-templates"></div></section>
         </section>
-
-
         <!-- ------------------------------------------------------------
              2. MY FORMS VIEW (#forms) — Milestone 5
              ------------------------------------------------------------ -->
-        <section class="view-section" id="view-forms" data-route="forms" aria-label="My Forms">
-          <div class="forms-page-header-row">
-            <div class="page-header" style="margin-bottom: 0;">
-              <div style="display: flex; align-items: center; gap: var(--space-2); margin-bottom: 4px;">
-                <h1 class="page-title" style="margin-bottom: 0;">My Forms</h1>
-                <span class="badge badge-neutral" id="forms-total-count">0 workspaces</span>
-              </div>
-              <p class="page-subtitle">Manage your forms and data collection workspaces.</p>
-            </div>
-            <div>
-              <button type="button" class="btn btn-primary" data-action="create-form">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span>Create New Form</span>
-              </button>
-            </div>
-          </div>
+        <section class="view-section df-system tidal-forms" data-theme="light" id="view-forms" data-route="forms" aria-label="Forms workspace">
+          <div class="forms-workspace-inner">
 
-          <!-- Forms Search & Filtering Toolbar -->
-          <div class="forms-toolbar">
-            <div class="forms-toolbar-search">
-              <div class="forms-search-box">
-                <svg class="forms-search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input type="text" id="forms-search-input" class="form-input" placeholder="Search forms by name or description..." autocomplete="off">
-              </div>
-            </div>
-
-            <div class="forms-toolbar-filters">
-              <div class="filter-group">
-                <label for="forms-sort-select" class="filter-label">Sort:</label>
-                <select id="forms-sort-select" class="form-select forms-filter-select">
-                  <option value="updated_desc">Recently Updated</option>
-                  <option value="created_desc">Newest First</option>
-                  <option value="created_asc">Oldest First</option>
-                  <option value="name_asc">Name (A–Z)</option>
-                  <option value="responses_desc">Most Responses</option>
-                </select>
-              </div>
-
-              <div class="filter-group">
-                <label for="forms-filter-select" class="filter-label">Filter:</label>
-                <select id="forms-filter-select" class="form-select forms-filter-select">
-                  <option value="all">All Workspaces</option>
-                  <option value="has_responses">With Responses</option>
-                  <option value="empty">No Responses</option>
-                </select>
-              </div>
-
-              <button type="button" class="btn btn-ghost btn-sm" id="forms-reset-filters" style="display: none;">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                <span>Reset</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Forms Grid Container -->
+          <div class="forms-heading-row"><div><h1 id="forms-heading" tabindex="-1">Forms <span id="forms-total-count">0 forms</span></h1></div><button id="forms-btn-create" type="button" class="df-button df-button--primary" data-action="create-workspace-form">Create form</button></div><p class="forms-intro">Protected examples are included on every device. Your own forms and new responses stay in this browser.</p>
+          <p id="forms-feedback" class="forms-feedback" role="status" tabindex="-1"></p>
+          <div class="forms-controls"><label class="forms-search">Search<input id="forms-search-input" type="search" class="df-input" placeholder="Name or description" autocomplete="off"></label><label>Sort<select id="forms-sort-select" class="df-input"><option value="updated_desc">Updated</option><option value="created_desc">Newest</option><option value="created_asc">Oldest</option><option value="name_asc">Name (A–Z)</option><option value="responses_desc">Most records</option></select></label><label>Activity<select id="forms-filter-select" class="df-input"><option value="all">All forms</option><option value="has_responses">With records</option><option value="empty">No records</option></select></label></div>
+          <div class="forms-result-row"><p id="forms-result-count" class="forms-result-count" role="status"></p><button type="button" id="forms-reset-filters" class="df-button" hidden>Reset</button></div>
           <div id="forms-grid-container"></div>
-        </section>
-
-
-        <!-- ------------------------------------------------------------
-             3. TEMPLATES VIEW (#templates) — Placeholder for Milestone 10
-             ------------------------------------------------------------ -->
-        <section class="view-section" id="view-templates" data-route="templates" aria-label="Templates">
-          <div class="page-header">
-            <h1 class="page-title">Prebuilt Form Templates</h1>
-            <p class="page-subtitle">Jumpstart your data collection with carefully calibrated industry templates.</p>
-          </div>
-
-          <div class="placeholder-card">
-            <div class="placeholder-icon-wrap" style="background: var(--color-warning-50); color: var(--color-warning-600);">
-              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-            </div>
-            <div class="placeholder-badge" style="background: var(--color-warning-50); color: var(--color-warning-600);">Milestone 10 · Templates</div>
-            <h2 class="placeholder-title">One-Click Seed Templates</h2>
-            <p class="placeholder-desc">Ready-to-use schemas with realistic field definitions, input validations, and analytical insight mappings.</p>
-
-            <div class="placeholder-feature-list">
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Expense Tracker (Budgeting)</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Study Log (Habits &amp; Hours)</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Feedback Survey (Ratings)</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Demonstration record seeds</span>
-              </div>
-            </div>
-
-            <a href="#dashboard" class="btn btn-secondary">Return to Dashboard</a>
           </div>
         </section>
 
 
         <!-- ------------------------------------------------------------
-             4. RESPONSES VIEW (#responses) — Placeholder for Milestone 8
+             3. TEMPLATES VIEW (#templates)
              ------------------------------------------------------------ -->
-        <section class="view-section" id="view-responses" data-route="responses" aria-label="Responses">
-          <div class="page-header">
-            <h1 class="page-title">Collected Responses &amp; Records</h1>
-            <p class="page-subtitle">View, sort, filter, inspect, and modify collected records.</p>
+        <section class="view-section tidal-release" id="view-templates" data-route="templates" aria-label="Templates">
+          <header class="release-heading"><div><p class="release-eyebrow">START WITH A STRUCTURE</p><h1>Templates</h1><p>Eight starting points. Preview the questions, explore an example, or make one your own.</p></div></header>
+          <div class="release-controls">
+            <label>Search templates<input id="templates-search" class="df-input" type="search" placeholder="Find a starting point"></label>
+            <label>Category<select id="templates-category" class="df-input"><option value="all">All categories</option><option>Events</option><option>Feedback</option><option>Personal</option></select></label>
           </div>
+          <p id="templates-count" class="release-muted" role="status"></p>
+          <p id="templates-feedback" class="release-warning" role="alert"></p>
+          <ul id="templates-list" class="template-list"></ul>
+        </section>
 
-          <div class="placeholder-card">
-            <div class="placeholder-icon-wrap" style="background: var(--color-success-50); color: var(--color-success-600);">
-              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+
+        <!-- Browser-local response management -->
+        <section class="view-section df-system tidal-responses" id="view-responses" data-route="responses" aria-label="Responses workspace">
+          <div id="responses-list">
+            <header class="responses-header">
+              <h1 id="responses-heading" tabindex="-1">Responses</h1>
+              <p id="responses-scope-note">Submissions saved in this browser and profile.</p>
+            </header>
+            <div class="responses-controls">
+              <label for="responses-form">Form
+                <select id="responses-form" class="df-input"></select>
+              </label>
+              <label for="responses-search">Search
+                <input id="responses-search" type="search" class="df-input" placeholder="Answers or record ID" autocomplete="off">
+              </label>
+              <label for="responses-source">Source
+                <select id="responses-source" class="df-input"><option value="all">All responses</option><option value="example">Examples</option><option value="local">Added on this device</option></select>
+              </label>
+              <label for="responses-sort">Sort
+                <select id="responses-sort" class="df-input">
+                  <option value="newest">Newest first</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="form">Form name</option>
+                </select>
+              </label>
             </div>
-            <div class="placeholder-badge" style="background: var(--color-success-50); color: var(--color-success-600);">Milestone 8 · Records Engine</div>
-            <h2 class="placeholder-title">Interactive Data Table &amp; Records</h2>
-            <p class="placeholder-desc">Inspect submissions matching each form's unique dynamic schema with multi-column sorting, search filters, and record edit/delete capabilities.</p>
-
-            <div class="placeholder-feature-list">
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Schema-driven dynamic columns</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Column sorting &amp; search</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Inline record editor</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>JSON data export</span>
-              </div>
-            </div>
-
-            <a href="#dashboard" class="btn btn-secondary">Return to Dashboard</a>
+            <div class="release-actions"><button type="button" id="responses-export" class="df-button">Export filtered CSV</button><span id="responses-export-scope" class="release-muted"></span></div>
+            <p id="responses-count" class="responses-count" role="status" aria-atomic="true"></p>
+            <div id="responses-results"></div>
+            <nav class="responses-pagination" id="responses-pagination" aria-label="Response pages" hidden>
+              <p id="responses-page-number"></p>
+              <button type="button" id="responses-prev" class="df-button">Previous</button>
+              <button type="button" id="responses-next" class="df-button">Next</button>
+            </nav>
           </div>
+          <article id="response-detail" hidden></article>
+          <p id="responses-feedback" class="df-sr-only" role="status"></p>
         </section>
 
 
         <!-- ------------------------------------------------------------
-             5. INSIGHTS VIEW (#insights) — Placeholder for Milestone 9
+             5. INSIGHTS VIEW (#insights)
              ------------------------------------------------------------ -->
-        <section class="view-section" id="view-insights" data-route="insights" aria-label="Insights">
-          <div class="page-header">
-            <h1 class="page-title">Workspace Analytics &amp; Insights</h1>
-            <p class="page-subtitle">Derived metrics, frequency distributions, and analytical summaries.</p>
+        <section class="view-section tidal-release" id="view-insights" data-route="insights" aria-label="Insights">
+          <header class="release-heading"><div><p class="release-eyebrow">UNDERSTAND YOUR RESPONSES</p><h1>Insights</h1><p>Calculated from readable submissions. Fictional examples and local answers are identified below.</p></div></header>
+          <div class="release-controls">
+            <label>Form<select id="insights-form" class="df-input"></select></label>
+            <label>Response source<select id="insights-source" class="df-input"><option value="all">All responses</option><option value="example">Examples</option><option value="local">Added on this device</option></select></label>
+            <label>From (UTC)<input id="insights-from" class="df-input" type="date"></label>
+            <label>To (UTC)<input id="insights-to" class="df-input" type="date"></label>
+            <button id="insights-reset" class="df-button" type="button">Reset filters</button>
           </div>
-
-          <div class="placeholder-card">
-            <div class="placeholder-icon-wrap" style="background: var(--color-info-50); color: var(--color-info-600);">
-              <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            </div>
-            <div class="placeholder-badge" style="background: var(--color-info-50); color: var(--color-info-600);">Milestone 9 · Insight Engine</div>
-            <h2 class="placeholder-title">Computed Analytical Summaries</h2>
-            <p class="placeholder-desc">Automated mathematical aggregates: sum, average, min, max, rating scores, frequency bars, and categorical donut distributions.</p>
-
-            <div class="placeholder-feature-list">
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Sum, Mean, Min, Max stats</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Native CSS horizontal bars</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>SVG donut distributions</span>
-              </div>
-              <div class="placeholder-feature-item">
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Honest metrics (no fake zeros)</span>
-              </div>
-            </div>
-
-            <a href="#dashboard" class="btn btn-secondary">Return to Dashboard</a>
-          </div>
+          <div id="insights-feedback"></div>
+          <div id="insights-content" aria-live="polite"></div>
         </section>
 
 
@@ -462,6 +255,14 @@
           </div>
 
           <div style="display: grid; grid-template-columns: 1fr; gap: var(--space-6); max-width: 720px;">
+            <div class="form-group">
+              <label class="form-label" for="settings-appearance">Appearance</label>
+              <select id="settings-appearance" class="form-select">
+                <option value="system">Follow device theme</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </div>
             <!-- Storage Information Card -->
             <div class="card">
               <div class="card-header">
@@ -492,7 +293,7 @@
                 <h3 class="card-title">Data Backup &amp; Reset</h3>
                 <span class="badge badge-warning">Caution</span>
               </div>
-              <p class="card-description">Export your complete workspace as a JSON backup or reset local storage.</p>
+              <p class="card-description">Download a JSON backup of your local forms, responses and settings. Built-in examples are bundled with the app and remain available after local reset.</p>
 
               <div style="margin-top: var(--space-4); display: flex; gap: var(--space-3); flex-wrap: wrap;">
                 <button type="button" class="btn btn-secondary" id="btn-export-backup">
@@ -512,37 +313,39 @@
         <!-- ------------------------------------------------------------
              7. FORM BUILDER VIEW (#builder) — Milestone 6
              ------------------------------------------------------------ -->
-        <section class="view-section" id="view-builder" data-route="builder" aria-label="Form Builder">
+        <section class="view-section df-system tidal-builder" data-theme="light" id="view-builder" data-route="builder" aria-label="Form Builder">
+
           <!-- Builder Top Bar / Actions -->
           <div class="builder-toolbar">
             <div class="builder-toolbar-left">
-              <button type="button" class="btn btn-ghost btn-sm" id="builder-btn-back" title="Return to My Forms">
+              <button type="button" class="btn btn-ghost btn-sm df-button" id="builder-btn-back" title="Return to My Forms">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
                 <span>Forms</span>
               </button>
               <div style="height: 18px; width: 1px; background: var(--color-border);"></div>
-              <input type="text" id="builder-form-title" class="builder-title-input" placeholder="Form Name" title="Click to edit form title" maxlength="100">
+              <input type="text" id="builder-form-title" aria-label="Form title" class="builder-title-input" placeholder="Form Name" title="Click to edit form title" maxlength="100">
               <span class="badge badge-warning" id="builder-unsaved-badge" style="display: none;">Unsaved Changes</span>
             </div>
 
             <div class="builder-toolbar-right">
               <span class="builder-form-id-pill" id="builder-form-id-badge">ID: --</span>
-              <button type="button" class="btn btn-secondary btn-sm" id="builder-btn-preview" title="Test fillable preview of this form">
+              <button type="button" class="btn btn-secondary btn-sm df-button" id="builder-btn-preview" title="Test fillable preview of this form">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 <span>Preview</span>
               </button>
-              <button type="button" class="btn btn-primary btn-sm" id="builder-btn-save" title="Save form schema to local storage">
+              <button type="button" class="btn btn-primary btn-sm df-button df-button--primary" id="builder-btn-save" title="Save form schema to local storage">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-                <span>Save Form</span>
+                <span>Save draft</span>
               </button>
             </div>
           </div>
 
-          <!-- Mobile Tab Bar (visible <= 900px) -->
-          <div class="builder-mobile-tabs" id="builder-mobile-tabs" role="tablist">
-            <button type="button" class="builder-tab-btn" data-tab="library" role="tab" aria-selected="false">1. Add Fields</button>
-            <button type="button" class="builder-tab-btn active" data-tab="canvas" role="tab" aria-selected="true">2. Canvas (<span id="mobile-fields-count">0</span>)</button>
-            <button type="button" class="builder-tab-btn" data-tab="inspector" role="tab" aria-selected="false">3. Inspector</button>
+          <p id="builder-feedback" class="builder-feedback" role="status">Browser-local draft. Save explicitly.</p>
+          <!-- Mobile Tab Bar -->
+          <div class="builder-mobile-tabs" id="builder-mobile-tabs" role="group" aria-label="Builder panels">
+            <button type="button" class="builder-tab-btn" data-tab="library" aria-pressed="false">Outline</button>
+            <button type="button" class="builder-tab-btn active" data-tab="canvas" aria-pressed="true">Canvas (<span id="mobile-fields-count">0</span>)</button>
+            <button type="button" class="builder-tab-btn" data-tab="inspector" aria-pressed="false">Settings</button>
           </div>
 
           <!-- Three-Panel Layout -->
@@ -552,12 +355,14 @@
             <aside class="builder-panel builder-panel-library" aria-label="Field Library">
               <div class="builder-panel-header">
                 <div>
-                  <h2 class="builder-panel-title">Add Fields</h2>
-                  <div class="builder-panel-subtitle">Click to add to canvas</div>
+                  <h2 class="builder-panel-title">Question outline</h2>
+                  <div class="builder-panel-subtitle">Select a question or add a new one</div>
                 </div>
                 <span class="badge badge-neutral">8 types</span>
               </div>
               <div class="builder-panel-body">
+                <ol id="builder-outline" aria-label="Question outline"></ol>
+                <details class="builder-add"><summary>Add question</summary>
                 <div class="field-type-list" role="list" aria-label="Available field types">
                   
                   <!-- 1. Text -->
@@ -649,15 +454,16 @@
                   </button>
 
                 </div>
+                </details>
               </div>
             </aside>
 
             <!-- PANEL B: LIVE CANVAS (Center) -->
-            <main class="builder-panel builder-panel-canvas" aria-label="Form Canvas">
+            <div class="builder-panel builder-panel-canvas" aria-label="Form Canvas">
               <div class="builder-panel-header">
                 <div>
-                  <h2 class="builder-panel-title">Live Canvas</h2>
-                  <div class="builder-panel-subtitle">Click any field to inspect &amp; edit properties</div>
+                  <h2 class="builder-panel-title">Question editor</h2>
+                  <div class="builder-panel-subtitle">Select a question. Use Edit to open its settings.</div>
                 </div>
                 <span class="badge badge-primary" id="canvas-field-count-badge">0 fields</span>
               </div>
@@ -675,17 +481,17 @@
                 </div>
 
               </div>
-            </main>
+            </div>
 
             <!-- PANEL C: FIELD INSPECTOR (Right) -->
             <aside class="builder-panel builder-panel-inspector" aria-label="Field Inspector">
               <div class="builder-panel-header">
                 <div>
-                  <h2 class="builder-panel-title">Inspector</h2>
+                  <h2 class="builder-panel-title">Settings</h2>
                   <div class="builder-panel-subtitle">Field properties &amp; constraints</div>
                 </div>
                 <div style="display: flex; align-items: center; gap: var(--space-2);">
-                  <button type="button" class="btn btn-sm btn-secondary btn-back-to-canvas" id="btn-inspector-back" title="Back to Canvas view">
+                  <button type="button" class="btn btn-sm btn-secondary btn-back-to-canvas df-button" id="btn-inspector-back" title="Back to Canvas view">
                     ← Canvas
                   </button>
                   <span class="badge badge-neutral" id="inspector-type-pill">None</span>
@@ -708,23 +514,24 @@
                   <!-- Field Label -->
                   <div class="inspector-group">
                     <label for="inspector-label" class="inspector-label">Field Label <span class="required-mark">*</span></label>
-                    <input type="text" id="inspector-label" class="form-input" placeholder="Field title" required maxlength="100">
+                    <input type="text" id="inspector-label" aria-describedby="builder-label-error" class="form-input df-input" placeholder="Question label" required maxlength="100">
+                    <p id="builder-label-error" class="df-error" hidden>A question needs a label before saving or previewing.</p>
                   </div>
 
                   <!-- Field Placeholder (for text, number, email, textarea) -->
                   <div class="inspector-group" id="inspector-placeholder-group">
                     <label for="inspector-placeholder" class="inspector-label">Placeholder Text</label>
-                    <input type="text" id="inspector-placeholder" class="form-input" placeholder="e.g. Enter value..." maxlength="100">
+                    <input type="text" id="inspector-placeholder" class="form-input df-input" placeholder="e.g. Enter value..." maxlength="100">
                   </div>
 
                   <!-- Required Toggle -->
                   <div class="inspector-switch-row">
                     <div>
                       <div class="inspector-label" style="margin-bottom: 2px;">Required Field</div>
-                      <div style="font-size: 11px; color: var(--color-text-tertiary);">Must be filled before submit</div>
+                      <div style="font-size: var(--text-xs); color: var(--color-text-tertiary);">Must be filled before submit</div>
                     </div>
                     <label class="form-switch" style="cursor: pointer; display: flex; align-items: center;">
-                      <input type="checkbox" id="inspector-required" class="form-checkbox" style="width: 18px; height: 18px; cursor: pointer;">
+                      <input type="checkbox" id="inspector-required" aria-label="Require an answer" class="form-checkbox" style="width: 18px; height: 18px; cursor: pointer;">
                     </label>
                   </div>
 
@@ -733,17 +540,17 @@
                     <div class="inspector-label">Numeric Limits</div>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2);">
                       <div>
-                        <label for="inspector-min" style="font-size: 11px; color: var(--color-text-secondary); display: block; margin-bottom: 2px;">Min</label>
-                        <input type="number" id="inspector-min" class="form-input" placeholder="No min">
+                        <label for="inspector-min" style="font-size: var(--text-xs); color: var(--color-text-secondary); display: block; margin-bottom: 2px;">Min</label>
+                        <input type="number" id="inspector-min" class="form-input df-input" placeholder="No min">
                       </div>
                       <div>
-                        <label for="inspector-max" style="font-size: 11px; color: var(--color-text-secondary); display: block; margin-bottom: 2px;">Max</label>
-                        <input type="number" id="inspector-max" class="form-input" placeholder="No max">
+                        <label for="inspector-max" style="font-size: var(--text-xs); color: var(--color-text-secondary); display: block; margin-bottom: 2px;">Max</label>
+                        <input type="number" id="inspector-max" class="form-input df-input" placeholder="No max">
                       </div>
                     </div>
                     <div style="margin-top: var(--space-2);">
-                      <label for="inspector-step" style="font-size: 11px; color: var(--color-text-secondary); display: block; margin-bottom: 2px;">Step Increment</label>
-                      <input type="number" id="inspector-step" class="form-input" placeholder="1" step="any">
+                      <label for="inspector-step" style="font-size: var(--text-xs); color: var(--color-text-secondary); display: block; margin-bottom: 2px;">Step Increment</label>
+                      <input type="number" id="inspector-step" class="form-input df-input" placeholder="1" step="any">
                     </div>
                   </div>
 
@@ -756,7 +563,7 @@
                     <div class="options-editor-list" id="inspector-options-list">
                       <!-- Rendered via builder.js -->
                     </div>
-                    <button type="button" class="btn btn-secondary btn-sm" id="inspector-btn-add-option" style="width: 100%; margin-top: var(--space-2);">
+                    <button type="button" class="btn btn-secondary btn-sm df-button" id="inspector-btn-add-option" style="width: 100%; margin-top: var(--space-2);">
                       <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                       <span>Add Option</span>
                     </button>
@@ -766,7 +573,7 @@
                   <!-- Rating Scale Configuration -->
                   <div class="inspector-group" id="inspector-rating-group" style="display: none;">
                     <label for="inspector-rating-max" class="inspector-label">Rating Scale (Maximum Stars)</label>
-                    <select id="inspector-rating-max" class="form-select">
+                    <select id="inspector-rating-max" class="form-select df-input">
                       <option value="3">3 Stars</option>
                       <option value="5">5 Stars (Default)</option>
                       <option value="10">10 Stars</option>
@@ -776,14 +583,10 @@
                   <!-- Textarea Rows Configuration -->
                   <div class="inspector-group" id="inspector-textarea-group" style="display: none;">
                     <label for="inspector-textarea-rows" class="inspector-label">Input Rows</label>
-                    <input type="number" id="inspector-textarea-rows" class="form-input" value="3" min="2" max="10">
+                    <input type="number" id="inspector-textarea-rows" class="form-input df-input" value="3" min="2" max="10">
                   </div>
 
-                  <!-- Field Stable ID Readout -->
-                  <div style="margin-top: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center;">
-                    <span style="font-size: 11px; color: var(--color-text-tertiary);">Field ID:</span>
-                    <code id="inspector-field-id" style="font-size: 11px; background: var(--color-gray-100); padding: 2px 6px; border-radius: var(--radius-sm);">--</code>
-                  </div>
+                  <details class="builder-field-reference"><summary>Field reference</summary><code id="inspector-field-id">--</code></details>
 
                 </form>
 
@@ -796,7 +599,7 @@
         <!-- ------------------------------------------------------------
              8. FORM PREVIEW & FILL VIEW (#fill) — Milestone 7
              ------------------------------------------------------------ -->
-        <section class="view-section" id="view-fill" data-route="fill" aria-label="Fill Form">
+        <section class="view-section df-system tidal-runner" data-theme="light" id="view-fill" data-route="fill" aria-label="Fill Form">
           <div id="form-runner-container">
             <!-- Dynamically populated via form-runner.js -->
           </div>
@@ -806,27 +609,31 @@
     </div>
   </div>
 
+  <dialog id="template-preview-dialog" class="df-system workspace-dialog template-preview" aria-labelledby="template-preview-title">
+    <header class="release-heading"><h2 id="template-preview-title"></h2><button type="button" class="df-button" id="template-preview-close">Close preview</button></header>
+    <div id="template-preview-content"></div>
+  </dialog>
   <!-- ================================================================
        TOAST NOTIFICATIONS CONTAINER
        ================================================================ -->
-  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+  <div class="toast-container df-system" id="toast-container" aria-live="polite"></div>
 
   <!-- ================================================================
        CREATE NEW FORM MODAL DIALOG
        ================================================================ -->
-  <div class="dialog-overlay" id="create-form-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="create-form-dialog-title">
+  <dialog class="df-system workspace-dialog dialog-overlay" id="create-form-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="create-form-dialog-title">
     <div class="dialog">
       <form id="create-form-element" novalidate>
         <div class="dialog-header">
-          <h3 class="dialog-title" id="create-form-dialog-title">Create New Form</h3>
+          <h3 class="dialog-title" id="create-form-dialog-title">Create form</h3>
           <button type="button" class="dialog-close" id="create-form-btn-close" aria-label="Close dialog">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
         <div class="dialog-body">
           <div class="form-group" style="margin-bottom: var(--space-4);">
-            <label class="form-label" for="new-form-name">Form Name <span class="required-mark">*</span></label>
-            <input type="text" id="new-form-name" class="form-input" placeholder="e.g. Monthly Expense Tracker" required maxlength="100" autocomplete="off">
+            <label class="form-label" for="new-form-name">Form name <span class="required-mark">*</span></label>
+            <input type="text" id="new-form-name" class="form-input" placeholder="e.g. Monthly Expense Tracker" required maxlength="100" autocomplete="off" aria-describedby="new-form-name-error">
             <span class="form-error" id="new-form-name-error" style="display: none;">
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
               <span class="error-text">Form name is required.</span>
@@ -834,10 +641,11 @@
           </div>
           <div class="form-group">
             <label class="form-label" for="new-form-description">Description <span class="text-tertiary" style="font-weight: normal; font-size: var(--text-xs);">(Optional)</span></label>
-            <textarea id="new-form-description" class="form-textarea" placeholder="Briefly describe what this form collects..." rows="3" maxlength="300"></textarea>
-            <span class="form-hint">A helpful description to identify your workspace.</span>
+            <textarea id="new-form-description" class="form-textarea" placeholder="Briefly describe what this form collects..." rows="3" maxlength="300" aria-describedby="new-form-desc-help"></textarea>
+            <span class="form-hint" id="new-form-desc-help">Respondents see this before the questions.</span>
           </div>
         </div>
+        <p id="create-form-feedback" role="alert"></p>
         <div class="dialog-footer">
           <button type="button" class="btn btn-secondary" id="create-form-btn-cancel">Cancel</button>
           <button type="submit" class="btn btn-primary" id="create-form-btn-submit">
@@ -847,45 +655,12 @@
         </div>
       </form>
     </div>
-  </div>
-
-  <!-- ================================================================
-       RENAME FORM MODAL DIALOG
-       ================================================================ -->
-  <div class="dialog-overlay" id="rename-form-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rename-form-dialog-title">
-    <div class="dialog">
-      <form id="rename-form-element" novalidate>
-        <input type="hidden" id="rename-form-id">
-        <div class="dialog-header">
-          <h3 class="dialog-title" id="rename-form-dialog-title">Rename Workspace</h3>
-          <button type="button" class="dialog-close" id="rename-form-btn-close" aria-label="Close dialog">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>
-        <div class="dialog-body">
-          <div class="form-group">
-            <label class="form-label" for="rename-form-name">Workspace Name <span class="required-mark">*</span></label>
-            <input type="text" id="rename-form-name" class="form-input" placeholder="e.g. Monthly Expense Tracker" required maxlength="100" autocomplete="off">
-            <span class="form-error" id="rename-form-name-error" style="display: none;">
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-              <span class="error-text">Workspace name is required.</span>
-            </span>
-          </div>
-        </div>
-        <div class="dialog-footer">
-          <button type="button" class="btn btn-secondary" id="rename-form-btn-cancel">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="rename-form-btn-submit">
-            <span>Save Changes</span>
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
+  </dialog>
 
   <!-- ================================================================
        REUSABLE CONFIRMATION DIALOG
        ================================================================ -->
-  <div class="dialog-overlay" id="confirm-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+  <dialog class="df-system workspace-dialog dialog-overlay" id="confirm-dialog" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
     <div class="dialog">
       <div class="dialog-header">
         <h3 class="dialog-title" id="dialog-title">Confirm Action</h3>
@@ -901,32 +676,33 @@
         <button type="button" class="btn btn-danger" id="dialog-btn-confirm">Confirm</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- ================================================================
        FORM BUILDER PREVIEW MODAL
        ================================================================ -->
-  <div class="dialog-overlay" id="builder-preview-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="builder-preview-title">
-    <div class="dialog" style="max-width: 640px;">
-      <div class="dialog-header">
-        <div style="display: flex; align-items: center; gap: var(--space-2);">
-          <h3 class="dialog-title" id="builder-preview-title">Form Preview</h3>
-          <span class="badge badge-primary">Test Mode</span>
-        </div>
-        <button type="button" class="dialog-close" id="builder-preview-btn-close" aria-label="Close preview modal">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <div class="dialog-body" style="max-height: 70vh; overflow-y: auto;">
-        <div id="builder-preview-content">
-          <!-- Rendered dynamically via builder.js -->
-        </div>
-      </div>
-      <div class="dialog-footer">
-        <button type="button" class="btn btn-secondary" id="builder-preview-btn-dismiss">Close Preview</button>
-      </div>
+  <dialog class="df-system df-dialog tidal-builder-preview" data-theme="light" id="builder-preview-modal" aria-labelledby="builder-preview-title">
+    <header class="builder-preview-header"><h2 id="builder-preview-title">Respondent preview</h2><button type="button" class="df-button" id="builder-preview-btn-close">Return to editing</button></header>
+    <div id="builder-preview-content"></div>
+    <button type="button" class="df-button" id="builder-preview-btn-dismiss">Close preview</button>
+  </dialog>
+
+  <dialog id="response-delete-dialog" class="df-system df-dialog tidal-response-dialog" aria-labelledby="response-delete-title" aria-describedby="response-delete-description">
+    <h2 id="response-delete-title">Delete response?</h2>
+    <p id="response-delete-description"></p>
+    <p id="response-delete-error" class="df-error" role="alert" hidden></p>
+    <div class="response-dialog-actions">
+      <button type="button" id="response-delete-cancel" class="df-button" autofocus>Keep response</button>
+      <button type="button" id="response-delete-confirm" class="df-button df-button--danger">Delete response</button>
     </div>
-  </div>
+  </dialog>
+
+  <dialog id="forms-editor-dialog" class="df-system df-dialog tidal-forms-dialog" data-theme="light" aria-labelledby="forms-editor-title" aria-describedby="forms-editor-note">
+    <form id="forms-editor-form" novalidate><h2 id="forms-editor-title">Create a local form</h2><p id="forms-editor-note" class="df-help">Saved only in this browser and profile.</p><label for="forms-editor-name">Form name</label><input id="forms-editor-name" class="df-input" type="text" required maxlength="100" aria-describedby="forms-editor-error" autocomplete="off"><div id="forms-editor-description-group"><label for="forms-editor-description">Description (optional)</label><textarea id="forms-editor-description" class="df-input" maxlength="300" rows="3"></textarea></div><p id="forms-editor-error" class="df-error" role="alert"></p><div class="forms-dialog-actions"><button type="button" id="forms-editor-cancel" class="df-button">Cancel</button><button type="submit" class="df-button df-button--primary" id="forms-editor-submit">Save form</button></div></form>
+  </dialog>
+  <dialog id="forms-delete-dialog" class="df-system df-dialog tidal-forms-dialog" data-theme="light" aria-labelledby="forms-delete-title" aria-describedby="forms-delete-description forms-delete-error">
+    <h2 id="forms-delete-title">Delete form?</h2><p id="forms-delete-description"></p><p id="forms-delete-error" class="df-error" role="alert"></p><div class="forms-dialog-actions"><button type="button" id="forms-delete-cancel" class="df-button">Keep form</button><button type="button" id="forms-delete-confirm" class="df-button df-button--danger">Delete form and records</button></div>
+  </dialog>
 
   <!-- Main JavaScript Module Entry -->
   <script type="module" src="js/app.js"></script>

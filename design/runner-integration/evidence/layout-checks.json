@@ -1,0 +1,289 @@
+{
+  "checks": [
+    {
+      "name": "light 320 short layout",
+      "passed": true
+    },
+    {
+      "name": "light 320 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "light 320 long layout",
+      "passed": true
+    },
+    {
+      "name": "light 320 empty layout",
+      "passed": true
+    },
+    {
+      "name": "light 390 short layout",
+      "passed": true
+    },
+    {
+      "name": "light 390 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "light 390 long layout",
+      "passed": true
+    },
+    {
+      "name": "light 390 empty layout",
+      "passed": true
+    },
+    {
+      "name": "light 768 short layout",
+      "passed": true
+    },
+    {
+      "name": "light 768 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "light 768 long layout",
+      "passed": true
+    },
+    {
+      "name": "light 768 empty layout",
+      "passed": true
+    },
+    {
+      "name": "light 844 short layout",
+      "passed": true
+    },
+    {
+      "name": "light 844 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "light 844 long layout",
+      "passed": true
+    },
+    {
+      "name": "light 844 empty layout",
+      "passed": true
+    },
+    {
+      "name": "light 1024 short layout",
+      "passed": true
+    },
+    {
+      "name": "light 1024 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "light 1024 long layout",
+      "passed": true
+    },
+    {
+      "name": "light 1024 empty layout",
+      "passed": true
+    },
+    {
+      "name": "light 1100 short layout",
+      "passed": true
+    },
+    {
+      "name": "light 1100 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "light 1100 long layout",
+      "passed": true
+    },
+    {
+      "name": "light 1100 empty layout",
+      "passed": true
+    },
+    {
+      "name": "light 1440 short layout",
+      "passed": true
+    },
+    {
+      "name": "light 1440 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "light 1440 long layout",
+      "passed": true
+    },
+    {
+      "name": "light 1440 empty layout",
+      "passed": true
+    },
+    {
+      "name": "light 1920 short layout",
+      "passed": true
+    },
+    {
+      "name": "light 1920 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "light 1920 long layout",
+      "passed": true
+    },
+    {
+      "name": "light 1920 empty layout",
+      "passed": true
+    },
+    {
+      "name": "dark 320 short layout",
+      "passed": true
+    },
+    {
+      "name": "dark 320 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "dark 320 long layout",
+      "passed": true
+    },
+    {
+      "name": "dark 320 empty layout",
+      "passed": true
+    },
+    {
+      "name": "dark 390 short layout",
+      "passed": true
+    },
+    {
+      "name": "dark 390 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "dark 390 long layout",
+      "passed": true
+    },
+    {
+      "name": "dark 390 empty layout",
+      "passed": true
+    },
+    {
+      "name": "dark 768 short layout",
+      "passed": true
+    },
+    {
+      "name": "dark 768 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "dark 768 long layout",
+      "passed": true
+    },
+    {
+      "name": "dark 768 empty layout",
+      "passed": true
+    },
+    {
+      "name": "dark 844 short layout",
+      "passed": true
+    },
+    {
+      "name": "dark 844 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "dark 844 long layout",
+      "passed": true
+    },
+    {
+      "name": "dark 844 empty layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1024 short layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1024 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1024 long layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1024 empty layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1100 short layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1100 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1100 long layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1100 empty layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 short layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 long layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 empty layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 short layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 multiline layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 long layout",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 empty layout",
+      "passed": true
+    },
+    {
+      "name": "layout rendering preserves form and response bytes",
+      "passed": true
+    },
+    {
+      "name": "validation moves focus to required answer",
+      "passed": true
+    },
+    {
+      "name": "responsive transitions retain entered answers",
+      "passed": true
+    },
+    {
+      "name": "failed write retains answer and shows error",
+      "passed": true
+    },
+    {
+      "name": "retry persists one real response",
+      "passed": true
+    },
+    {
+      "name": "enlarged text remains stacked and reflows",
+      "passed": true
+    },
+    {
+      "name": "no browser exceptions",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

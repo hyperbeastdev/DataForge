@@ -104,3 +104,7 @@ Still needed: application regression tests for the audit's persistence/validatio
 - Keep service secrets in environment-specific platform secret stores. Browser-public identifiers are not authorization controls; backend policies remain necessary. Configure scoped credentials only when those services are separately authorized.
 
 No Vercel or Supabase connection, environment provisioning, deployment, or application functionality change is part of this setup.
+
+## Design foundation validation addition
+
+The existing Repository validation job also runs `node --test tests/design-system.test.mjs`: contrast budgets, temporary draft/preview contracts and static component-reference assets. The merged eight Foundation Reliability tests remain in that job. Browser-tool checks in `design/system/verify-browser.js` are separate manual/tool-assisted verification; CI does not run them or certify visual correctness. See `design/system/README.md` for evidence and limits. No check-name or branch-protection change is needed.

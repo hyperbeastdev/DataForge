@@ -1,0 +1,373 @@
+{
+  "checks": [
+    {
+      "name": "light 320 landing correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 320 landing page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 320 workspace correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 320 workspace page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 320 runner correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 320 runner page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 390 landing correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 390 landing page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 390 workspace correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 390 workspace page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 390 runner correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 390 runner page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 844 landing correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 844 landing page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 844 workspace correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 844 workspace page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 844 runner correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 844 runner page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 768 landing correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 768 landing page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 768 workspace correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 768 workspace page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 768 runner correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 768 runner page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 1440 landing correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 1440 landing page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 1440 workspace correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 1440 workspace page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 1440 runner correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 1440 runner page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 1920 landing correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 1920 landing page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 1920 workspace correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 1920 workspace page reflows",
+      "passed": true
+    },
+    {
+      "name": "light 1920 runner correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "light 1920 runner page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 320 landing correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 320 landing page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 320 workspace correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 320 workspace page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 320 runner correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 320 runner page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 390 landing correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 390 landing page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 390 workspace correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 390 workspace page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 390 runner correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 390 runner page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 844 landing correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 844 landing page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 844 workspace correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 844 workspace page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 844 runner correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 844 runner page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 768 landing correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 768 landing page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 768 workspace correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 768 workspace page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 768 runner correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 768 runner page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 landing correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 landing page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 workspace correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 workspace page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 runner correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 runner page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 landing correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 landing page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 workspace correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 workspace page reflows",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 runner correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "dark 1920 runner page reflows",
+      "passed": true
+    },
+    {
+      "name": "explicit Light overrides dark OS correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "explicit Light overrides dark OS page reflows",
+      "passed": true
+    },
+    {
+      "name": "explicit choice retained on reload correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "explicit choice retained on reload page reflows",
+      "passed": true
+    },
+    {
+      "name": "restore device appearance correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "restore device appearance page reflows",
+      "passed": true
+    },
+    {
+      "name": "brand link remains keyboard operable",
+      "passed": true
+    },
+    {
+      "name": "builder shared branding correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "builder shared branding page reflows",
+      "passed": true
+    },
+    {
+      "name": "Responses shared branding correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "Responses shared branding page reflows",
+      "passed": true
+    },
+    {
+      "name": "component preview own Light theme overrides ancestor correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "component preview own Light theme overrides ancestor page reflows",
+      "passed": true
+    },
+    {
+      "name": "component preview Dark variant correct loaded logo and accessible name",
+      "passed": true
+    },
+    {
+      "name": "component preview Dark variant page reflows",
+      "passed": true
+    },
+    {
+      "name": "branding and navigation preserve form/record bytes",
+      "passed": true
+    },
+    {
+      "name": "favicon and touch icon load",
+      "passed": true
+    },
+    {
+      "name": "light logo works before JavaScript",
+      "passed": true
+    },
+    {
+      "name": "dark logo works before JavaScript",
+      "passed": true
+    },
+    {
+      "name": "no browser or asset errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

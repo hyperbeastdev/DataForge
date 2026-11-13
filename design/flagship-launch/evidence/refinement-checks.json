@@ -1,0 +1,353 @@
+{
+  "checks": [
+    {
+      "name": "System default without initial storage write",
+      "passed": true
+    },
+    {
+      "name": "landing dark theme explicitly selected",
+      "passed": true
+    },
+    {
+      "name": "theme switch animates SVG rotation",
+      "passed": true
+    },
+    {
+      "name": "theme writes retain unrelated settings",
+      "passed": true
+    },
+    {
+      "name": "landing reload keeps explicit choice",
+      "passed": true
+    },
+    {
+      "name": "explicit choice overrides OS",
+      "passed": true
+    },
+    {
+      "name": "manual landing theme keeps one icon only",
+      "passed": true
+    },
+    {
+      "name": "Settings reflects saved override",
+      "passed": true
+    },
+    {
+      "name": "Settings restores automatic appearance on landing",
+      "passed": true
+    },
+    {
+      "name": "System responds to OS changes",
+      "passed": true
+    },
+    {
+      "name": "light 320 intermediate 0.48",
+      "passed": true
+    },
+    {
+      "name": "light 320 intermediate 0.51",
+      "passed": true
+    },
+    {
+      "name": "light 320 intermediate 0.56",
+      "passed": true
+    },
+    {
+      "name": "light 320 intermediate 0.59",
+      "passed": true
+    },
+    {
+      "name": "light 320 intermediate 0.599",
+      "passed": true
+    },
+    {
+      "name": "light 320 intermediate 0.6",
+      "passed": true
+    },
+    {
+      "name": "light 320 intermediate 0.61",
+      "passed": true
+    },
+    {
+      "name": "light 320 intermediate 0.59",
+      "passed": true
+    },
+    {
+      "name": "light 320 intermediate 0.56",
+      "passed": true
+    },
+    {
+      "name": "light 390 intermediate 0.48",
+      "passed": true
+    },
+    {
+      "name": "light 390 intermediate 0.51",
+      "passed": true
+    },
+    {
+      "name": "light 390 intermediate 0.56",
+      "passed": true
+    },
+    {
+      "name": "light 390 intermediate 0.59",
+      "passed": true
+    },
+    {
+      "name": "light 390 intermediate 0.599",
+      "passed": true
+    },
+    {
+      "name": "light 390 intermediate 0.6",
+      "passed": true
+    },
+    {
+      "name": "light 390 intermediate 0.61",
+      "passed": true
+    },
+    {
+      "name": "light 390 intermediate 0.59",
+      "passed": true
+    },
+    {
+      "name": "light 390 intermediate 0.56",
+      "passed": true
+    },
+    {
+      "name": "light 1440 intermediate 0.48",
+      "passed": true
+    },
+    {
+      "name": "light 1440 intermediate 0.51",
+      "passed": true
+    },
+    {
+      "name": "light 1440 intermediate 0.56",
+      "passed": true
+    },
+    {
+      "name": "light 1440 intermediate 0.59",
+      "passed": true
+    },
+    {
+      "name": "light 1440 intermediate 0.599",
+      "passed": true
+    },
+    {
+      "name": "light 1440 intermediate 0.6",
+      "passed": true
+    },
+    {
+      "name": "light 1440 intermediate 0.61",
+      "passed": true
+    },
+    {
+      "name": "light 1440 intermediate 0.59",
+      "passed": true
+    },
+    {
+      "name": "light 1440 intermediate 0.56",
+      "passed": true
+    },
+    {
+      "name": "dark 320 intermediate 0.48",
+      "passed": true
+    },
+    {
+      "name": "dark 320 intermediate 0.51",
+      "passed": true
+    },
+    {
+      "name": "dark 320 intermediate 0.56",
+      "passed": true
+    },
+    {
+      "name": "dark 320 intermediate 0.59",
+      "passed": true
+    },
+    {
+      "name": "dark 320 intermediate 0.599",
+      "passed": true
+    },
+    {
+      "name": "dark 320 intermediate 0.6",
+      "passed": true
+    },
+    {
+      "name": "dark 320 intermediate 0.61",
+      "passed": true
+    },
+    {
+      "name": "dark 320 intermediate 0.59",
+      "passed": true
+    },
+    {
+      "name": "dark 320 intermediate 0.56",
+      "passed": true
+    },
+    {
+      "name": "dark 390 intermediate 0.48",
+      "passed": true
+    },
+    {
+      "name": "dark 390 intermediate 0.51",
+      "passed": true
+    },
+    {
+      "name": "dark 390 intermediate 0.56",
+      "passed": true
+    },
+    {
+      "name": "dark 390 intermediate 0.59",
+      "passed": true
+    },
+    {
+      "name": "dark 390 intermediate 0.599",
+      "passed": true
+    },
+    {
+      "name": "dark 390 intermediate 0.6",
+      "passed": true
+    },
+    {
+      "name": "dark 390 intermediate 0.61",
+      "passed": true
+    },
+    {
+      "name": "dark 390 intermediate 0.59",
+      "passed": true
+    },
+    {
+      "name": "dark 390 intermediate 0.56",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 intermediate 0.48",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 intermediate 0.51",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 intermediate 0.56",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 intermediate 0.59",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 intermediate 0.599",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 intermediate 0.6",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 intermediate 0.61",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 intermediate 0.59",
+      "passed": true
+    },
+    {
+      "name": "dark 1440 intermediate 0.56",
+      "passed": true
+    },
+    {
+      "name": "enabling reduced motion cancels icon animation",
+      "passed": true
+    },
+    {
+      "name": "reduced motion toggle stays static",
+      "passed": true
+    },
+    {
+      "name": "workspace has icon control and no theme select",
+      "passed": true
+    },
+    {
+      "name": "workspace toggle applies shared theme",
+      "passed": true
+    },
+    {
+      "name": "runner header keeps one icon only",
+      "passed": true
+    },
+    {
+      "name": "runner answers survive theme change",
+      "passed": true
+    },
+    {
+      "name": "runner retains respondent-only shell",
+      "passed": true
+    },
+    {
+      "name": "theme changes preserve form and response bytes",
+      "passed": true
+    },
+    {
+      "name": "failed preference save remains truthful",
+      "passed": true
+    },
+    {
+      "name": "retry persists selected theme and restores toggle focus",
+      "passed": true
+    },
+    {
+      "name": "malformed settings are never overwritten",
+      "passed": true
+    },
+    {
+      "name": "light header 320 fits with icon alone",
+      "passed": true
+    },
+    {
+      "name": "light header 390 fits with icon alone",
+      "passed": true
+    },
+    {
+      "name": "light header 844 fits with icon alone",
+      "passed": true
+    },
+    {
+      "name": "light header 1440 fits with icon alone",
+      "passed": true
+    },
+    {
+      "name": "dark header 320 fits with icon alone",
+      "passed": true
+    },
+    {
+      "name": "dark header 390 fits with icon alone",
+      "passed": true
+    },
+    {
+      "name": "dark header 844 fits with icon alone",
+      "passed": true
+    },
+    {
+      "name": "dark header 1440 fits with icon alone",
+      "passed": true
+    },
+    {
+      "name": "theme header reflows at 200% text",
+      "passed": true
+    },
+    {
+      "name": "keyboard toggle retains focus and accessible action",
+      "passed": true
+    },
+    {
+      "name": "rapid theme toggles finish with one visible icon",
+      "passed": true
+    },
+    {
+      "name": "no browser errors",
+      "passed": true
+    }
+  ],
+  "errors": []
+}

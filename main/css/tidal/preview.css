@@ -1,0 +1,52 @@
+/* Preview-only migration bridge. No application page imports this file. */
+.tidal-preview {
+  --color-bg:var(--df-surface); --color-surface:var(--df-canvas); --color-surface-raised:var(--df-raised);
+  --color-text:var(--df-text); --color-text-secondary:var(--df-muted); --color-text-tertiary:var(--df-muted); --color-text-inverse:var(--df-on-action);
+  --color-border:var(--df-divider); --color-border-strong:var(--df-control);
+  --color-primary:var(--df-action); --color-primary-hover:var(--df-action-hover); --color-primary-light:var(--df-selected);
+  --color-primary-50:var(--df-selected); --color-primary-100:var(--df-selected); --color-primary-600:var(--df-action); --color-primary-700:var(--df-action-hover);
+  --color-gray-50:var(--df-subtle); --color-gray-100:var(--df-subtle); --color-gray-200:var(--df-divider); --color-gray-300:var(--df-control);
+  --color-gray-400:var(--df-muted); --color-gray-500:var(--df-muted); --color-gray-600:var(--df-muted); --color-gray-700:var(--df-text); --color-gray-900:var(--df-text);
+  --color-success-50:var(--df-success-bg); --color-success-100:var(--df-success-bg); --color-success-500:var(--df-success); --color-success-600:var(--df-success); --color-success-700:var(--df-success);
+  --color-danger-50:var(--df-danger-bg); --color-danger-100:var(--df-danger-bg); --color-danger-500:var(--df-danger); --color-danger-600:var(--df-danger); --color-danger-700:var(--df-danger);
+  --color-warning-50:var(--df-warning-bg); --color-warning-100:var(--df-warning-bg); --color-warning-500:var(--df-warning); --color-warning-600:var(--df-warning);
+  --color-info-50:var(--df-info-bg); --color-info-500:var(--df-info); --color-info-600:var(--df-info);
+  --font-family:var(--df-font); --font-mono:var(--df-mono); --text-base:1rem; --text-sm:.875rem; --text-xs:.8125rem;
+  --radius-md:var(--df-radius-control); --radius-lg:var(--df-radius-panel); --focus-ring-color:var(--df-focus);
+  --duration-fast:var(--df-fast); --duration-normal:var(--df-panel);
+  min-height:100vh; overflow-x:visible;
+}
+.tidal-preview .preview-page { max-width:68rem; }
+.tidal-preview .preview-subtitle { margin-bottom:var(--df-space-4); }
+.tidal-preview .preview-title { letter-spacing:-.035em; }
+.tidal-preview .preview-theme-label { display:grid; gap:.5rem; max-width:16rem; }
+.tidal-preview #preview-status { margin:1rem 0 2rem; color:var(--df-muted); }
+.tidal-preview .preview-section { border-top:1px solid var(--df-divider); padding-top:var(--df-space-6); }
+.tidal-preview .preview-section-desc { line-height:1.6; }
+.tidal-preview :is(.btn,.form-label,.sidebar-link) { min-height:var(--df-target); }
+.tidal-preview .btn-sm { font-size:var(--df-text-sm); }
+.tidal-preview .btn-danger { color:var(--df-danger); background:var(--df-danger-bg); border-color:var(--df-danger); }
+.tidal-preview .btn-primary:hover { color:var(--df-on-action); }
+.tidal-preview .form-radio-group { flex-wrap:wrap; }
+.tidal-preview .toggle { min-height:var(--df-target); }
+.tidal-preview .toggle-input:focus-visible + .toggle-track { outline-color:var(--df-focus); }
+.tidal-preview .preview-grid-2,.tidal-preview .preview-grid-3,.tidal-preview .preview-grid-4 { min-width:0; }
+.tidal-preview .preview-grid-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.tidal-preview .preview-grid-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.tidal-preview .card { min-width:0; }
+.tidal-preview .card-title { white-space:normal; overflow-wrap:anywhere; }
+.tidal-preview .preview-sidebar-demo { width:min(100%,20rem); height:auto; }
+.tidal-preview .preview-sidebar-demo .sidebar { position:static; transform:none; height:auto; width:100%; box-shadow:none; }
+.tidal-preview .sidebar-link.active { color:var(--df-on-action); }
+.tidal-preview .sidebar-logo { color:var(--df-on-action); }
+.tidal-preview .toast { max-width:100%; width:100%; }
+.tidal-preview .toast-dismiss { min-width:var(--df-target); min-height:var(--df-target); }
+.tidal-preview .df-dialog h3,.tidal-preview .df-dialog p { margin-bottom:var(--df-space-4); }
+.tidal-preview .preview-skip { position:absolute; top:-10rem; left:1rem; padding:1rem; z-index:100; background:var(--df-surface); }
+.tidal-preview .preview-skip:focus { top:1rem; }
+@media(max-width:48rem) { .tidal-preview .preview-grid-2 { grid-template-columns:1fr; } .tidal-preview .preview-grid-4 { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:25rem) { .tidal-preview .preview-grid-4 { grid-template-columns:1fr; } .tidal-preview .preview-page { padding:1.5rem 1rem 3rem; } }
+.tidal-preview .df-dialog { margin:auto; }
+.tidal-preview .toggle-track::after { background:var(--df-on-action); }
+
+html.tidal-preview-document { overflow-x:visible; }

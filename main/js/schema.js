@@ -1,3 +1,4 @@
+import { fieldErrors } from './field-rules.js';
 /**
  * DataForge Schema Layer & Template Registry
  * 
@@ -10,138 +11,8 @@
  * WORKSPACE -> Schema -> Fields -> Records
  */
 
-/**
- * Built-in template registry.
- * Exactly 3 calibrated templates according to the project blueprint.
- * These demonstrate system reuse and are distinct from user-created forms.
- */
-export const BUILTIN_TEMPLATES = [
-  {
-    id: 'template_expense_tracker',
-    name: 'Expense Tracker',
-    description: 'Track daily expenses, categorize transactions, and monitor spending habits.',
-    category: 'Finance',
-    fields: [
-      {
-        id: 'f_amount',
-        label: 'Amount',
-        type: 'number',
-        required: true,
-        placeholder: '0.00',
-        min: 0,
-        step: 0.01
-      },
-      {
-        id: 'f_category',
-        label: 'Category',
-        type: 'select',
-        required: true,
-        options: ['Food & Dining', 'Transportation', 'Shopping', 'Bills & Utilities', 'Entertainment', 'Health', 'Other']
-      },
-      {
-        id: 'f_date',
-        label: 'Date',
-        type: 'date',
-        required: true
-      },
-      {
-        id: 'f_payment_method',
-        label: 'Payment Method',
-        type: 'radio',
-        required: true,
-        options: ['UPI', 'Credit Card', 'Debit Card', 'Cash', 'Net Banking']
-      },
-      {
-        id: 'f_description',
-        label: 'Description',
-        type: 'text',
-        required: false,
-        placeholder: 'What was this expense for?'
-      }
-    ]
-  },
-  {
-    id: 'template_study_log',
-    name: 'Study Log',
-    description: 'Record focused study sessions, subjects, durations, and learning difficulty.',
-    category: 'Education',
-    fields: [
-      {
-        id: 'f_subject',
-        label: 'Subject',
-        type: 'text',
-        required: true,
-        placeholder: 'e.g. Data Structures, Physics'
-      },
-      {
-        id: 'f_hours',
-        label: 'Duration (Hours)',
-        type: 'number',
-        required: true,
-        placeholder: '1.5',
-        min: 0.1,
-        step: 0.5
-      },
-      {
-        id: 'f_date',
-        label: 'Date',
-        type: 'date',
-        required: true
-      },
-      {
-        id: 'f_topic',
-        label: 'Topic Covered',
-        type: 'text',
-        required: false,
-        placeholder: 'e.g. Binary Search Trees'
-      },
-      {
-        id: 'f_difficulty',
-        label: 'Difficulty',
-        type: 'select',
-        required: true,
-        options: ['Easy', 'Medium', 'Hard']
-      }
-    ]
-  },
-  {
-    id: 'template_feedback',
-    name: 'Feedback Survey',
-    description: 'Gather user ratings, feedback categories, written comments, and recommendations.',
-    category: 'Product',
-    fields: [
-      {
-        id: 'f_rating',
-        label: 'Overall Rating',
-        type: 'rating',
-        required: true,
-        min: 1,
-        max: 5
-      },
-      {
-        id: 'f_category',
-        label: 'Feedback Category',
-        type: 'select',
-        required: true,
-        options: ['General Experience', 'User Interface', 'Feature Request', 'Bug Report', 'Performance']
-      },
-      {
-        id: 'f_comment',
-        label: 'Comments & Suggestions',
-        type: 'textarea',
-        required: true,
-        placeholder: 'Share your thoughts or suggestions...'
-      },
-      {
-        id: 'f_recommend',
-        label: 'Would you recommend this to others?',
-        type: 'radio',
-        required: true,
-        options: ['Definitely', 'Maybe', 'Not likely']
-      }
-    ]
-  }
-];
+export { TEMPLATE_CATALOG as BUILTIN_TEMPLATES } from './template-catalog.js';
+import { TEMPLATE_CATALOG as BUILTIN_TEMPLATES } from './template-catalog.js';
 
 /**
  * Supported field type metadata (exactly 8 types per Blueprint & M6 specification).
@@ -236,18 +107,11 @@ export function validateSchema(schema) {
   if (!Array.isArray(schema.fields)) {
     errors.push('Fields must be an array.');
   } else {
-    schema.fields.forEach((field, idx) => {
-      if (!field.label || typeof field.label !== 'string' || !field.label.trim()) {
-        errors.push(`Field #${idx + 1} must have a label.`);
-      }
-      if (!SUPPORTED_FIELD_TYPES.includes(field.type)) {
-        errors.push(`Field "${field.label || idx + 1}" has unsupported type "${field.type}".`);
-      }
-      if ((field.type === 'select' || field.type === 'radio')) {
-        if (!Array.isArray(field.options) || field.options.length === 0) {
-          errors.push(`Field "${field.label}" must have at least one option.`);
-        }
-      }
+    const ids = new Set();
+    schema.fields.forEach(field => {
+      errors.push(...fieldErrors(field));
+      if (field && ids.has(field.id)) errors.push('Duplicate field identifier.');
+      if (field) ids.add(field.id);
     });
   }
   return { valid: errors.length === 0, errors };

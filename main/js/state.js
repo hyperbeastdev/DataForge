@@ -1,3 +1,4 @@
+import { readWorkspace } from './workspace-data.js';
 /**
  * DataForge Application State
  * 
@@ -81,8 +82,9 @@ export function subscribe(listener) {
  */
 export function initState() {
   const storageAvailable = storage.isStorageAvailable();
-  const forms = storageAvailable ? storage.getForms() : [];
-  const recordsCount = storageAvailable ? storage.getTotalRecordCount() : 0;
+  const workspace = readWorkspace();
+  const forms = workspace.forms;
+  const recordsCount = Object.values(workspace.recordsMap).reduce((sum, records) => sum + (Array.isArray(records) ? records.length : 0), 0);
   const settings = storageAvailable ? storage.getSettings() : storage.DEFAULT_SETTINGS;
 
   setState({
@@ -97,8 +99,9 @@ export function initState() {
  * Refresh persistent data in memory (e.g. after form creation, record deletion).
  */
 export function refreshData() {
-  const forms = storage.getForms();
-  const recordsCount = storage.getTotalRecordCount();
+  const workspace = readWorkspace();
+  const forms = workspace.forms;
+  const recordsCount = Object.values(workspace.recordsMap).reduce((sum, records) => sum + (Array.isArray(records) ? records.length : 0), 0);
   setState({
     forms,
     recordsCount

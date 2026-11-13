@@ -1,0 +1,607 @@
+{
+  "browser": "157.0.8103.51",
+  "checks": [
+    {
+      "name": "initial successful read shows zero responses",
+      "passed": true
+    },
+    {
+      "name": "real runner is free of administrator navigation",
+      "passed": true
+    },
+    {
+      "name": "real builder rename retains field identity",
+      "passed": true
+    },
+    {
+      "name": "three actual submissions persisted to the existing key",
+      "passed": true
+    },
+    {
+      "name": "unified shell marks Responses current",
+      "passed": true
+    },
+    {
+      "name": "response list entry focus",
+      "passed": true
+    },
+    {
+      "name": "Forms action opens the matching response collection",
+      "passed": true
+    },
+    {
+      "name": "scope uses saved form ID",
+      "passed": true
+    },
+    {
+      "name": "renamed question has two historically correct columns",
+      "passed": true
+    },
+    {
+      "name": "answer search limits results to the matched record",
+      "passed": true
+    },
+    {
+      "name": "no search results distinguish real submissions from empty storage",
+      "passed": true
+    },
+    {
+      "name": "clear search restores focus",
+      "passed": true
+    },
+    {
+      "name": "oldest sort changes record order",
+      "passed": true
+    },
+    {
+      "name": "detail route retains form and record identity",
+      "passed": true
+    },
+    {
+      "name": "detail entry focus",
+      "passed": true
+    },
+    {
+      "name": "detail uses the submitted label and retains zero",
+      "passed": true
+    },
+    {
+      "name": "created timestamp rendered with its original machine value",
+      "passed": true
+    },
+    {
+      "name": "light confirmation uses Tidal theme and safe focus",
+      "passed": true
+    },
+    {
+      "name": "return restores prior search and opening row focus",
+      "passed": true
+    },
+    {
+      "name": "browser Back reopens record",
+      "passed": true
+    },
+    {
+      "name": "record detail survives reload",
+      "passed": true
+    },
+    {
+      "name": "browsing does not rewrite stored bytes",
+      "passed": true
+    },
+    {
+      "name": "malformed records and groups are counted separately",
+      "passed": true
+    },
+    {
+      "name": "last page stops forward pagination and maintains focus",
+      "passed": true
+    },
+    {
+      "name": "form-name sort resets to first page",
+      "passed": true
+    },
+    {
+      "name": "missing form preserves readable associated response",
+      "passed": true
+    },
+    {
+      "name": "missing form detail shows preserved answer and source ID",
+      "passed": true
+    },
+    {
+      "name": "missing form with no records differs from valid empty scope",
+      "passed": true
+    },
+    {
+      "name": "ambiguous direct detail has no destructive action",
+      "passed": true
+    },
+    {
+      "name": "legacy answers do not inherit current question labels",
+      "passed": true
+    },
+    {
+      "name": "detail differentiates blank, zero, false, null, empty list and unstored value",
+      "passed": true
+    },
+    {
+      "name": "removed and long answers, metadata and missing timestamps are visible",
+      "passed": true
+    },
+    {
+      "name": "stored markup renders as text",
+      "passed": true
+    },
+    {
+      "name": "reading legacy and malformed data preserves original bytes",
+      "passed": true
+    },
+    {
+      "name": "light list reflow 320",
+      "passed": true
+    },
+    {
+      "name": "light detail reflow 320",
+      "passed": true
+    },
+    {
+      "name": "light list reflow 390",
+      "passed": true
+    },
+    {
+      "name": "light detail reflow 390",
+      "passed": true
+    },
+    {
+      "name": "light list reflow 768",
+      "passed": true
+    },
+    {
+      "name": "light wide columns scroll inside table",
+      "passed": true
+    },
+    {
+      "name": "light detail reflow 768",
+      "passed": true
+    },
+    {
+      "name": "light list reflow 844",
+      "passed": true
+    },
+    {
+      "name": "light detail reflow 844",
+      "passed": true
+    },
+    {
+      "name": "light list reflow 1024",
+      "passed": true
+    },
+    {
+      "name": "light detail reflow 1024",
+      "passed": true
+    },
+    {
+      "name": "light list reflow 1440",
+      "passed": true
+    },
+    {
+      "name": "light rendered list text contrast at least 4.5:1",
+      "passed": true
+    },
+    {
+      "name": "light detail reflow 1440",
+      "passed": true
+    },
+    {
+      "name": "light list reflow 1920",
+      "passed": true
+    },
+    {
+      "name": "light detail reflow 1920",
+      "passed": true
+    },
+    {
+      "name": "dark list reflow 320",
+      "passed": true
+    },
+    {
+      "name": "dark detail reflow 320",
+      "passed": true
+    },
+    {
+      "name": "dark list reflow 390",
+      "passed": true
+    },
+    {
+      "name": "dark detail reflow 390",
+      "passed": true
+    },
+    {
+      "name": "dark list reflow 768",
+      "passed": true
+    },
+    {
+      "name": "dark wide columns scroll inside table",
+      "passed": true
+    },
+    {
+      "name": "dark detail reflow 768",
+      "passed": true
+    },
+    {
+      "name": "dark list reflow 844",
+      "passed": true
+    },
+    {
+      "name": "dark detail reflow 844",
+      "passed": true
+    },
+    {
+      "name": "dark list reflow 1024",
+      "passed": true
+    },
+    {
+      "name": "dark detail reflow 1024",
+      "passed": true
+    },
+    {
+      "name": "dark list reflow 1440",
+      "passed": true
+    },
+    {
+      "name": "dark rendered list text contrast at least 4.5:1",
+      "passed": true
+    },
+    {
+      "name": "dark detail reflow 1440",
+      "passed": true
+    },
+    {
+      "name": "dark list reflow 1920",
+      "passed": true
+    },
+    {
+      "name": "dark detail reflow 1920",
+      "passed": true
+    },
+    {
+      "name": "keyboard can scroll wide table and tab to a visible inset focus ring",
+      "passed": true
+    },
+    {
+      "name": "200% root text scaling reflows the controls and mobile list",
+      "passed": true
+    },
+    {
+      "name": "forced colors preserves a visible list focus outline",
+      "passed": true
+    },
+    {
+      "name": "mobile keyboard navigation opens full detail",
+      "passed": true
+    },
+    {
+      "name": "mobile detail return restores list-item focus",
+      "passed": true
+    },
+    {
+      "name": "destructive dialog initially focuses Keep response",
+      "passed": true
+    },
+    {
+      "name": "dialog wraps reverse Tab to last control",
+      "passed": true
+    },
+    {
+      "name": "dialog wraps forward Tab to safe action",
+      "passed": true
+    },
+    {
+      "name": "Escape restores delete opener and preserves bytes",
+      "passed": true
+    },
+    {
+      "name": "explicit cancel makes no write",
+      "passed": true
+    },
+    {
+      "name": "failed delete leaves dialog open with retry and does not acknowledge success",
+      "passed": true
+    },
+    {
+      "name": "failed delete preserves all records byte for byte",
+      "passed": true
+    },
+    {
+      "name": "retry reports acknowledged deletion and focuses list heading",
+      "passed": true
+    },
+    {
+      "name": "only intended record removed; other values and form bytes retained",
+      "passed": true
+    },
+    {
+      "name": "deletion survives reload and count reflects retained readable records",
+      "passed": true
+    },
+    {
+      "name": "dashboard retains its existing total count across all stored groups",
+      "passed": true
+    },
+    {
+      "name": "stale confirmation refuses changed data and requires review",
+      "passed": true
+    },
+    {
+      "name": "malformed root reports read failure instead of zero responses",
+      "passed": true
+    },
+    {
+      "name": "retry recovers records without modifying saved bytes",
+      "passed": true
+    },
+    {
+      "name": "blocked storage is distinct from corruption and empty responses",
+      "passed": true
+    },
+    {
+      "name": "no uncaught application errors",
+      "passed": true
+    }
+  ],
+  "geometry": [
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "view": "list",
+      "overflow": false,
+      "mobileList": true,
+      "scrollableTable": false
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "view": "list",
+      "overflow": false,
+      "mobileList": true,
+      "scrollableTable": false
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "view": "list",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": true
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "view": "list",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": true
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "view": "list",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": true
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "view": "list",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": true
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "view": "list",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": true
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "view": "list",
+      "overflow": false,
+      "mobileList": true,
+      "scrollableTable": false
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "view": "list",
+      "overflow": false,
+      "mobileList": true,
+      "scrollableTable": false
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "view": "list",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": true
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "view": "list",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": true
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "view": "list",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": true
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "view": "list",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": true
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "view": "list",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": true
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "view": "detail",
+      "overflow": false,
+      "mobileList": false,
+      "scrollableTable": false
+    }
+  ]
+}

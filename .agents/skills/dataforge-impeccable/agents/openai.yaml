@@ -1,0 +1,6 @@
+interface:
+  display_name: "DataForge Impeccable Review"
+  short_description: "Pinned manual review of DataForge UI components"
+  default_prompt: "Use $dataforge-impeccable to review a named DataForge component against the approved system and report evidence."
+policy:
+  allow_implicit_invocation: false

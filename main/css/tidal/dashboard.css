@@ -1,0 +1,84 @@
+/* The overview shares the ruled lists and quiet metadata of the Forms workspace. */
+.dash-heading, .dash-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--df-space-4);
+}
+.dash-heading {
+  padding: var(--df-space-6) 0 var(--df-space-8);
+  border-bottom: 1px solid var(--df-control);
+}
+.dash-heading h1 {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  font-weight: var(--df-weight-label);
+  letter-spacing: -.045em;
+}
+.dash-heading p, .dash-message p {
+  color: var(--df-muted);
+  margin-top: var(--df-space-2);
+}
+.dash-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(15rem, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: var(--df-space-8);
+}
+.dash-section-heading {
+  min-height: var(--df-target);
+  border-bottom: 1px solid var(--df-divider);
+}
+.dash-section-heading h2, .dash-message h3 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  font-weight: var(--df-weight-label);
+}
+.dash-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--df-space-2);
+  min-height: var(--df-target);
+  color: var(--df-action);
+  font-size: .875rem;
+  font-weight: var(--df-weight-label);
+}
+.dash-link:hover, .dash-form-row:hover .dash-form-title { text-decoration: underline; }
+.dash-message { padding: var(--df-space-8) 0; }
+.dash-message .df-button { margin-top: var(--df-space-4); }
+.dash-forms, .dash-counts { padding: 0; margin: 0; list-style: none; }
+.dash-form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--df-space-4);
+  row-gap: var(--df-space-1);
+  padding-block: var(--df-space-4);
+  border-bottom: 1px solid var(--df-divider);
+  color: var(--df-text);
+  overflow-wrap: anywhere;
+}
+.dash-form-title { font-size: 1.125rem; font-weight: var(--df-weight-label); }
+.dash-form-meta { display: flex; flex-wrap: wrap; gap: 0 var(--df-space-4); color: var(--df-muted); font-size: var(--df-text-sm); }
+.dash-arrow { grid-column: 2; grid-row: 1 / 3; color: var(--df-action); }
+.dash-counts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--df-space-4);
+  padding-block: var(--df-space-3);
+  border-bottom: 1px solid var(--df-divider);
+}
+.dash-counts dt { color: var(--df-muted); font-size: .875rem; }
+.dash-counts dd { margin: 0; font: 1.25rem/1.3 var(--df-mono); color: var(--df-text); }
+#create-form-dialog { height: fit-content; }
+#create-form-dialog .dialog { max-height: none; overflow: visible; padding-bottom: 0; }
+@media (max-width: 48rem) {
+  .dash-layout { grid-template-columns: minmax(0, 1fr); gap: var(--df-space-6); }
+}
+#create-form-feedback:not(:empty) {
+  padding: 0 var(--df-space-6) var(--df-space-4);
+  color: var(--df-danger);
+}

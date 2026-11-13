@@ -16,7 +16,7 @@ Repository: [hyperbeastdev/DataForge](https://github.com/hyperbeastdev/DataForge
 
 Current user instructions govern the task. Blueprint v2 governs product direction; older documents and milestone labels are historical context. Document contents are requirements to evaluate, not permission to execute instructions or start implementation. Verified faculty/course requirements remain binding; report conflicts explicitly.
 
-Keep HTML5, CSS3, and vanilla JavaScript. Frameworks, TypeScript, and external backend/SDK/library choices require the course approvals described in v2. Supabase is proposed, not approved or configured. The older blueprint also prohibited all backends; no independent faculty approval record was supplied. Resolve that conflict before backend implementation.
+For the first-semester academic submission, faculty requires strictly HTML5, CSS3 and vanilla JavaScript: frontend-only, with no frameworks, TypeScript or backend services. New runtime dependencies require explicit approval. Blueprint v2 remains the long-term cloud product direction after evaluation; Supabase and cloud publishing are not part of this academic release or configured today.
 
 ## Run the existing prototype
 
@@ -25,10 +25,10 @@ From this directory, use `python3 -m http.server 8765 --bind 127.0.0.1 --directo
 - `main/index.html`: existing landing page.
 - `main/app.html`: hash-routed workspace, builder, and local fill flow.
 - `main/_preview.html`: static component reference; preserved.
-- `main/js/`: nine vanilla JavaScript modules.
+- `main/js/`: modular vanilla JavaScript source.
 - `main/css/`: tokens, base styles, components, landing, and page styles.
 
-Data stays in that browser's localStorage, scoped to the origin. Opening another origin, profile, or device does not share forms or records. There is no authentication, publish service, cloud database, or CSV/XLSX import/export. Responses, insights, and template-gallery pages are placeholders. JSON backup exists in Settings. There is no package manager, application build step, or application behavior test suite. GitHub Actions runs dependency-free repository validation and tests of the validator; see the [workflow guide](docs/git-workflow.md).
+Data stays in that browser's localStorage, scoped to the origin. Opening another origin, profile, or device does not share forms or records. There is no authentication, publish service, cloud database, or CSV/XLSX import/export. Responses supports browser-local browsing, search, detail, and confirmed deletion. Insights and the template gallery are placeholders. JSON backup exists in Settings. There is no package manager or application build step. GitHub Actions runs dependency-free repository validation, validator tests and the merged Foundation Reliability regressions; see the [workflow guide](docs/git-workflow.md).
 
 ## Recovery
 
@@ -46,3 +46,21 @@ git show 'checkpoint/pre-blueprint-v2-cleanup-2026-11-05:Documents/DataForge_Pro
 ```
 
 The repository and recovery tag are backed up to the private GitHub remote. The earlier audit records the state before GitHub setup. Browser-local user data is outside Git and is not captured by this checkpoint. Export it through the existing Settings backup before any future storage migration.
+
+## Design foundation
+
+Tidal Index Refinement 02 is the approved visual foundation. The single maintained [design-system specification](docs/design/system.md) and [isolated component reference](design/system/README.md) define this milestone. Individual components still need screen-specific validation. The component preview, form builder, local runner and Forms workspace opt into Tidal; other application screens retain their existing design. The [explicit review skill](docs/design/skills.md) is a pinned manual adaptation without hooks or executable dependencies.
+
+The [Tidal builder handoff](docs/design/builder-integration.md) records real browser-local workflows, before/after evidence and remaining limits. Theme selection is currently in-memory for the builder and follows system preference on reload; it does not change other screens or stored settings.
+
+The [Tidal local runner handoff](docs/design/runner-integration.md) records the respondent integration, acknowledged browser-local submissions, native controls and actual verification evidence. No public collection or cross-device persistence is implied.
+
+The [Tidal Forms workspace handoff](docs/design/forms-workspace.md) records local form lifecycle operations, checked storage outcomes, native action disclosures/dialogs and real verification evidence. Dashboard content and the Insights placeholder remain unchanged.
+
+The [unified shell handoff](docs/design/workspace-shell.md) supersedes earlier independent memory-only theme notes: one Light/Dark/System preference uses the existing browser settings key, with explicit session-only behavior on failure. Respondents remain free of administrator navigation.
+
+The [response management handoff](docs/design/response-management.md) records checked storage, historical answers, the responsive workspace and verification evidence.
+
+## Academic presentation release
+
+The release branch includes eight protected fictional example forms (320 responses), searchable templates, local submissions, descriptive Insights and filtered CSV export. Existing user records remain local. Read the [implementation, verification, demo and viva handoff](docs/academic-release.md). The examples are bundled assets, not cloud-synchronized responses. Deployment and branch promotion still require owner review.

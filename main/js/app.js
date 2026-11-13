@@ -1,3 +1,8 @@
+import { initTemplates, renderTemplates } from './templates-view.js';
+import { initInsights, renderInsights } from './insights-view.js';
+import { reloadThemePreference } from './theme.js';
+import { initWorkspaceShell,updateWorkspaceShell } from './workspace-shell.js';
+import { createNavigation } from './navigation.js';
 /**
  * DataForge Application Entry & Router
  * 
@@ -9,12 +14,14 @@
  * - Workspace data backup and reset actions
  */
 
+import { setBuilderRouteActive } from './builder-view.js';
 import * as storage from './storage.js';
 import * as state from './state.js';
-import { initDashboard, refreshDashboard } from './dashboard.js';
-import { initFormsList, refreshFormsList } from './forms-list.js';
-import { initBuilder, loadFormIntoBuilder, hasUnsavedChanges } from './builder.js';
-import { initFormRunner, loadFormRunner } from './form-runner.js';
+import { initDashboard, refreshDashboard, closeCreateFormDialog } from './dashboard.js';
+import { initFormsList, refreshFormsList, setFormsRouteActive, focusFormsHeading } from './forms-list.js';
+import { initBuilder, loadFormIntoBuilder, hasUnsavedChanges, discardUnsavedChanges } from './builder.js';
+import { initResponses, setResponsesDestination, focusResponsesHeading } from './responses-view.js';
+import { initFormRunner, loadFormRunner, setRunnerRouteActive, focusRunnerHeading } from './form-runner.js';
 
 // Route metadata for titles
 const ROUTE_TITLES = {
@@ -25,7 +32,7 @@ const ROUTE_TITLES = {
   insights: 'Workspace Analytics',
   settings: 'Workspace Settings',
   builder: 'Form Builder',
-  fill: 'Form Preview & Fill'
+  fill: 'Local Form'
 };
 
 const VALID_ROUTES = Object.keys(ROUTE_TITLES);
@@ -38,67 +45,44 @@ const VALID_ROUTES = Object.keys(ROUTE_TITLES);
  * Get current route from window hash.
  * @returns {string}
  */
-function getRouteFromHash() {
-  const fullHash = window.location.hash.replace(/^#\/?/, '').trim();
-  const [routePart, queryPart] = fullHash.split('?');
-  const route = (routePart || '').toLowerCase();
-
-  // If query parameters exist (e.g. ?id=form_123), extract form id and store in state
-  if (queryPart) {
-    const params = new URLSearchParams(queryPart);
-    const formId = params.get('id');
-    if (formId) {
-      state.setState({ selectedFormId: formId }, 'SELECT_FORM_FROM_URL');
-    }
-  }
-
-  return VALID_ROUTES.includes(route) ? route : 'dashboard';
+export function parseDestination(target) {
+  const [part, query = ''] = (target || '').replace(/^#\/?/, '').split('?');
+  const route = VALID_ROUTES.includes(part) ? part : 'dashboard';
+  const params = new URLSearchParams(query);
+  const id = params.get('id');
+  const recordId = route === 'responses' && id ? params.get('record') : null;
+  const key = `#${route}${id ? '?id=' + encodeURIComponent(id) : ''}${recordId ? '&record=' + encodeURIComponent(recordId) : ''}`;
+  return { route, id, key, recordId };
 }
-
-/**
- * Navigate to a specific route view without page reload.
- * @param {string} target - Route name or route with query params (e.g. 'forms' or 'builder?id=123')
- * @param {boolean} [updateHash=true]
- */
-export async function navigateTo(target, updateHash = true) {
-  const currentRoute = state.getState().currentRoute;
-  const [routePart, queryPart] = (target || '').split('?');
-  const cleanRoute = VALID_ROUTES.includes(routePart) ? routePart : 'dashboard';
-
-  // Guard unsaved changes in Form Builder
-  if (currentRoute === 'builder' && cleanRoute !== 'builder' && hasUnsavedChanges()) {
-    const discard = await showConfirmDialog({
-      title: 'Discard Unsaved Changes?',
-      message: 'You have unsaved changes in this form. If you leave now, your changes will be discarded. Do you wish to leave?',
-      confirmText: 'Discard Changes',
-      isDanger: true
-    });
-    if (!discard) return;
+const transition = createNavigation({
+  parse: parseDestination,
+  dirty: hasUnsavedChanges,
+  confirm: () => showConfirmDialog({ title: 'Discard Unsaved Changes?',
+    message: 'You have unsaved changes. Leave and discard them?', confirmText: 'Discard Changes', isDanger: true }),
+  restore: destination => { if (destination) window.history.replaceState(null, '', destination.key); },
+  commit: destination => {
+    discardUnsavedChanges();
+    if (window.location.hash !== destination.key) window.history.pushState(null, '', destination.key);
+    state.setState({ selectedFormId: destination.id }, 'SELECT_DESTINATION');
+    renderView(destination);
   }
-
-  const targetHash = queryPart ? `#${cleanRoute}?${queryPart}` : `#${cleanRoute}`;
-  
-  if (queryPart) {
-    const params = new URLSearchParams(queryPart);
-    const formId = params.get('id');
-    if (formId) {
-      state.setState({ selectedFormId: formId }, 'SELECT_FORM_FROM_URL');
-    }
-  }
-
-  if (updateHash && window.location.hash !== targetHash) {
-    window.location.hash = targetHash;
-    return; // hashchange listener will trigger renderView
-  }
-
-  renderView(cleanRoute);
-}
+});
+export function navigateTo(target) { return transition(target); }
 
 /**
  * Switch active DOM view section and update sidebar.
- * @param {string} route
+ * @param {{route:string,id:string|null,recordId:string|null}} destination
  */
-function renderView(route) {
+function renderView(destination) {
+  const { route } = destination;
+  if(document.getElementById('create-form-dialog')?.open)closeCreateFormDialog();
+  if(document.getElementById('confirm-dialog')?.open)closeConfirmDialog(false);
+  if (route !== 'templates') document.getElementById('template-preview-dialog')?.close();
+  setBuilderRouteActive(route === 'builder');
+  setRunnerRouteActive(route === 'fill');
+  setFormsRouteActive(route === 'forms');
+  setResponsesDestination(route === 'responses' ? destination : null);
+  updateWorkspaceShell(route,state.getState().selectedFormId);
   // Update state
   state.setRoute(route);
 
@@ -114,6 +98,9 @@ function renderView(route) {
     const formId = state.getState().selectedFormId;
     loadFormRunner(formId);
   }
+
+  if (route === 'templates') renderTemplates();
+  if (route === 'insights') renderInsights(destination.id);
 
   // Toggle active view container
   const viewSections = document.querySelectorAll('.view-section');
@@ -142,6 +129,10 @@ function renderView(route) {
 
   // Scroll to top of content
   window.scrollTo(0, 0);
+  if (route === 'fill') focusRunnerHeading();
+  if (route === 'forms') focusFormsHeading();
+  if (route === 'responses') focusResponsesHeading();
+  if(!['forms','fill','responses'].includes(route)){const heading=route==='builder'?document.getElementById('builder-form-title'):document.querySelector('.view-section.active h1');if(heading){if(route!=='builder')heading.tabIndex=-1;heading.focus({preventScroll:true});}}
 }
 
 /* ==========================================================================
@@ -266,6 +257,7 @@ function getConfirmDialogElements() {
 }
 
 let currentDialogResolve = null;
+let builderReturnFocus = null;
 
 /**
  * Open confirmation modal.
@@ -284,6 +276,10 @@ export function showConfirmDialog({ title, message, confirmText = 'Confirm', isD
       return;
     }
 
+    // A native preview occupies the top layer; close it before the existing route guard asks for consent.
+    const preview=document.getElementById('builder-preview-modal');
+    builderReturnFocus=preview?.open?document.getElementById('builder-btn-preview'):document.activeElement;
+    if(preview?.open)preview.close();
     currentDialogResolve = resolve;
 
     if (dialogTitle) dialogTitle.textContent = title;
@@ -298,6 +294,7 @@ export function showConfirmDialog({ title, message, confirmText = 'Confirm', isD
       }
     }
 
+    confirmDialog.showModal();
     confirmDialog.classList.add('open');
     confirmDialog.setAttribute('aria-hidden', 'false');
     dialogBtnCancel?.focus();
@@ -307,8 +304,11 @@ export function showConfirmDialog({ title, message, confirmText = 'Confirm', isD
 function closeConfirmDialog(result = false) {
   const { confirmDialog } = getConfirmDialogElements();
   if (!confirmDialog) return;
+  if(confirmDialog.open)confirmDialog.close();
   confirmDialog.classList.remove('open');
   confirmDialog.setAttribute('aria-hidden', 'true');
+  if(!result&&builderReturnFocus?.isConnected&&builderReturnFocus.getClientRects().length)builderReturnFocus.focus({preventScroll:true});
+  builderReturnFocus=null;
   if (typeof currentDialogResolve === 'function') {
     currentDialogResolve(result);
     currentDialogResolve = null;
@@ -325,10 +325,14 @@ if (typeof document !== 'undefined') {
     state.initState();
 
     // 2. Initialize Modules
+    initWorkspaceShell();
     initDashboard();
+    initTemplates(navigateTo);
+    initInsights(navigateTo);
     initFormsList();
     initBuilder();
     initFormRunner();
+    initResponses(navigateTo);
 
     // 3. Subscribe to State changes to keep Dashboard, My Forms, and UI synchronized
     state.subscribe((currentState, prevState, action) => {
@@ -337,31 +341,15 @@ if (typeof document !== 'undefined') {
     });
 
     // 4. Setup Hash Router
-    window.addEventListener('hashchange', async () => {
-      const currentRoute = state.getState().currentRoute;
-      const targetRoute = getRouteFromHash();
-
-      // Guard unsaved changes when browser back/forward or hash changes
-      if (currentRoute === 'builder' && targetRoute !== 'builder' && hasUnsavedChanges()) {
-        const discard = await showConfirmDialog({
-          title: 'Discard Unsaved Changes?',
-          message: 'You have unsaved changes in this form. If you leave now, your changes will be discarded. Do you wish to leave?',
-          confirmText: 'Discard Changes',
-          isDanger: true
-        });
-        if (!discard) {
-          const formId = state.getState().selectedFormId;
-          window.location.hash = formId ? `#builder?id=${formId}` : '#builder';
-          return;
-        }
-      }
-
-      renderView(targetRoute);
+    window.addEventListener('hashchange', () => navigateTo(window.location.hash));
+    navigateTo(window.location.hash);
+    // Intercept internal navigation before the browser changes the URL.
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigateTo(link.getAttribute('href'));
     });
-
-    // Handle Initial Route
-    const initialRoute = getRouteFromHash();
-    renderView(initialRoute);
 
     // 5. Mobile Drawer Listeners
     const { sidebar, sidebarToggle, sidebarBackdrop } = getSidebarElements();
@@ -388,6 +376,7 @@ if (typeof document !== 'undefined') {
     });
 
     // 7. Confirmation Dialog Event Bindings
+    confirmDialog?.addEventListener('cancel',event=>{event.preventDefault();closeConfirmDialog(false);});
     dialogBtnClose?.addEventListener('click', () => closeConfirmDialog(false));
     dialogBtnCancel?.addEventListener('click', () => closeConfirmDialog(false));
     dialogBtnConfirm?.addEventListener('click', () => closeConfirmDialog(true));
@@ -401,6 +390,10 @@ if (typeof document !== 'undefined') {
     const btnExport = document.getElementById('btn-export-backup');
     btnExport?.addEventListener('click', () => {
       const backupData = storage.exportAllData();
+      if (!backupData) {
+        showToast('Backup unavailable', 'Some local data could not be read. Nothing was exported or changed. Preserve this browser and recover the original storage before retrying.', 'error');
+        return;
+      }
       const jsonStr = JSON.stringify(backupData, null, 2);
       const blob = new Blob([jsonStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -413,23 +406,24 @@ if (typeof document !== 'undefined') {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
-      showToast('Backup Created', 'All forms and records exported as valid JSON.', 'success');
+      showToast('Backup Created', 'Local forms, records and settings exported as JSON. Built-in examples are supplied with the app.', 'success');
     });
 
     // 9. Settings Actions: Reset Storage
     const btnReset = document.getElementById('btn-reset-storage');
     btnReset?.addEventListener('click', async () => {
       const confirmed = await showConfirmDialog({
-        title: 'Clear All Workspace Data?',
-        message: 'This will permanently remove all forms, fields, and response records stored in this browser. This action cannot be undone.',
+        title: 'Clear local workspace data?',
+        message: 'This permanently removes your local forms, responses and preferences. Built-in example forms and their fictional responses remain available. This action cannot be undone.',
         confirmText: 'Clear Everything',
         isDanger: true
       });
 
       if (confirmed) {
-        storage.clearAllData();
+        const cleared = storage.clearAllData();
         state.initState();
-        showToast('Storage Cleared', 'All local workspace data has been deleted.', 'warning');
+        reloadThemePreference();
+        showToast(cleared ? 'Storage Cleared' : 'Reset Failed', cleared ? 'Local forms and responses have been deleted. Built-in examples remain available.' : 'Some data could not be removed.', cleared ? 'warning' : 'error');
       }
     });
 
