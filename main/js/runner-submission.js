@@ -14,6 +14,5 @@ export function submitLocalResponse(form, answers) {
 }
 
 export function runnerComposition(form) {
-  const description = form.description?.trim() || '';
-  return description.length > 240 || description.split('\n').length >= 4 ? 'spacious' : 'compact';
+  return form.description?.trim() ? 'spacious' : 'compact';
 }
