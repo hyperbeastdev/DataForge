@@ -1,3 +1,5 @@
+import { readWorkspace } from './workspace-data.js';
+import { isExampleRecord } from './example-data.js';
 import { STORAGE_KEYS, readLocalJson, readRecordSnapshot, writeRecordSnapshot } from './storage.js';
 
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -26,6 +28,10 @@ function inspectGroup(records, formId) {
 export function readResponses() {
   const snapshot = readRecordSnapshot();
   const definitions = readLocalJson(STORAGE_KEYS.FORMS, []);
+  return inspectResponses(snapshot, definitions);
+}
+
+function inspectResponses(snapshot, definitions) {
   const forms = new Map();
   const duplicates = new Set();
   let formsStatus = definitions.status;
@@ -57,7 +63,20 @@ export function readResponses() {
   return { status: snapshot.status, formsStatus, forms, groups };
 }
 
+export function readWorkspaceResponses() {
+  const workspace = readWorkspace();
+  const collection = inspectResponses(
+    { status: 'ready', value: workspace.recordsMap },
+    { status: 'ready', value: workspace.forms }
+  );
+  for (const group of collection.groups.values()) {
+    for (const entry of group.entries) entry.source = isExampleRecord(entry.formId, entry.record.id) ? 'example' : 'local';
+  }
+  return { ...collection, formsStatus: workspace.localFormsStatus, issues: workspace.issues, localRecordsStatus: workspace.localRecordsStatus };
+}
+
 export function removeResponse(entry) {
+  if (isExampleRecord(entry.formId, entry.record.id)) return 'protected';
   const snapshot = readRecordSnapshot();
   if (snapshot.status !== 'ready') return snapshot.status;
   const { formId, record } = entry;
@@ -109,9 +128,9 @@ export function submittedFields(record) {
   });
 }
 
-export function responseResults(collection, { formId, query, sort, page, pageSize }) {
+export function responseResults(collection, { formId, query, sort, page, pageSize, source = 'all' }) {
   const groups = formId === null ? [...collection.groups.values()] : [collection.groups.get(formId)];
-  const entries = groups.flatMap(group => group?.entries ?? []);
+  const entries = groups.flatMap(group => group?.entries ?? []).filter(entry => source === 'all' || entry.source === source);
   const terms = query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
   const matches = entries.filter(({ formId: id, record }) => {
     if (!terms.length) return true;
@@ -136,7 +155,7 @@ export function responseResults(collection, { formId, query, sort, page, pageSiz
   const start = (currentPage - 1) * pageSize;
   return {
     total: entries.length, count: matches.length, page: currentPage, pages,
-    rows: matches.slice(start, start + pageSize),
+    rows: matches.slice(start, start + pageSize), matches,
     columns: formId === null ? [] : questionColumns(entries),
     invalid: groups.reduce((sum, group) => sum + (group?.invalid ?? 0), 0),
     malformed: groups.filter(group => group?.status === 'malformed').length

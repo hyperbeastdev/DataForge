@@ -60,3 +60,7 @@ The [Tidal Forms workspace handoff](docs/design/forms-workspace.md) records loca
 The [unified shell handoff](docs/design/workspace-shell.md) supersedes earlier independent memory-only theme notes: one Light/Dark/System preference uses the existing browser settings key, with explicit session-only behavior on failure. Respondents remain free of administrator navigation.
 
 The [response management handoff](docs/design/response-management.md) records checked storage, historical answers, the responsive workspace and verification evidence.
+
+## Academic presentation release
+
+The release branch includes eight protected fictional example forms (320 responses), searchable templates, local submissions, descriptive Insights and filtered CSV export. Existing user records remain local. Read the [implementation, verification, demo and viva handoff](docs/academic-release.md). The examples are bundled assets, not cloud-synchronized responses. Deployment and branch promotion still require owner review.

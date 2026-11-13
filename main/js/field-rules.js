@@ -28,3 +28,12 @@ export function fieldErrors(field) {
   if (field.type === 'rating' && [field.min ?? 1, field.max ?? 5].some(x => !Number.isInteger(Number(x)) || Number(x) < 1 || Number(x) > 100)) errors.push('Invalid rating bounds.');
   return errors;
 }
+
+// Capture submitted rules so later edits cannot change the meaning of an answer.
+export function snapshotField(field) {
+  const snapshot = { label: field.label, type: field.type, required: !!field.required };
+  for (const key of ['min', 'max', 'step', 'options', 'maxLength']) {
+    if (field[key] !== undefined) snapshot[key] = structuredClone(field[key]);
+  }
+  return snapshot;
+}

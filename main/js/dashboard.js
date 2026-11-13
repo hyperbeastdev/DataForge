@@ -1,7 +1,13 @@
+import { readWorkspace } from './workspace-data.js';
+import { readWorkspaceResponses, responseResults, formName } from './response-data.js';
+import { isExampleForm } from './example-data.js';
+import { responseActivity } from './insights-data.js';
+import { TEMPLATE_CATALOG } from './template-catalog.js';
+import { element, link, feedback, bars } from './release-ui.js';
 /** Local workspace overview and create-form dialog. */
 
 import * as state from './state.js';
-import { readFormsWorkspace, createWorkspace } from './forms-workspace-data.js';
+import { createWorkspace } from './forms-workspace-data.js';
 import { showToast } from './app.js';
 
 /**
@@ -92,59 +98,64 @@ export function formatRelativeDate(isoDateString, now = new Date()) {
   return `${day} ${month} ${year}`;
 }
 
-function renderDashboardMetrics(metrics) {
-  const counts = [
-    ['metric-total-forms', metrics?.totalForms],
-    ['metric-total-responses', metrics?.totalResponses],
-    ['metric-recent-responses', metrics?.recentResponses]
-  ];
-  for (const [id, count] of counts) {
-    document.getElementById(id).textContent = count?.toLocaleString() ?? '—';
-  }
-}
-
-function renderRecentForms(container, forms, recordsMap) {
-  if (!forms.length) {
-    container.innerHTML = `
-      <div class="dash-message">
-        <h3>No forms yet</h3>
-        <p>Create your first form to start collecting responses.</p>
-      </div>`;
-    return;
-  }
-
-  const updatedTime = form => Date.parse(form.updatedAt || form.createdAt) || 0;
-  const recent = [...forms].sort((a, b) => updatedTime(b) - updatedTime(a)).slice(0, 5);
-  const rows = recent.map(form => {
-    const count = Object.hasOwn(recordsMap, form.id) ? recordsMap[form.id].length : 0;
-    const updated = updatedTime(form) ? formatRelativeDate(form.updatedAt || form.createdAt) : null;
-    return `<li>
-      <a class="dash-form-row" href="#builder?id=${encodeURIComponent(form.id)}">
-        <span class="dash-form-title">${escapeHtml(form.name)}</span>
-        <span class="dash-form-meta">${count.toLocaleString()} ${count === 1 ? 'response' : 'responses'}
-          ${updated ? `<span>${updated}</span>` : ''}
-        </span>
-        <span class="dash-arrow" aria-hidden="true">→</span>
-      </a>
-    </li>`;
-  });
-  container.innerHTML = `<ul class="dash-forms">${rows.join('')}</ul>`;
-}
+let activitySource = 'all';
 
 export function refreshDashboard() {
   const container = document.getElementById('dashboard-recent-forms');
   if (!container) return;
-  const workspace = readFormsWorkspace();
-  const ready = workspace.status === 'ready';
-  renderDashboardMetrics(ready ? calculateDashboardMetrics(workspace.forms, workspace.recordsMap) : null);
-  if (ready) {
-    renderRecentForms(container, workspace.forms, workspace.recordsMap);
-  } else {
-    container.innerHTML = `<div class="dash-message" role="status">
-      <h3>Workspace data unavailable</h3>
-      <p>DataForge couldn’t read the forms or responses in this browser.</p>
-      <button type="button" class="df-button" data-action="retry-dashboard">Try again</button>
-    </div>`;
+  const workspace = readWorkspace();
+  const collection = readWorkspaceResponses();
+  const result = responseResults(collection, { formId: null, query: '', sort: 'newest', page: 1, pageSize: 4 });
+  const examples = result.matches.filter(entry => entry.source === 'example').length;
+  document.getElementById('metric-total-forms').textContent = workspace.forms.length.toLocaleString();
+  document.getElementById('metric-example-responses').textContent = examples.toLocaleString();
+  document.getElementById('metric-local-responses').textContent = workspace.localRecordsStatus === 'ready'
+    ? (result.count - examples).toLocaleString() : 'Unavailable';
+  const issues = [...workspace.issues];
+  if (result.invalid || result.malformed) issues.push('Some invalid records were excluded. Open Responses to review their status.');
+  feedback(document.getElementById('dashboard-feedback'), issues);
+  const activityResult = responseResults(collection, { formId: null, query: '', sort: 'newest', page: 1, pageSize: 4, source: activitySource });
+  const activity = responseActivity(activityResult.matches);
+  const activityRegion = document.getElementById('dashboard-activity');
+  activityRegion.replaceChildren();
+  if (activity.values.length) {
+    const chart = bars('Submissions over time', activity.values);
+    chart.classList.add('release-activity');
+    activityRegion.append(element('p', activity.from + ' to ' + activity.to + ' · UTC · ' + (activitySource === 'local' ? 'added on this device' : activitySource === 'example' ? 'fictional examples' : 'includes fictional examples'), 'release-muted'), chart);
+  }
+  if (!activity.values.length) activityRegion.append(element('p', workspace.localRecordsStatus !== 'ready' && activitySource === 'local'
+    ? 'Local responses are unavailable. See the storage warning above.' : activityResult.count ? 'Submission dates are unavailable.' : 'No responses added on this device yet. Fill a form locally to see its activity here.', 'release-empty release-muted'));
+  const latest = document.getElementById('dashboard-latest');
+  latest.replaceChildren();
+  for (const entry of activityResult.rows) {
+    const item = element('li');
+    const open = link(formName(collection, entry.formId), '#responses?id=' + encodeURIComponent(entry.formId) + '&record=' + encodeURIComponent(entry.record.id), 'dashboard-response-link');
+    open.append(element('span', (entry.source === 'example' ? 'Example' : 'Added on this device') + ' · ' + (entry.source === 'example' ? entry.record.createdAt.slice(0, 10) : formatRelativeDate(entry.record.createdAt)), 'release-muted'));
+    item.append(open); latest.append(item);
+  }
+  if (!activityResult.rows.length) latest.append(element('li', workspace.localRecordsStatus !== 'ready' && activitySource === 'local' ? 'Local responses could not be read.' : 'Your next local submission will appear here.', 'release-empty release-muted'));
+  const forms = [...workspace.forms].sort((a, b) => Number(isExampleForm(a.id)) - Number(isExampleForm(b.id))
+    || (isExampleForm(a.id) ? 0 : (Date.parse(b.updatedAt) || 0) - (Date.parse(a.updatedAt) || 0))).slice(0, 5);
+  const list = element('ul', '', 'dashboard-form-list');
+  for (const form of forms) {
+    const item = element('li');
+    const example = isExampleForm(form.id);
+    const rows = collection.groups.get(form.id)?.entries ?? [];
+    const body = element('div');
+    body.append(link(form.name, '#' + (example ? 'insights' : 'builder') + '?id=' + encodeURIComponent(form.id), 'dashboard-form-name'),
+      element('p', (example ? 'Protected example' : 'Local form') + ' · ' + rows.length + ' responses · ' + (form.fields?.length ?? 0) + ' questions', 'release-muted'));
+    const actions = element('div', '', 'release-actions');
+    for (const [label, route] of [['Fill locally', 'fill'], ['Responses', 'responses'], ['Insights', 'insights']]) actions.append(link(label, '#' + route + '?id=' + encodeURIComponent(form.id), 'dash-link'));
+    item.append(body, actions); list.append(item);
+  }
+  container.replaceChildren(list);
+  const templates = document.getElementById('dashboard-templates');
+  templates.replaceChildren();
+  for (const template of TEMPLATE_CATALOG.slice(0, 3)) {
+    const item = element('div');
+    item.append(element('p', template.category, 'release-eyebrow'), link(template.name + ' →', '#templates', 'dashboard-form-name'),
+      element('p', template.fields.length + ' questions · editable copy', 'release-muted'));
+    templates.append(item);
   }
 }
 
@@ -287,6 +298,11 @@ function handleCreateFormSubmit(e) {
  * Initialize all dashboard listeners and bind modal handlers.
  */
 export function initDashboard() {
+  for (const control of document.querySelectorAll('[data-dashboard-source]')) control.addEventListener('click', () => {
+    activitySource = control.dataset.dashboardSource;
+    for (const other of document.querySelectorAll('[data-dashboard-source]')) other.setAttribute('aria-pressed', String(other === control));
+    refreshDashboard();
+  });
   const { createDialog, createFormEl, nameInput, nameError, btnCancel, btnClose } = getModalElements();
 
   createDialog?.addEventListener('cancel',event=>{event.preventDefault();closeCreateFormDialog();});

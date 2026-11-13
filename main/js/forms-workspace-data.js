@@ -1,7 +1,8 @@
 // Checked reads for management decisions. Existing storage APIs and formats stay intact.
 import * as storage from './storage.js';
+import { isExampleForm, reservedExampleId, EXAMPLE_FORMS } from './example-data.js';
 import { safeId } from './field-rules.js';
-import { createDefaultSchema, duplicateSchema, validateSchema } from './schema.js';
+import { createDefaultSchema, duplicateSchema, validateSchema, instantiateTemplate } from './schema.js';
 
 export function readFormsWorkspace() {
   try {
@@ -9,7 +10,7 @@ export function readFormsWorkspace() {
     if (!source) return { status:'unavailable' };
     const forms = JSON.parse(source.getItem(storage.STORAGE_KEYS.FORMS) ?? '[]');
     const recordsMap = JSON.parse(source.getItem(storage.STORAGE_KEYS.RECORDS) ?? '{}');
-    if (!Array.isArray(forms) || forms.some(form => !form || !safeId(form.id) || typeof form.name !== 'string'
+    if (!Array.isArray(forms) || forms.some(form => !form || !safeId(form.id) || reservedExampleId(form.id) || typeof form.name !== 'string'
       || (form.description != null && typeof form.description !== 'string'))
       || new Set(forms.map(form => form.id)).size !== forms.length
       || !recordsMap || typeof recordsMap !== 'object' || Array.isArray(recordsMap)
@@ -21,6 +22,7 @@ export function readFormsWorkspace() {
 }
 
 function target(id) {
+  if (reservedExampleId(id)) return { status: 'protected' };
   const snapshot = readFormsWorkspace();
   if (snapshot.status !== 'ready') return { status:'unavailable' };
   const form = snapshot.forms.find(item => item.id === id);
@@ -45,7 +47,10 @@ export function renameWorkspace(id, name) {
 }
 
 export function copyWorkspace(id) {
-  const result = target(id);
+  const snapshot = readFormsWorkspace();
+  const result = isExampleForm(id)
+    ? { status: snapshot.status, snapshot, form: EXAMPLE_FORMS.find(form => form.id === id) }
+    : target(id);
   if (result.status !== 'ready') return result;
   if (!validateSchema(result.form).valid) return { status:'invalid-schema' };
   const form = duplicateSchema(result.form);
@@ -75,4 +80,13 @@ export function removeWorkspace(id) {
     || JSON.stringify(after.forms) !== JSON.stringify(before.snapshot.forms)
     || JSON.stringify(after.recordsMap) !== JSON.stringify(before.snapshot.recordsMap);
   return { status:'failed',recoveryRequired };
+}
+
+export function createFromTemplate(templateId) {
+  const snapshot = readFormsWorkspace();
+  if (snapshot.status !== 'ready') return { status: 'unavailable' };
+  const form = instantiateTemplate(templateId);
+  if (!form || !validateSchema(form).valid) return { status: 'invalid-schema' };
+  if (snapshot.forms.some(item => item.id === form.id) || Object.hasOwn(snapshot.recordsMap, form.id)) return { status: 'failed' };
+  return storage.saveForms([...snapshot.forms, form]) ? { status: 'saved', form } : { status: 'failed' };
 }

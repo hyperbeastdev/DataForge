@@ -47,7 +47,7 @@ export function renderBuilderPreview(schema,container) {
     const values=Object.fromEntries(snapshot.fields.map(field=>[field.id,answers.get(field.id)??'']));
     const result=validateFormData(snapshot,values);
     for(const field of snapshot.fields) {
-      const message=result.errors[field.id];const error=document.getElementById('preview_field_'+field.id+'_error');
+      const message=result.errors[field.id];const error=container.querySelector('#preview_field_'+field.id+'_error');
       error.textContent=message||'';error.hidden=!message;
       for(const input of form.elements)if(input.name===field.id)input.setAttribute('aria-invalid',String(!!message));
     }

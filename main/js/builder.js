@@ -1,3 +1,4 @@
+import { isExampleForm } from './example-data.js';
 /**
  * DataForge Dynamic Form Builder & Schema Editor Module
  * 
@@ -129,7 +130,7 @@ export function hasUnsavedChanges() {
  */
 export function loadFormIntoBuilder(formId) {
   applyBuilderTheme();
-  let form = formId ? storage.getFormById(formId) : null;
+  let form = formId && !isExampleForm(formId) ? storage.getFormById(formId) : null;
 
   if (!form || !validateSchema(form).valid) {
     const { titleInput, descInput } = getBuilderElements();
@@ -139,7 +140,7 @@ export function loadFormIntoBuilder(formId) {
     selectedFieldId = null;
     renderOutline([], null);
     isDirty = false;
-    builderMessage('This form is missing, unreadable or has an invalid schema. Existing data is retained; return to Forms or use Settings backup.', 'error');
+    builderMessage(isExampleForm(formId) ? 'This example is protected. Return to Forms and choose Make editable copy to customise it.' : 'This form is missing, unreadable or has an invalid schema. Existing data is retained; return to Forms or use Settings backup.', 'error');
     const badge=getBuilderElements().unsavedBadge;
     if(badge){badge.textContent='Form unavailable';badge.style.display='inline-flex';}
     const counts=getBuilderElements();
@@ -148,7 +149,7 @@ export function loadFormIntoBuilder(formId) {
     if (getBuilderElements().btnSave) getBuilderElements().btnSave.disabled = true;
     if (getBuilderElements().btnPreview) getBuilderElements().btnPreview.disabled = true;
     const container = getBuilderElements().canvasContainer;
-    if (container) container.textContent = 'Form not found. Return to My Forms to choose or create a form.';
+    if (container) container.textContent = isExampleForm(formId) ? 'Protected example. Make an editable copy from Forms.' : 'Form not found. Return to My Forms to choose or create a form.';
     const els = getBuilderElements();
     if (els.inspectorForm) els.inspectorForm.style.display = 'none';
     if (els.inspectorEmptyState) els.inspectorEmptyState.style.display = 'block';

@@ -47,3 +47,5 @@ jobs:
         run: node --test tests/design-system.test.mjs tests/preview-integration.test.mjs
       - name: Landing progressive enhancement
         run: node --test tests/landing.test.mjs
+      - name: Academic release data, insights and CSV regressions
+        run: node --experimental-default-type=module --test tests/academic-release.test.mjs

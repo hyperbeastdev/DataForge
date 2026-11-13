@@ -5,7 +5,7 @@ export function updateWorkspaceShell(route,id) {
  if(route==='settings'){const badge=document.getElementById('settings-storage-badge');const available=isStorageAvailable();if(badge){badge.textContent=available?'Available':'Unavailable';badge.className=available?'badge badge-success':'badge badge-danger';badge.title='Availability check only; individual writes can still fail.';}}
  const respondent=route==='fill';document.body.classList.toggle('workspace-active',!respondent);
  const header=document.getElementById('workspace-shell');header.hidden=respondent;
- const names={dashboard:'Dashboard',forms:'Forms',builder:'Builder',settings:'Settings',templates:'Templates (placeholder)',responses:'Responses',insights:'Insights (placeholder)'};
+ const names={dashboard:'Dashboard',forms:'Forms',builder:'Builder',settings:'Settings',templates:'Templates',responses:'Responses',insights:'Insights'};
  document.getElementById('workspace-location').textContent=names[route]||'Workspace';
  const builder=document.getElementById('workspace-builder-link');builder.hidden=route!=='builder';builder.href='#builder?id='+encodeURIComponent(id||'');
  for(const link of header.querySelectorAll('[data-route]')){if(link.dataset.route===route)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}

@@ -1,3 +1,5 @@
+import { initTemplates, renderTemplates } from './templates-view.js';
+import { initInsights, renderInsights } from './insights-view.js';
 import { reloadThemePreference } from './theme.js';
 import { initWorkspaceShell,updateWorkspaceShell } from './workspace-shell.js';
 import { createNavigation } from './navigation.js';
@@ -75,6 +77,7 @@ function renderView(destination) {
   const { route } = destination;
   if(document.getElementById('create-form-dialog')?.open)closeCreateFormDialog();
   if(document.getElementById('confirm-dialog')?.open)closeConfirmDialog(false);
+  if (route !== 'templates') document.getElementById('template-preview-dialog')?.close();
   setBuilderRouteActive(route === 'builder');
   setRunnerRouteActive(route === 'fill');
   setFormsRouteActive(route === 'forms');
@@ -95,6 +98,9 @@ function renderView(destination) {
     const formId = state.getState().selectedFormId;
     loadFormRunner(formId);
   }
+
+  if (route === 'templates') renderTemplates();
+  if (route === 'insights') renderInsights(destination.id);
 
   // Toggle active view container
   const viewSections = document.querySelectorAll('.view-section');
@@ -321,6 +327,8 @@ if (typeof document !== 'undefined') {
     // 2. Initialize Modules
     initWorkspaceShell();
     initDashboard();
+    initTemplates(navigateTo);
+    initInsights(navigateTo);
     initFormsList();
     initBuilder();
     initFormRunner();
@@ -382,6 +390,10 @@ if (typeof document !== 'undefined') {
     const btnExport = document.getElementById('btn-export-backup');
     btnExport?.addEventListener('click', () => {
       const backupData = storage.exportAllData();
+      if (!backupData) {
+        showToast('Backup unavailable', 'Some local data could not be read. Nothing was exported or changed. Preserve this browser and recover the original storage before retrying.', 'error');
+        return;
+      }
       const jsonStr = JSON.stringify(backupData, null, 2);
       const blob = new Blob([jsonStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -394,15 +406,15 @@ if (typeof document !== 'undefined') {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
-      showToast('Backup Created', 'All forms and records exported as valid JSON.', 'success');
+      showToast('Backup Created', 'Local forms, records and settings exported as JSON. Built-in examples are supplied with the app.', 'success');
     });
 
     // 9. Settings Actions: Reset Storage
     const btnReset = document.getElementById('btn-reset-storage');
     btnReset?.addEventListener('click', async () => {
       const confirmed = await showConfirmDialog({
-        title: 'Clear All Workspace Data?',
-        message: 'This will permanently remove all forms, fields, and response records stored in this browser. This action cannot be undone.',
+        title: 'Clear local workspace data?',
+        message: 'This permanently removes your local forms, responses and preferences. Built-in example forms and their fictional responses remain available. This action cannot be undone.',
         confirmText: 'Clear Everything',
         isDanger: true
       });
@@ -411,7 +423,7 @@ if (typeof document !== 'undefined') {
         const cleared = storage.clearAllData();
         state.initState();
         reloadThemePreference();
-        showToast(cleared ? 'Storage Cleared' : 'Reset Failed', cleared ? 'All local workspace data has been deleted.' : 'Some data could not be removed.', cleared ? 'warning' : 'error');
+        showToast(cleared ? 'Storage Cleared' : 'Reset Failed', cleared ? 'Local forms and responses have been deleted. Built-in examples remain available.' : 'Some data could not be removed.', cleared ? 'warning' : 'error');
       }
     });
 

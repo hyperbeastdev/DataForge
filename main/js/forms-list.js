@@ -1,3 +1,5 @@
+import { readWorkspace } from './workspace-data.js';
+import { isExampleForm } from './example-data.js';
 import { applyTheme } from './theme.js';
 /**
  * DataForge My Forms & Workspace Management Module
@@ -154,8 +156,8 @@ export function refreshFormsList() {
   const focused = document.activeElement;
   const focusedId = focused?.closest('.workspace-card')?.dataset.formId;
   const focusedAction = focused?.classList.contains('btn-action-edit') ? '.btn-action-edit' : focused?.classList.contains('btn-action-fill') ? '.btn-action-fill' : '.btn-workspace-menu';
-  const snapshot = readFormsWorkspace();
-  const usable = snapshot.status === 'ready';
+  const snapshot = readWorkspace();
+  const usable = snapshot.localWritable;
   const trulyEmpty = usable && snapshot.forms.length === 0;
   document.querySelector('#view-forms .forms-controls').hidden = trulyEmpty;
   document.querySelector('#view-forms .forms-result-row').hidden = trulyEmpty;
@@ -163,13 +165,13 @@ export function refreshFormsList() {
   container.replaceChildren();
   const count = document.getElementById('forms-total-count');
   const results = document.getElementById('forms-result-count');
-  if (!usable) {
-    count.textContent = 'Storage unavailable'; results.textContent = '';
-    const alert = node('div','df-alert df-alert--danger');
-    alert.append(node('h2','','Local data could not be read'),node('p','','This is not an empty collection. Browser storage is blocked, unreadable or contains an invalid data structure. Existing data has not been replaced. Check browser access and preserve an existing backup before editing.'));
-    const retry = node('button','df-button','Retry reading'); retry.type='button';retry.addEventListener('click',refreshFormsList);
-    const settings = node('a','','Open Settings');settings.href='#settings';alert.append(retry,settings);container.append(alert);
-    return;
+  if (snapshot.issues.length) {
+    const alert = node('div', 'df-alert df-alert--warning');
+    alert.append(node('p', '', snapshot.issues.join(' ')));
+    const retry = node('button', 'df-button', 'Retry reading');
+    retry.addEventListener('click', refreshFormsList);
+    alert.append(retry);
+    container.append(alert);
   }
   const {forms,recordsMap} = snapshot;
   currentFilters = { query:document.getElementById('forms-search-input').value, sort:document.getElementById('forms-sort-select').value, filter:document.getElementById('forms-filter-select').value };
@@ -183,22 +185,25 @@ export function refreshFormsList() {
   for (const form of filtered) {
     const item = node('li','workspace-card'); item.dataset.formId = form.id;
     const {valid,empty,canFill} = getFormReadiness(form);
+    const example = isExampleForm(form.id);
     const title = node('h2','workspace-title',form.name || 'Untitled form');
     const content = node('div','forms-row-content');content.append(title);
     if (form.description?.trim()) content.append(node('p','workspace-desc',form.description));
     const metadata = node('div','workspace-meta');
     const recordCount = recordsMap[form.id]?.length || 0;
-    metadata.append(node('span','forms-meta-count',`${Array.isArray(form.fields)?form.fields.length:0} ${form.fields?.length===1?'question':'questions'}`),node('span','forms-meta-count',`${recordCount} local ${recordCount===1?'record':'records'}`));
+    metadata.append(node('span','forms-meta-count',`${Array.isArray(form.fields)?form.fields.length:0} ${form.fields?.length===1?'question':'questions'}`),node('span','forms-meta-count',`${recordCount} ${example ? 'example + local' : 'local'} ${recordCount===1?'record':'records'}`));
     for (const [label,value,relative] of [['Updated',form.updatedAt || form.createdAt,true],['Created',form.createdAt,false]]) {
       const date = node('time','forms-meta-date',`${label} ${formDateLabel(value,relative)}`);
       if (formDateLabel(value)!=='Date unavailable') date.dateTime=value;
       metadata.append(date);
     }
+    if (example) metadata.prepend(node('span', 'release-source', 'Protected example'));
     content.append(metadata);
     if (empty) {const help=node('p','forms-empty-guidance','Add a question before filling this form.');help.id='empty_'+form.id;content.append(help);}
     if (!valid) content.append(node('p','forms-review','Needs review · saved configuration is invalid. Existing data is retained.'));
     const actions = node('div','forms-row-actions');
     for (const [className,label,route] of [['btn-action-edit',empty?'Add questions':'Edit','builder'],['btn-action-fill','Fill locally','fill']]) {
+      if (example && className === 'btn-action-edit') continue;
       const button = node('button','df-button '+className,label); button.type='button';button.dataset.formId=form.id;button.disabled=!valid || operationBlocked || (className==='btn-action-fill'&&!canFill);
       if (className==='btn-action-fill'&&empty) button.setAttribute('aria-describedby','empty_'+form.id);
       button.setAttribute('aria-label',`${label}: ${form.name}`);button.addEventListener('click',()=>navigateTo(`${route}?id=${form.id}`));actions.append(button);
@@ -208,12 +213,14 @@ export function refreshFormsList() {
     const options = node('div','workspace-dropdown-menu');
     for (const [className,label,handler] of [
       ['btn-action-rename','Rename',()=>openRenameDialog(form.id)],
-      ['btn-action-duplicate','Duplicate form only',()=>duplicateWorkspace(form.id)],
+      ['btn-action-duplicate',example ? 'Make editable copy' : 'Duplicate form only',()=>duplicateWorkspace(form.id)],
       ['btn-action-responses','View responses',()=>navigateTo(`responses?id=${encodeURIComponent(form.id)}`)],
+      ['btn-action-insights','View insights',()=>navigateTo(`insights?id=${encodeURIComponent(form.id)}`)],
       ['btn-action-delete','Delete form and records',()=>deleteWorkspace(form.id)]
     ]) {
+      if (example && ['btn-action-rename', 'btn-action-delete'].includes(className)) continue;
       const button = node('button','df-button '+className,label);button.type='button';button.dataset.formId=form.id;
-      button.disabled = operationBlocked || (className==='btn-action-duplicate'&&!valid);
+      button.disabled = operationBlocked || (className==='btn-action-duplicate'&&(!valid || !usable));
       button.addEventListener('click',()=>{disclosure.open=false;handler();});options.append(button);
     }
     disclosure.addEventListener('toggle',()=>{if(disclosure.open)for(const other of list.querySelectorAll('details[open]'))if(other!==disclosure)other.open=false;});
