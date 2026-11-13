@@ -9,6 +9,12 @@ async (page, workflowTheme = 'light') => {
   const capture=async name=>{await p.waitForFunction(()=>document.body.classList.contains('runner-active')&&document.getElementById('view-fill').classList.contains('active'));await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));return p.screenshot({path:evidence+name+'.png',fullPage:true});};
   const raw=()=>p.evaluate(()=>({forms:localStorage.getItem('dataforge_forms'),records:localStorage.getItem('dataforge_records')}));
   const shell=()=>p.evaluate(()=>[document.body,document.querySelector('.app-header'),document.querySelector('.app-content')].map(e=>{const s=getComputedStyle(e);return [s.fontFamily,s.fontSize,s.color,s.backgroundColor,s.marginLeft,s.display];}));
+
+  const setTheme = async (selector, theme) => {
+    const control = p.locator(selector);
+    if (theme === 'system') { if (await control.getAttribute('data-preference') !== 'system') await control.locator('[data-theme-system]').click(); }
+    else { if (await control.getAttribute('data-appearance') === theme) await control.locator('[data-theme-toggle]').click(); await control.locator('[data-theme-toggle]').click(); }
+  };
   try {
     await p.goto(base);await p.waitForFunction(()=>location.hash==='#dashboard');const legacyShell=await shell();
     await p.locator('#btn-create-form-welcome').click();await p.locator('#new-form-name').fill('Coastal fieldwork registration');
@@ -30,7 +36,7 @@ async (page, workflowTheme = 'light') => {
     // Builder preview is still a separate draft renderer and does not collect a record.
     await p.locator('#builder-btn-preview').click();await p.locator('#preview_field_'+form.fields[0].id).fill('Temporary preview only');await p.keyboard.press('Escape');
     check('builder preview remains detached',JSON.stringify(await raw())===JSON.stringify(initial));
-    await p.locator('#builder-btn-back').click();await p.locator('.btn-action-fill').first().click();await p.waitForSelector('#runner-submission-form');check('route entry focuses form heading',await p.locator('#view-fill h1').evaluate(e=>e===document.activeElement));await p.locator('#runner-theme').selectOption(workflowTheme);
+    await p.locator('#builder-btn-back').click();await p.locator('.btn-action-fill').first().click();await p.waitForSelector('#runner-submission-form');check('route entry focuses form heading',await p.locator('#view-fill h1').evaluate(e=>e===document.activeElement));await setTheme('#runner-theme',workflowTheme);
     check('owner toasts do not obscure respondent',!await p.locator('#toast-container').isVisible());
     check('owner navigation and edit controls absent',!await p.locator('.app-header').isVisible()&&!await p.locator('#app-sidebar').isVisible()&&await p.locator('#view-fill a[href*="builder"]').count()===0);
     check('preview answers never enter runner',await p.locator('#field_'+form.fields[0].id).inputValue()==='');
@@ -69,7 +75,7 @@ async (page, workflowTheme = 'light') => {
     await fillAll();await p.locator('#runner-btn-reset').click();check('clear answers resets native choices and fields',Object.values(await values()).every(value=>value==='')&&await p.locator('input[type=radio]:checked').count()===0);check('clear focuses first question',await p.locator('#field_'+form.fields[0].id).evaluate(e=>e===document.activeElement));check('clearing never deletes saved records',(await raw()).records===recordBytes);
     // Verify every viewport against the real runner. This does not claim physical-device coverage.
     for(const theme of ['light','dark'])for(const [width,height] of [[320,740],[390,844],[844,390],[768,1024],[1024,768],[1280,800],[1440,1000],[1920,1080]]){
-      await p.setViewportSize({width,height});await p.locator('#runner-theme').selectOption(theme);await p.evaluate(()=>scrollTo(0,0));
+      await p.setViewportSize({width,height});await setTheme('#runner-theme',theme);await p.evaluate(()=>scrollTo(0,0));
       const g=await p.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,columns:getComputedStyle(document.querySelector('.respondent-layout')).gridTemplateColumns,fixedControls:[...document.querySelectorAll('#view-fill button,#view-fill input')].some(e=>getComputedStyle(e).position==='fixed')}));geometry.push({theme,width,height,...g});
       check(theme+' reflow '+width,!g.overflow&&!g.fixedControls);
       if(width===1440){
@@ -81,7 +87,7 @@ async (page, workflowTheme = 'light') => {
       }
       if(width===390||width===1440)await capture('after-'+theme+'-'+width);
     }
-    await p.setViewportSize({width:390,height:844});await p.locator('#runner-theme').selectOption(workflowTheme);await p.evaluate(()=>document.documentElement.style.fontSize='200%');check('200 percent root text reflows',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await capture('long-text-'+workflowTheme);await p.evaluate(()=>document.documentElement.style.fontSize='');await p.waitForFunction(()=>getComputedStyle(document.querySelector('.app-header')).fontSize==='14px');
+    await p.setViewportSize({width:390,height:844});await setTheme('#runner-theme',workflowTheme);await p.evaluate(()=>document.documentElement.style.fontSize='200%');check('200 percent root text reflows',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await capture('long-text-'+workflowTheme);await p.evaluate(()=>document.documentElement.style.fontSize='');await p.waitForFunction(()=>getComputedStyle(document.querySelector('.app-header')).fontSize==='14px');
     await p.emulateMedia({forcedColors:'active'});check('forced colors emulation enabled',await p.evaluate(()=>matchMedia('(forced-colors:active)').matches));await p.emulateMedia({forcedColors:'none'});
     await p.setViewportSize({width:844,height:390});await p.locator('#field_'+form.fields[7].id).focus();check('short viewport last question can scroll into view',await p.locator('#field_'+form.fields[7].id).evaluate(e=>{const b=e.getBoundingClientRect();return b.top>=0&&b.top<innerHeight;}));
     await p.setViewportSize({width:1440,height:1000});await p.goto(base+'#forms');await p.waitForSelector('#view-forms.active');await p.waitForFunction(()=>!document.body.classList.contains('runner-active')&&getComputedStyle(document.querySelector('.app-content')).marginLeft==='240px');check('runner exit restores legacy shell',JSON.stringify(await shell())===JSON.stringify(legacyShell));
@@ -90,7 +96,7 @@ async (page, workflowTheme = 'light') => {
     // Compact case uses a saved schema; no response fixtures or fictional public functionality.
     const compact=await p.evaluate(async()=>{const s=await import('./js/schema.js');const store=await import('./js/storage.js');const f=s.createDefaultSchema('Quick attendance','Enter your name to record attendance on this device.',[s.createDefaultField('text')]);store.saveForm(f);return f.id;});
     await p.goto(base+'#fill?id='+compact);await p.waitForSelector('#runner-submission-form');check('short form stays compact',await p.locator('.respondent-layout').getAttribute('data-composition')==='compact');await capture('compact-'+workflowTheme);
-    await p.locator('#runner-theme').selectOption('system');await p.emulateMedia({colorScheme:'dark'});await p.waitForFunction(()=>document.getElementById('view-fill').dataset.theme==='dark');check('system theme follows dark preference',await p.locator('#view-fill').getAttribute('data-theme')==='dark');await p.locator('#runner-theme').selectOption('light');await p.emulateMedia({colorScheme:'light'});await p.emulateMedia({colorScheme:'dark'});check('explicit theme wins over system',await p.locator('#view-fill').getAttribute('data-theme')==='light');await p.locator('#runner-theme').selectOption(workflowTheme);
+    await setTheme('#runner-theme','system');await p.emulateMedia({colorScheme:'dark'});await p.waitForFunction(()=>document.getElementById('view-fill').dataset.theme==='dark');check('system theme follows dark preference',await p.locator('#view-fill').getAttribute('data-theme')==='dark');await setTheme('#runner-theme','light');await p.emulateMedia({colorScheme:'light'});await p.emulateMedia({colorScheme:'dark'});check('explicit theme wins over system',await p.locator('#view-fill').getAttribute('data-theme')==='light');await setTheme('#runner-theme',workflowTheme);
     await p.evaluate(()=>{const forms=JSON.parse(localStorage.getItem('dataforge_forms'));forms.push({id:'bad_schema',name:'Invalid',fields:[{id:'unsafe"',label:'Bad',type:'text'}]});localStorage.setItem('dataforge_forms',JSON.stringify(forms));});const malformed=await raw();
     await p.goto(base+'#fill?id=bad_schema');await p.waitForSelector('.respondent-unavailable');check('invalid schema fails closed without overwrite',await p.locator('#runner-btn-submit').count()===0&&JSON.stringify(await raw())===JSON.stringify(malformed));
     await p.goto(base+'#fill?id=missing');await p.waitForSelector('.respondent-unavailable');check('missing form does not fall back or create data',await p.locator('#runner-btn-submit').count()===0&&JSON.stringify(await raw())===JSON.stringify(malformed));

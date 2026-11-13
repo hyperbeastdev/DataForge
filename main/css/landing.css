@@ -22,7 +22,7 @@
   background: var(--paper);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #102126;
     --ink: #e6eeeb;
     --muted: #adbfbb;
@@ -33,6 +33,17 @@
     --folio: #172c31;
     --focus: #8ebefa;
   }
+}
+:root[data-theme="dark"] {
+    --paper: #102126;
+    --ink: #e6eeeb;
+    --muted: #adbfbb;
+    --line: #466267;
+    --action: #8bd5c5;
+    --on-action: #102c2d;
+    --panel: #172c31;
+    --folio: #172c31;
+    --focus: #8ebefa;
 }
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, figure { margin: 0; }
@@ -133,7 +144,7 @@ a { color: inherit; }
 .demo-options { position: absolute; z-index: 2; top: calc(100% + .25rem); inset-inline: 0; background: var(--panel); border: 1px solid var(--action); padding: .25rem; opacity: 0; visibility: hidden; transform-origin: top; box-shadow: 0 .5rem 1rem #00000014; }
 .demo-options > span { display: flex; align-items: center; gap: 1rem; padding: .6rem; font-size: .875rem; }
 .demo-options small { color: var(--muted); font-size: .7rem; }
-.demo-options .chosen { color: var(--action); background: var(--paper); }
+.demo-options .chosen.is-selected { color: var(--action); background: var(--paper); }
 .demo-options b { margin-left: auto; }
 .demo-caret { width: 1px; height: 1.1rem; background: var(--action); opacity: 0; }
 .sheet-footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--line); padding-top: 1rem; }
@@ -167,7 +178,8 @@ a { color: inherit; }
 .proof-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .proof-grid a > span { display: grid; gap: .3rem; margin-top: .75rem; font-size: .8125rem; color: var(--muted); }
 .proof-grid b { font-weight: 600; color: var(--ink); }
-@media (prefers-color-scheme: dark) { .demo-input { border-color: #829c9b; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .demo-input { border-color: #829c9b; } }
+:root[data-theme="dark"] .demo-input { border-color: #829c9b; }
 @media (max-width: 60rem) {
  .hero { grid-template-columns: 1fr; padding-block: 4rem; }
  .hero-index { display: none; }

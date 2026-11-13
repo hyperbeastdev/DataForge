@@ -50,3 +50,13 @@ test('reduced motion and direct scene selection have complete representative sta
   assert.equal(storyFrame(.72, true).receipt, 1);
   assert.equal(storyFrame(.90, true).recordReveal, 1);
 });
+
+test('notes entry starts after the choice menu has fully closed, in both scroll directions', () => {
+  for (const value of [.48, .51, .56, .59, .599, .60, .605, .61, .65, .69].concat([.61, .605, .60, .599, .59, .56])) {
+    const frame = storyFrame(value);
+    if (frame.menu) {
+      assert.equal(frame.notes, '');
+      assert.equal(frame.notesCaret, false);
+    }
+  }
+});

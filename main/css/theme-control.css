@@ -1,0 +1,25 @@
+/* One control for landing, administrator shell and respondent masthead. */
+.theme-control { display:flex; align-items:center; gap:.25rem; margin-inline-start:auto; color:var(--df-action,var(--action,#096b6b)); }
+.theme-control .theme-toggle, .theme-control .theme-system {
+ font:inherit; border:1px solid transparent; background:transparent; color:inherit;
+ cursor:pointer; min-height:44px; border-radius:.25rem;
+}
+.theme-control .theme-toggle { display:grid; place-items:center; width:44px; min-width:44px; padding:0; border-radius:50%; }
+.theme-icon { grid-area:1/1; width:22px; height:22px; opacity:0; pointer-events:none; }
+.theme-control[data-appearance="light"] .theme-icon--light,
+.theme-control[data-appearance="dark"] .theme-icon--dark { opacity:1; }
+.theme-control .theme-system { font-size:.8125rem; padding:.5rem; color:var(--df-muted,var(--muted,#53686b)); }
+.theme-control .theme-system[hidden] { display:none; }
+.theme-control button:hover { background:var(--df-subtle,var(--panel,#e8eeec)); }
+.theme-control button:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.theme-control button:active { border-color:currentColor; }
+[data-theme-status].theme-status-ok { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.landing-theme-status { flex-basis:100%; color:var(--muted); font-size:.875rem; }
+.landing-theme-status:empty { display:none; }
+.landing-theme-status button { font:inherit; color:var(--action); background:var(--panel); border:1px solid var(--line); min-height:44px; padding:.5rem; margin:.5rem; cursor:pointer; }
+.mast .theme-control { margin-inline-start:0; }
+@media (max-width:40rem) {
+ .mast .theme-control { margin-inline-start:auto; }
+ .mast .button { margin-inline-start:0; }
+}
+@media (forced-colors:active) { .theme-control button { border:1px solid ButtonText; } }

@@ -1,4 +1,4 @@
-import { applyTheme,bindThemeSelect } from './theme.js';
+import { applyTheme,createThemeControl } from './theme.js';
 /** Browser-local respondent controller. Preview owns a separate renderer and state. */
 import * as storage from './storage.js';
 import * as state from './state.js';
@@ -34,14 +34,11 @@ function frame(container) {
   const shell = element('div', 'respondent-shell');
   const masthead = element('header', 'respondent-masthead');
   masthead.append(element('span', 'respondent-wordmark', 'DataForge.'));
-  const label = element('label', 'respondent-theme', 'Theme');
-  const select = element('select', 'df-input');
-  select.id = 'runner-theme';select.setAttribute('data-theme-select','');
-  for (const [value, text] of [['system','System'],['light','Light'],['dark','Dark']]) {
-    const option = element('option', '', text); option.value = value; select.append(option);
-  }
-  bindThemeSelect(select);
-  label.append(select); masthead.append(label);const status=element('p','df-help');status.setAttribute('data-theme-status','');masthead.append(status); shell.append(masthead); container.append(shell);
+  const status = element('p', 'df-help');
+  status.setAttribute('data-theme-status', '');
+  status.setAttribute('role', 'status');
+  masthead.append(createThemeControl('runner-theme'), status);
+  shell.append(masthead); container.append(shell);
   applyTheme();
   return shell;
 }

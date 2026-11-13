@@ -1,6 +1,6 @@
 # Flagship launch — scroll-directed form to record
 
-13 November 2026. Revision 02 on `design/flagship-launch`, PR #16, based on `develop` at `6ce6296` including PR #15. [Tidal Index](system.md) remains the authoritative design system. This handoff describes the landing implementation, not a new product specification. Owner approval is required before merge/promotion/deployment.
+13 November 2026. Revision 03 on `design/flagship-launch`, PR #16, based on `develop` at `6ce6296` including PR #15. [Tidal Index](system.md) remains the authoritative design system. This handoff describes the landing implementation, not a new product specification. Owner approval is required before merge/promotion/deployment.
 
 ## Resolved creative direction
 
@@ -38,9 +38,9 @@ The scene pins only when its measured height fits inside the viewport with clear
 - `main/js/landing-story.js`: pure scroll-position-to-presentation model. No DOM, application modules, storage or submission calls.
 - `main/js/landing.js`: updates only the presentation. Passive scroll events coalesce through one animation frame. Geometry is measured on resize, not read on every scroll frame. ResizeObserver detects text/viewport fit; scene changes preserve row geometry.
 - `main/media/launch/`: three real desktop JPEG captures and the proposed small mark. Unused mobile image crops were removed.
-- Existing application controllers, form IDs, schema, records, localStorage keys, validation, routing, theme settings and reliability tests are untouched.
+- Form IDs, schema, records, localStorage keys, validation, routing and reliability contracts are preserved. Revision 03 additionally integrates the explicitly requested sun/moon control into the existing shared theme controller and runner masthead.
 
-The landing follows the OS theme and does not overwrite the application's saved theme. Fonts remain installed system fonts (Avenir Next / Segoe UI / Arial); no remote font, framework, runtime dependency or backend was added. The small mark is landing-only and remains subject to owner review.
+The landing and application now share the existing checked theme preference. With no saved choice, System is the default. Manual toggles save only `dataforge_settings.theme`, preserving other settings; failures apply the appearance only for the session and display retry guidance. Fonts remain installed system fonts (Avenir Next / Segoe UI / Arial); no remote font, framework, runtime dependency or backend was added. The small mark is landing-only and remains subject to owner review.
 
 ## Skills and critique
 
@@ -61,7 +61,7 @@ DataForge manual Impeccable adaptation; single-context review; upstream detector
 
 ## Verification
 
-**55 Node tests passed**, including five presentation-model tests covering bounded progress, field construction, typing/selection/submission order, reverse scrolling and complete reduced-motion states. Existing Foundation Reliability, Builder, runner, Forms, theme, Responses, design and validator tests are retained. The existing `Repository validation` Actions job runs these landing tests as well.
+**56 Node tests passed**, including six presentation-model tests covering bounded progress, field construction, typing/selection/submission order, reverse scrolling and complete reduced-motion states. Existing Foundation Reliability, Builder, runner, Forms, theme, Responses, design and validator tests are retained. The existing `Repository validation` Actions job runs these landing tests as well.
 
 **189 Chromium browser assertions passed** in Chromium 157.0.8103.51. All six scenes were checked at nine sizes in both themes: 320×740, 390×844, 430×932, 768×1024, 844×390, 1024×768, 1280×800, 1440×900 and 1920×1080. That includes **108 scene/theme/viewport geometry checks**.
 
@@ -119,7 +119,7 @@ The HTML film is an edited explanatory representation of these capabilities, not
 - At short heights/large text, use the numbered controls instead of a pinned scroll sequence. This is a deliberate accessibility fallback.
 - A full-page screenshot cannot show the motion: it captures one state and the reserved scroll track. Review the running page or recording.
 - The illustrative interface never saves data. Real application screenshots show merged develop, not the owner's unpublished focus/runner/theme-button changes. The separate port 8770 has its own browser storage.
-- Landing system theme can differ from an explicit app theme. No settings migration was made.
+- The existing theme setting is shared by landing and app on the same origin. No settings migration was made.
 - Owner visual approval remains outstanding. Nothing is merged, promoted, deployed or made public by this work.
 
 ## Four-minute presentation film
@@ -134,3 +134,16 @@ Use the actual application for feature claims, with this scene as the introducti
 - 3:40–4:00: return to the closing CTA and summarize only demonstrated functionality.
 
 Capture the final live workflow after the independent release fixes. Do not edit around persistence failures or present the landing illustration as a real save.
+
+
+## Revision 03 — intermediate dropdown and shared theme control
+
+Owner screenshots identified a real intermediate animation defect missed by endpoint checks: transformed question rows each created a stacking context, allowing the later notes row to paint above the earlier dropdown. The open session row now has an explicit higher stacking level, with an opaque menu surface. Notes typing starts after the menu closes. The selected option receives its highlight only after selection.
+
+The earlier local sun/moon work lived on the owner's separate uncommitted branch. Only the reviewed theme module/control was ported; unrelated focus and respondent-layout changes were not imported. Landing, workspace and respondent now use a shared 44px native button with accessible next-action/current-theme text, a 220ms rotating SVG crossfade, and an explicit Use system reset. Reduced motion skips the animation and changing the preference cancels an active one. Browser read/write failures remain visible and preserve malformed/unrelated settings. Theme changes preserve entered answers and form/record bytes.
+
+New files include `main/css/theme-control.css` and `design/flagship-launch/verify-refinement.js`. The latter passed **84 targeted assertions**, including 54 intermediate menu states across both themes and three widths; it checks the actual top-painted element where the menu intersects the notes row. The **189** landing assertions still pass. The updated existing workspace workflow passed **39 assertions and 56 route/theme/viewport combinations**, including dirty-navigation cancellation, dialog focus, a real submission, storage failures and retry.
+
+Evidence: [fixed desktop menu](../../design/flagship-launch/evidence/menu-dark-1440.png), [fixed phone menu](../../design/flagship-launch/evidence/menu-light-390.png), [workspace theme control](../../design/flagship-launch/evidence/workspace-theme.png), [respondent theme control](../../design/flagship-launch/evidence/runner-theme.png), [targeted assertions](../../design/flagship-launch/evidence/refinement-checks.json). The updated motion recording includes the icon transition.
+
+Further polish should prioritize cross-scene spacing/pacing, task-based testing with new users, and physical-device/browser verification. The design is not certified perfect. Adding more effects is not a substitute for those checks. The independent storage/backup release blockers remain unchanged.

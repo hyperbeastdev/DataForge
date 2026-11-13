@@ -1,4 +1,6 @@
 import { SCENES, storyFrame, clamp } from './landing-story.js';
+import { initTheme } from './theme.js';
+initTheme();
 
 const film = document.querySelector('.film');
 const track = document.querySelector('.film-track');
@@ -50,6 +52,8 @@ function render(progress) {
   }
   document.querySelector('[data-caret="name"]').style.opacity = f.nameCaret ? 1 : 0;
   document.querySelector('[data-caret="notes"]').style.opacity = f.notesCaret ? 1 : 0;
+  fields[1].style.zIndex = f.menu ? '3' : '';
+  menu.querySelector('.chosen').classList.toggle('is-selected', f.selected);
   menu.style.visibility = f.menu ? 'visible' : 'hidden'; menu.style.opacity = f.menu ? 1 : 0;
   menu.querySelector('.chosen').style.fontWeight = f.selected ? '650' : '400';
   menu.querySelector('b').style.visibility = f.selected ? 'visible' : 'hidden';
