@@ -6,7 +6,7 @@ async (page) => {
   const p = await context.newPage();
   const checks = [], geometry = [], errors = [];
   const base = 'http://127.0.0.1:8770/';
-  const output = '/tmp/dataforge-launch/design/flagship-launch/evidence/';
+  const output = '/tmp/dataforge-local-preview/design/flagship-launch/evidence/';
   const check = (name, passed) => { checks.push({ name, passed: Boolean(passed) }); if (!passed) throw Error(name); };
   p.on('pageerror', e => errors.push(e.message));
   p.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()); });
@@ -33,6 +33,10 @@ async (page) => {
           geometry.push({ theme, width, height, scene, ...g });
           check(theme + ' ' + width + ' scene ' + scene, !g.overflow && g.active === String(scene) && (!g.pinned || g.height < height));
         }
+        check(theme + ' ' + width + ' record answers have no input borders', await p.locator('.is-record .demo-input').evaluateAll(nodes => nodes.length === 3 && nodes.every(node => getComputedStyle(node).borderTopColor === 'rgba(0, 0, 0, 0)')));
+        await p.locator('[data-scene="2"]').click();
+        check(theme + ' ' + width + ' returning to Fill restores control borders', await p.locator('.demo-input').evaluateAll(nodes => nodes.every(node => getComputedStyle(node).borderTopColor !== 'rgba(0, 0, 0, 0)')));
+        await p.locator('[data-scene="5"]').click();
         check(theme + ' ' + width + ' completed record values', await p.locator('[data-value="notes"]').innerText() === 'Step-free route if available.');
         if (width === 390 || width === 1440) {
           await p.screenshot({ path: output + theme + '-' + width + '-record.png' });
