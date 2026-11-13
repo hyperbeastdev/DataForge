@@ -30,6 +30,10 @@ Space: .25/.5/.75/1/1.5/2/3/4rem. Radius: .25rem controls, .5rem panels. Borders
 
 ## Components and states
 
+The owner-supplied vector kit is preserved in `main/media/brand/`. Shared branding uses the supplied `05-teal-black-lockup.svg` on light surfaces and `06-white-lockup.svg` on dark surfaces. Do not recolor, retrace or replace its outlined lettering with live text. Both images share one grid cell with explicit intrinsic dimensions, preventing layout shifts when themes change. Give the enclosing mark one accessible DataForge name and decorative image children. The nearest themed surface controls the variant, including independently themed component references. `main/css/brand.css` provides the shared layout and supports the device theme before JavaScript initializes.
+
+The favicon and 180px touch icon compose the supplied white symbol from `03-app-icon.svg` over a Tidal teal rounded square. The original export contains only the white symbol on transparency. All seven source SVGs retain their original bytes. Logo integration is on `design/brand-assets`, with PR #17's pending field-focus corrections as its dependency. Chromium verification covers six viewport sizes, both themes, explicit and device preferences, keyboard navigation, initial rendering without JavaScript, decoded assets and unchanged form/record bytes. Evidence and the reproducible browser harness are in `design/brand-assets/`. Safari/Firefox and physical-device home-screen installation still need checking.
+
 The [isolated reference](../../design/system/index.html) covers all eight existing field types and additional UI primitives. It uses semantic native HTML; no framework, backend or application data is involved.
 
 | Component | Contract |
