@@ -13,6 +13,8 @@ const title = document.querySelector('#scene-title');
 const copy = document.querySelector('#scene-copy');
 const mode = document.querySelector('.sheet-mode');
 const number = document.querySelector('.scene-number');
+const instructions = document.querySelector('#walkthrough-instructions');
+const scrollCue = document.querySelector('.scroll-cue');
 const progressLine = document.querySelector('.scene-progress span');
 const receipt = document.querySelector('.demo-receipt');
 const menu = document.querySelector('.demo-options');
@@ -64,7 +66,7 @@ function render(progress) {
   receipt.style.transform = reduced.matches ? 'none' : `translateY(${(1 - f.receipt) * 12}px)`;
   sheet.classList.toggle('is-record', f.record);
   for (const field of fields) {
-    field.querySelector('.demo-input').style.transform = f.record
+    field.querySelector('.demo-input').style.transform = f.record && !reduced.matches
       ? `translate(${82 * f.recordReveal}%, ${-1.8 * f.recordReveal}rem)` : 'none';
   }
   sheet.style.opacity = reduced.matches ? 1 : f.sheetOpacity;
@@ -80,9 +82,13 @@ function measure() {
   // and the same accessible scene buttons. Never clip the scene or trap scrolling.
   pinned = !reduced.matches && sticky.offsetHeight + 24 < window.innerHeight;
   film.classList.toggle('is-pinned', pinned);
+  film.classList.toggle('is-reduced', reduced.matches);
   start = track.getBoundingClientRect().top + window.scrollY;
   distance = Math.max(1, track.offsetHeight - sticky.offsetHeight);
-  document.querySelector('.scroll-cue').textContent = pinned ? 'Keep scrolling ↓' : 'Choose a scene below ↓';
+  instructions.textContent = pinned
+    ? 'Scroll forward to follow the answer from form to record. Scroll back to rewind.'
+    : 'Choose a scene above the example to step through the walkthrough.';
+  scrollCue.hidden = !pinned;
   schedule();
 }
 function update() {
