@@ -1,6 +1,6 @@
 # Academic release — implementation and presentation handoff
 
-Implemented on `feature/academic-release`, based on develop `8774947`. PR #21's dashboard commit is carried as `d89edef`; #21 remained OPEN at the pre-publication check on 13 November 2026. Owner review must resolve that dependency before this release is merged. No branch has been promoted, deployment connected, or repository visibility changed.
+Implemented on `feature/academic-release`, initially based on develop `8774947`. PR #21 was owner-merged during release preparation as `b3497e0` (13 November 2026, 13:05 UTC). That develop history is merged into this feature branch; the approved dashboard baseline and new release composition are reconciled. The release PR remains unmerged. No staging/main promotion, deployment connection or repository visibility change was performed.
 
 ## What works
 
@@ -74,7 +74,7 @@ Use a fresh profile for repeatable counts; do not reset an owner's working brows
 
 ## Remaining limits and release gates
 
-- Owner must review PR #21 and this release; no automatic merge. Promote reviewed develop → staging → main using PRs and successful `Repository validation`.
+- PR #21 is merged; owner must review this release before merging. Promote reviewed develop → staging → main using PRs and successful `Repository validation`.
 - localStorage is not transactional across forms/records and has no compare-and-swap. Record writes detect pre-write conflicts but another tab can still race. Form operations use synchronous checked snapshots; multi-key delete/reset may partially fail. Preserve browser data, take a local backup, use one editing tab and investigate failure messages rather than promising rollback.
 - JSON backup is export-only; no automated restore/import workflow is supplied. Extremely large or externally edited numeric JSON may not round-trip exactly through JavaScript numbers; keep original bytes for forensic recovery.
 - Historical data without original rules cannot prove former validation constraints. Unknown metadata is not guessed. Insights are descriptive, not statistical inference or verified attendance/payment data.
