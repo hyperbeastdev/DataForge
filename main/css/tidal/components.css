@@ -1,0 +1,67 @@
+/* Reusable opt-in classes. Showcase layout is in showcase.css. */
+.df-system *, .df-system *::before, .df-system *::after { box-sizing:border-box; }
+.df-system :where(button,input,select,textarea) { font:inherit; color:inherit; }
+.df-system :is(button,a,input,select,textarea,summary) { touch-action:manipulation; }
+.df-system :focus-visible { outline:var(--df-focus-width) solid var(--df-focus); outline-offset:var(--df-focus-offset); }
+/* A ruled edge and a lightly tinted surface mark the active field without changing its size. */
+.df-system :is(input:not([type]), input[type="text"], input[type="search"], input[type="email"],
+  input[type="number"], input[type="date"], input[type="url"], input[type="tel"], input[type="password"],
+  input[type="time"], input[type="datetime-local"], input[type="month"], input[type="week"], textarea, select):focus {
+  outline:2px solid var(--df-field-focus-outline, transparent);
+  outline-offset:-2px;
+  background-color:color-mix(in srgb, var(--df-action) 8%, var(--df-surface));
+  box-shadow:inset 0 -2px var(--df-action);
+}
+/* Error stays on the border and the underline identifies the active field. */
+.df-system :is(input, textarea, select):is([aria-invalid="true"], .input-error):focus {
+  border-color:var(--df-danger);
+  box-shadow:inset 0 -2px var(--df-action);
+}
+.df-system [hidden] { display:none!important; }
+.df-system a { color:var(--df-action); text-underline-offset:.2em; }
+.df-button { display:inline-flex; align-items:center; justify-content:center; gap:var(--df-space-2); min-height:var(--df-target); padding:var(--df-space-2) var(--df-space-4); border:1px solid var(--df-control); border-radius:var(--df-radius-control); background:var(--df-surface); cursor:pointer; text-decoration:none; font-weight:var(--df-weight-label); transition:background-color var(--df-fast) var(--df-ease); }
+.df-button:hover { background:var(--df-subtle); }
+.df-button:active { box-shadow:inset 0 0 0 1px var(--df-control); }
+.df-button--primary { background:var(--df-action); border-color:var(--df-action); color:var(--df-on-action)!important; }
+.df-button--primary:hover { background:var(--df-action-hover); }
+.df-button--quiet { border-color:transparent; background:transparent; }
+.df-button--danger { color:var(--df-danger)!important; }
+.df-button--icon { width:var(--df-target); padding:var(--df-space-2); }
+.df-system button:disabled { color:var(--df-muted)!important; background:var(--df-subtle); border-color:var(--df-divider); cursor:not-allowed; box-shadow:none; }
+.df-field { display:grid; gap:var(--df-space-2); min-width:0; margin:0; padding:0; border:0; }
+.df-label, .df-field legend { font-weight:var(--df-weight-label); margin-bottom:var(--df-space-2); }
+.df-input { width:100%; min-width:0; min-height:var(--df-target); padding:var(--df-space-2) var(--df-space-3); border:1px solid var(--df-control); border-radius:var(--df-radius-control); background:var(--df-surface); }
+.df-input::placeholder { color:var(--df-muted); opacity:1; }
+.df-input:hover:not(:disabled) { border-color:var(--df-text); }
+.df-input[readonly], .df-input:disabled { background:var(--df-subtle); }
+.df-input[aria-invalid="true"], .df-input[aria-invalid="true"]:hover { border-color:var(--df-danger); box-shadow:inset 0 0 0 1px var(--df-danger); }
+.df-system textarea { resize:vertical; }
+.df-help { color:var(--df-muted); font-size:var(--df-text-sm); margin:0; }
+.df-error { color:var(--df-danger); font-size:var(--df-text-sm); margin:0; }
+.df-choice { display:flex; gap:var(--df-space-3); align-items:center; padding:var(--df-space-2) var(--df-space-3); min-height:var(--df-target); border:1px solid var(--df-control); border-radius:var(--df-radius-control); cursor:pointer; }
+.df-choice:has(input:checked) { background:var(--df-selected); border-color:var(--df-action); }
+.df-choice input { width:1.25rem; height:1.25rem; flex:none; }
+.df-alert { border:1px solid currentColor; border-left:3px solid currentColor; border-radius:var(--df-radius-control); padding:var(--df-space-4); color:var(--df-info); background:var(--df-info-bg); overflow-wrap:anywhere; }
+.df-alert--danger { color:var(--df-danger); background:var(--df-danger-bg); }
+.df-alert--success { color:var(--df-success); background:var(--df-success-bg); }
+.df-alert--warning { color:var(--df-warning); background:var(--df-warning-bg); }
+.df-badge { display:inline-flex; align-items:center; gap:var(--df-space-2); padding:var(--df-space-1) var(--df-space-2); border:1px solid var(--df-control); border-radius:var(--df-radius-control); font-size:var(--df-text-sm); }
+.df-panel { padding:var(--df-space-6); border:1px solid var(--df-divider); border-radius:var(--df-radius-panel); background:var(--df-surface); min-width:0; }
+.df-selection { display:flex; width:100%; align-items:start; gap:var(--df-space-3); padding:var(--df-space-3); border:0; border-left:3px solid transparent; text-align:left; background:var(--df-surface); min-height:var(--df-target); cursor:pointer; }
+.df-selection[aria-pressed="true"] { border-left-color:var(--df-action); background:var(--df-selected); }
+/* An inset ring stays within the scrollport even for controls flush against its edges. */
+.df-system .df-table-region :focus-visible { outline-offset:calc(-1 * var(--df-focus-width)); }
+.df-system .df-table-region .df-button--primary:focus-visible { outline-color:var(--df-on-action); }
+.df-table-region { max-width:100%; overflow:auto; border:1px solid var(--df-control); border-radius:var(--df-radius-control); }
+.df-table { border-collapse:collapse; width:100%; background:var(--df-surface); text-align:left; }
+.df-table caption { text-align:left; color:var(--df-muted); padding:var(--df-space-3); }
+.df-table :is(th,td) { border-bottom:1px solid var(--df-divider); padding:var(--df-space-3); vertical-align:top; min-width:10rem; max-width:24rem; overflow-wrap:anywhere; }
+.df-table th { background:var(--df-subtle); font-weight:var(--df-weight-label); }
+.df-dialog { width:min(32rem,calc(100% - 2rem)); max-height:calc(100dvh - 2rem); overflow:auto; color:var(--df-text); background:var(--df-raised); border:1px solid var(--df-control); border-radius:var(--df-radius-panel); padding:var(--df-space-6); box-shadow:var(--df-overlay-shadow); }
+.df-dialog::backdrop { background:#0009; }
+.df-skeleton { height:var(--df-space-8); margin-top:var(--df-space-3); background:var(--df-subtle); border-radius:var(--df-radius-control); }
+.df-sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media(forced-colors:active) {
+  .df-system :is(.df-selection[aria-pressed="true"],.df-choice:has(input:checked)) { outline:2px solid Highlight; }
+  .df-system { --df-field-focus-outline:Highlight; }
+}

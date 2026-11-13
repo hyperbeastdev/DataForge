@@ -1,0 +1,387 @@
+{
+  "date": "2026-11-06",
+  "workflowTheme": "dark",
+  "engine": "Chromium",
+  "checks": [
+    {
+      "name": "builder preview remains detached",
+      "passed": true
+    },
+    {
+      "name": "route entry focuses form heading",
+      "passed": true
+    },
+    {
+      "name": "owner toasts do not obscure respondent",
+      "passed": true
+    },
+    {
+      "name": "owner navigation and edit controls absent",
+      "passed": true
+    },
+    {
+      "name": "preview answers never enter runner",
+      "passed": true
+    },
+    {
+      "name": "substantial context uses spacious composition",
+      "passed": true
+    },
+    {
+      "name": "keyboard reaches first question with visible focus",
+      "passed": true
+    },
+    {
+      "name": "eight questions and native rating group",
+      "passed": true
+    },
+    {
+      "name": "all controls expose required and error associations",
+      "passed": true
+    },
+    {
+      "name": "validation preserves first answer",
+      "passed": true
+    },
+    {
+      "name": "first invalid control focused",
+      "passed": true
+    },
+    {
+      "name": "error summary links and field errors visible",
+      "passed": true
+    },
+    {
+      "name": "summary link focuses question without changing route",
+      "passed": true
+    },
+    {
+      "name": "numeric step contract preserved",
+      "passed": true
+    },
+    {
+      "name": "typing still-invalid value retains error",
+      "passed": true
+    },
+    {
+      "name": "corrected answer clears only its error",
+      "passed": true
+    },
+    {
+      "name": "native rating keyboard chooses next number",
+      "passed": true
+    },
+    {
+      "name": "failed submission has no success receipt",
+      "passed": true
+    },
+    {
+      "name": "failure guidance visible and focused",
+      "passed": true
+    },
+    {
+      "name": "all eight answers retained on write failure",
+      "passed": true
+    },
+    {
+      "name": "failure writes no record or definition",
+      "passed": true
+    },
+    {
+      "name": "retry shows acknowledged local receipt",
+      "passed": true
+    },
+    {
+      "name": "exactly one record persisted after retry and repeated submit event",
+      "passed": true
+    },
+    {
+      "name": "record format and numeric rating preserved",
+      "passed": true
+    },
+    {
+      "name": "saved forms remain byte-identical",
+      "passed": true
+    },
+    {
+      "name": "submit another starts fresh without writing",
+      "passed": true
+    },
+    {
+      "name": "record persists on reload",
+      "passed": true
+    },
+    {
+      "name": "clear answers resets native choices and fields",
+      "passed": true
+    },
+    {
+      "name": "clear focuses first question",
+      "passed": true
+    },
+    {
+      "name": "clearing never deletes saved records",
+      "passed": true
+    },
+    {
+      "name": "light reflow 320",
+      "passed": true
+    },
+    {
+      "name": "light reflow 390",
+      "passed": true
+    },
+    {
+      "name": "light reflow 844",
+      "passed": true
+    },
+    {
+      "name": "light reflow 768",
+      "passed": true
+    },
+    {
+      "name": "light reflow 1024",
+      "passed": true
+    },
+    {
+      "name": "light reflow 1280",
+      "passed": true
+    },
+    {
+      "name": "light reflow 1440",
+      "passed": true
+    },
+    {
+      "name": "light rendered text contrast at least 4.5",
+      "passed": true
+    },
+    {
+      "name": "light reflow 1920",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 320",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 390",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 844",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 768",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 1024",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 1280",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 1440",
+      "passed": true
+    },
+    {
+      "name": "dark rendered text contrast at least 4.5",
+      "passed": true
+    },
+    {
+      "name": "dark reflow 1920",
+      "passed": true
+    },
+    {
+      "name": "200 percent root text reflows",
+      "passed": true
+    },
+    {
+      "name": "forced colors emulation enabled",
+      "passed": true
+    },
+    {
+      "name": "short viewport last question can scroll into view",
+      "passed": true
+    },
+    {
+      "name": "runner exit restores legacy shell",
+      "passed": true
+    },
+    {
+      "name": "empty form fails closed with no editing control",
+      "passed": true
+    },
+    {
+      "name": "short form stays compact",
+      "passed": true
+    },
+    {
+      "name": "system theme follows dark preference",
+      "passed": true
+    },
+    {
+      "name": "explicit theme wins over system",
+      "passed": true
+    },
+    {
+      "name": "invalid schema fails closed without overwrite",
+      "passed": true
+    },
+    {
+      "name": "missing form does not fall back or create data",
+      "passed": true
+    },
+    {
+      "name": "no-ID route offers no submission",
+      "passed": true
+    },
+    {
+      "name": "no unexpected page errors",
+      "passed": true
+    },
+    {
+      "name": "blocked storage fails closed",
+      "passed": true
+    },
+    {
+      "name": "blocked storage has no uncaught errors",
+      "passed": true
+    }
+  ],
+  "geometry": [
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "columns": "none",
+      "fixedControls": false
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "columns": "none",
+      "fixedControls": false
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "columns": "none",
+      "fixedControls": false
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "columns": "none",
+      "fixedControls": false
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "columns": "none",
+      "fixedControls": false
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 800,
+      "overflow": false,
+      "columns": "352px 672px",
+      "fixedControls": false
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "columns": "352px 672px",
+      "fixedControls": false
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "columns": "352px 672px",
+      "fixedControls": false
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "columns": "none",
+      "fixedControls": false
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "columns": "none",
+      "fixedControls": false
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "columns": "none",
+      "fixedControls": false
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "columns": "none",
+      "fixedControls": false
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "columns": "none",
+      "fixedControls": false
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 800,
+      "overflow": false,
+      "columns": "352px 672px",
+      "fixedControls": false
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "columns": "352px 672px",
+      "fixedControls": false
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "columns": "352px 672px",
+      "fixedControls": false
+    }
+  ],
+  "errors": [],
+  "scope": "Real local UI workflows in isolated contexts; no owner data, pre-seeded responses, backend or physical-device certification. Root-text sizing is not native browser zoom."
+}

@@ -1,0 +1,341 @@
+{
+  "geometry": [
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 740,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 844,
+      "height": 390,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "overflow": false,
+      "tableScroll": true
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 1000,
+      "overflow": false,
+      "tableScroll": false
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "overflow": false,
+      "tableScroll": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "legacy styles outside opt-in boundary unchanged",
+      "passed": true
+    },
+    {
+      "name": "system preference",
+      "passed": true
+    },
+    {
+      "name": "light dialog fits 320",
+      "passed": true
+    },
+    {
+      "name": "light dialog fits 844",
+      "passed": true
+    },
+    {
+      "name": "light skip link",
+      "passed": true
+    },
+    {
+      "name": "light skip target",
+      "passed": true
+    },
+    {
+      "name": "light buttons weight 600",
+      "passed": true
+    },
+    {
+      "name": "light controls have labels",
+      "passed": true
+    },
+    {
+      "name": "light rendered text contrast",
+      "passed": true
+    },
+    {
+      "name": "light disabled controls",
+      "passed": true
+    },
+    {
+      "name": "light invalid retained and focused",
+      "passed": true
+    },
+    {
+      "name": "light recovery clears error",
+      "passed": true
+    },
+    {
+      "name": "light stable error geometry",
+      "passed": true
+    },
+    {
+      "name": "light native radio keyboard",
+      "passed": true
+    },
+    {
+      "name": "light safe dialog focus",
+      "passed": true
+    },
+    {
+      "name": "light dialog wraps",
+      "passed": true
+    },
+    {
+      "name": "light dialog escape and return",
+      "passed": true
+    },
+    {
+      "name": "light confirm honest",
+      "passed": true
+    },
+    {
+      "name": "light escape after confirm cancels",
+      "passed": true
+    },
+    {
+      "name": "light table focus 0",
+      "passed": true
+    },
+    {
+      "name": "light table focus 5",
+      "passed": true
+    },
+    {
+      "name": "light 200 percent text and long content reflow",
+      "passed": true
+    },
+    {
+      "name": "light forced colors",
+      "passed": true
+    },
+    {
+      "name": "light stored data untouched",
+      "passed": true
+    },
+    {
+      "name": "dark dialog fits 320",
+      "passed": true
+    },
+    {
+      "name": "dark dialog fits 844",
+      "passed": true
+    },
+    {
+      "name": "dark skip link",
+      "passed": true
+    },
+    {
+      "name": "dark skip target",
+      "passed": true
+    },
+    {
+      "name": "dark buttons weight 600",
+      "passed": true
+    },
+    {
+      "name": "dark controls have labels",
+      "passed": true
+    },
+    {
+      "name": "dark rendered text contrast",
+      "passed": true
+    },
+    {
+      "name": "dark disabled controls",
+      "passed": true
+    },
+    {
+      "name": "dark invalid retained and focused",
+      "passed": true
+    },
+    {
+      "name": "dark recovery clears error",
+      "passed": true
+    },
+    {
+      "name": "dark stable error geometry",
+      "passed": true
+    },
+    {
+      "name": "dark native radio keyboard",
+      "passed": true
+    },
+    {
+      "name": "dark safe dialog focus",
+      "passed": true
+    },
+    {
+      "name": "dark dialog wraps",
+      "passed": true
+    },
+    {
+      "name": "dark dialog escape and return",
+      "passed": true
+    },
+    {
+      "name": "dark confirm honest",
+      "passed": true
+    },
+    {
+      "name": "dark escape after confirm cancels",
+      "passed": true
+    },
+    {
+      "name": "dark table focus 0",
+      "passed": true
+    },
+    {
+      "name": "dark table focus 5",
+      "passed": true
+    },
+    {
+      "name": "dark 200 percent text and long content reflow",
+      "passed": true
+    },
+    {
+      "name": "dark forced colors",
+      "passed": true
+    },
+    {
+      "name": "dark stored data untouched",
+      "passed": true
+    },
+    {
+      "name": "no page overflow",
+      "passed": true
+    },
+    {
+      "name": "no script errors",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "legacy": {
+    "before": [
+      [
+        "rgb(255, 255, 255)",
+        "rgb(79, 70, 229)",
+        "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "13px",
+        "500",
+        "rgba(0, 0, 0, 0)",
+        "0px"
+      ],
+      [
+        "rgb(17, 24, 39)",
+        "rgb(255, 255, 255)",
+        "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "16px",
+        "400",
+        "rgb(229, 231, 235)",
+        "0px"
+      ]
+    ],
+    "after": [
+      [
+        "rgb(255, 255, 255)",
+        "rgb(79, 70, 229)",
+        "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "13px",
+        "500",
+        "rgba(0, 0, 0, 0)",
+        "0px"
+      ],
+      [
+        "rgb(17, 24, 39)",
+        "rgb(255, 255, 255)",
+        "-apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+        "16px",
+        "400",
+        "rgb(229, 231, 235)",
+        "0px"
+      ]
+    ]
+  },
+  "date": "2026-11-06",
+  "scope": "Chromium viewport, keyboard and text-scaling verification; not native browser-menu zoom or assistive-technology certification"
+}

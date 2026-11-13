@@ -1,0 +1,33 @@
+/* Tidal Index v1 primitives. Opt in on a containing element; only the component preview imports this in main/. */
+.df-system {
+  color-scheme:light;
+  --df-canvas:#f1f5f4; --df-surface:#ffffff; --df-raised:#ffffff; --df-subtle:#e8eeec;
+  --df-text:#152f35; --df-muted:#53686b; --df-divider:#cbd6d2; --df-control:#728883;
+  --df-action:#096b6b; --df-action-hover:#075656; --df-on-action:#ffffff; --df-selected:#e0efea;
+  --df-danger:#a4352c; --df-danger-bg:#fff0ed; --df-success:#23653d; --df-success-bg:#e7f3eb;
+  --df-warning:#744b0b; --df-warning-bg:#fff3d6; --df-info:#245c8a; --df-info-bg:#ebf3fc;
+  --df-focus:#005eab;
+  --df-font:'Avenir Next','Segoe UI',Arial,sans-serif;
+  --df-mono:'SFMono-Regular',Consolas,monospace;
+  --df-text-sm:.8125rem; --df-text-base:1rem; --df-text-title:clamp(1.5rem,3vw,2rem);
+  --df-leading:1.5; --df-weight-normal:400; --df-weight-label:600;
+  --df-space-1:.25rem; --df-space-2:.5rem; --df-space-3:.75rem; --df-space-4:1rem;
+  --df-space-6:1.5rem; --df-space-8:2rem; --df-space-12:3rem; --df-space-16:4rem;
+  --df-radius-control:.25rem; --df-radius-panel:.5rem; --df-border-width:1px;
+  --df-focus-width:3px; --df-focus-offset:3px; --df-target:2.75rem;
+  --df-fast:120ms; --df-panel:180ms; --df-ease:cubic-bezier(.2,0,0,1);
+  --df-overlay-shadow:0 12px 40px #0003;
+  --df-layer-sticky:10; --df-layer-menu:20; --df-layer-dialog:30;
+  font:var(--df-weight-normal) var(--df-text-base)/var(--df-leading) var(--df-font);
+  background:var(--df-canvas); color:var(--df-text); accent-color:var(--df-action);
+}
+.df-system[data-theme="dark"] {
+  color-scheme:dark;
+  --df-canvas:#102126; --df-surface:#172c31; --df-raised:#20393e; --df-subtle:#20393e;
+  --df-text:#e6eeeb; --df-muted:#adbfbb; --df-divider:#3b5356; --df-control:#829c9b;
+  --df-action:#8bd5c5; --df-action-hover:#b0e5d9; --df-on-action:#102c2d; --df-selected:#24433f;
+  --df-danger:#ffa99c; --df-danger-bg:#3e2625; --df-success:#a0d7b2; --df-success-bg:#203c30;
+  --df-warning:#f0cf8c; --df-warning-bg:#3c3423; --df-info:#a4ccef; --df-info-bg:#20374c;
+  --df-focus:#8ebefa;
+}
+@media(prefers-reduced-motion:reduce) { .df-system { --df-fast:0ms; --df-panel:0ms; } }

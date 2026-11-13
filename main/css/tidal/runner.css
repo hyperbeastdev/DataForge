@@ -1,0 +1,75 @@
+/* Respondent route only. No shared token overrides or administrator selectors. */
+body.runner-active .app-header,body.runner-active #app-sidebar,body.runner-active #toast-container { display:none; }
+body.runner-active .app-content { margin-left:0; width:100%; }
+body.runner-active .app-page { padding:0; max-width:none; }
+.tidal-runner { --color-text:var(--df-text); --color-text-secondary:var(--df-muted); --color-primary:var(--df-action); --color-primary-hover:var(--df-action-hover); min-height:100dvh; padding:0 clamp(16px,4vw,64px) 48px; }
+.tidal-runner.view-section { transform:none; transition:opacity var(--df-panel) var(--df-ease); }
+.tidal-runner p { line-height:var(--df-leading); }
+.tidal-runner .respondent-shell { max-width:1200px; margin:auto; }
+.tidal-runner .respondent-masthead { display:flex; justify-content:space-between; gap:24px; align-items:center; padding:24px 0; border-bottom:1px solid var(--df-divider); }
+.tidal-runner .respondent-wordmark { font-weight:600; font-size:1.375rem; letter-spacing:-.05em; color:var(--df-action); }
+.tidal-runner .respondent-theme { display:flex; gap:8px; align-items:center; color:var(--df-muted); font-size:var(--df-text-sm); }
+.tidal-runner .respondent-theme select { width:7rem; font-size:1rem; }
+.tidal-runner .respondent-layout { max-width:42rem; margin:40px auto 0; }
+.tidal-runner .respondent-context { min-width:0; padding-bottom:24px; }
+.tidal-runner .respondent-eyebrow { color:var(--df-action); font-size:var(--df-text-sm); font-weight:600; letter-spacing:.08em; margin-bottom:12px; }
+.tidal-runner .respondent-title { font-size:clamp(1.75rem,3vw,2.5rem); line-height:1.2; font-weight:600; letter-spacing:-.035em; margin-bottom:20px; overflow-wrap:anywhere; }
+.tidal-runner .respondent-description { max-width:65ch; white-space:pre-wrap; overflow-wrap:anywhere; margin-bottom:20px; }
+.tidal-runner .respondent-meta { font-size:var(--df-text-sm); color:var(--df-muted); }
+.tidal-runner .respondent-form { min-width:0; padding:0 24px; background:var(--df-surface); border:1px solid var(--df-divider); border-radius:var(--df-radius-panel); }
+.tidal-runner .respondent-question { min-width:0; margin:0; padding:28px 0; border:0; border-bottom:1px solid var(--df-divider); display:flex; flex-direction:column; gap:12px; scroll-margin-block:20px; }
+.tidal-runner .respondent-label { display:block; max-width:100%; padding:0; font-weight:600; overflow-wrap:anywhere; }
+.tidal-runner fieldset.respondent-question { display:block; }
+.tidal-runner fieldset .respondent-label { float:left; width:100%; margin-bottom:12px; }
+.tidal-runner fieldset .respondent-label + div { clear:both; }
+.tidal-runner fieldset :is(.df-help,.df-error) { margin-top:12px; }
+.tidal-runner .respondent-index { font:400 var(--df-text-sm)/1.5 var(--df-mono); color:var(--df-muted); margin-right:12px; }
+.tidal-runner .respondent-optional { color:var(--df-muted); font-size:var(--df-text-sm); font-weight:400; margin-left:12px; }
+.tidal-runner .respondent-required { color:var(--df-danger); }
+.tidal-runner .respondent-choices { display:grid; gap:8px; }
+.tidal-runner .respondent-rating { display:flex; gap:8px; flex-wrap:wrap; }
+.tidal-runner .df-choice { overflow-wrap:anywhere; }
+.tidal-runner .df-choice:has([aria-invalid="true"]) { border-color:var(--df-danger); }
+.tidal-runner .df-input { font-size:1rem; line-height:1.5; }
+.tidal-runner .respondent-summary { margin:24px 0 0; }
+.tidal-runner .respondent-summary p { color:inherit; }
+.tidal-runner .respondent-summary ul { margin:12px 0 0; padding-left:20px; }
+.tidal-runner .respondent-summary a { color:inherit; display:inline-block; padding:8px 0; min-height:44px; }
+.tidal-runner .respondent-footer { padding:24px 0; }
+.tidal-runner .respondent-save-status { margin:16px 0; overflow-wrap:anywhere; }
+.tidal-runner .respondent-save-status:empty { display:none; }
+.tidal-runner .respondent-save-status[data-kind="error"] { color:var(--df-danger); border-left:3px solid currentColor; padding:12px; background:var(--df-danger-bg); }
+.tidal-runner .respondent-actions { display:flex; gap:16px; justify-content:space-between; flex-wrap:wrap; margin-top:24px; }
+.tidal-runner .respondent-receipt,.tidal-runner .respondent-unavailable { max-width:42rem; margin:48px auto; }
+.tidal-runner .respondent-unavailable h1 { font-size:var(--df-text-title); margin-bottom:20px; }
+.tidal-runner .respondent-receipt-actions { display:flex; align-items:center; gap:24px; flex-wrap:wrap; margin-top:32px; }
+.tidal-runner .respondent-workspace-link { display:inline-block; padding:12px 0; min-height:44px; }
+.tidal-runner .respondent-unavailable .respondent-workspace-link { margin-top:24px; }
+.tidal-runner .df-choice,.tidal-runner .df-input { transition:border-color var(--df-fast) var(--df-ease),background-color var(--df-fast) var(--df-ease); }
+.tidal-runner .respondent-receipt { animation:respondent-confirm var(--df-panel) var(--df-ease); }
+@keyframes respondent-confirm { from { opacity:.5; } to { opacity:1; } }
+@media(min-width:1100px) {
+ .tidal-runner .respondent-layout[data-composition="spacious"] {
+  display:grid;
+  max-width:72rem;
+  grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+  gap:clamp(2rem,5vw,5rem);
+  align-items:start;
+ }
+ .tidal-runner [data-composition="spacious"] .respondent-context { padding-block:var(--df-space-8) 0; }
+ .tidal-runner [data-composition="spacious"] .respondent-title { font-size:clamp(2rem,3.7vw,3.25rem); }
+ .tidal-runner [data-composition="spacious"] .respondent-description { max-width:42ch; }
+ .tidal-runner [data-composition="spacious"] .respondent-form {
+  padding-inline:clamp(1.5rem,2.5vw,2.5rem);
+  border-top:3px solid var(--df-action);
+ }
+ .tidal-runner [data-composition="spacious"] .respondent-question { padding-block:var(--df-space-6); }
+}
+@media(max-width:600px) {
+ .tidal-runner .respondent-masthead { padding:16px 0; }
+ .tidal-runner .respondent-layout { margin-top:24px; }
+ .tidal-runner .respondent-form { padding:0 16px; }
+ .tidal-runner .respondent-question { padding:24px 0; }
+ .tidal-runner .respondent-actions { flex-direction:column-reverse; gap:8px; }
+}
+@media(prefers-reduced-motion:reduce) { .tidal-runner .respondent-receipt { animation:none; } }
