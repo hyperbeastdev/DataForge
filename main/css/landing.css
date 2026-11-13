@@ -5,6 +5,7 @@
   --ink: #152f35;
   --muted: #4d6566;
   --line: #aebfba;
+  --demo-control: #728883;
   --action: #096b6b;
   --on-action: #fff;
   --panel: #fff;
@@ -27,6 +28,7 @@
     --ink: #e6eeeb;
     --muted: #adbfbb;
     --line: #466267;
+    --demo-control: #829c9b;
     --action: #8bd5c5;
     --on-action: #102c2d;
     --panel: #172c31;
@@ -39,6 +41,7 @@
     --ink: #e6eeeb;
     --muted: #adbfbb;
     --line: #466267;
+    --demo-control: #829c9b;
     --action: #8bd5c5;
     --on-action: #102c2d;
     --panel: #172c31;
@@ -135,7 +138,7 @@ a { color: inherit; }
 .demo-label { display: flex; align-items: baseline; gap: .5rem; font-weight: 600; font-size: .875rem; margin-bottom: .5rem; }
 .demo-label > span, .demo-label small { font-size: .7rem; color: var(--muted); font-weight: 400; }
 .demo-label b { font-weight: 500; color: var(--action); }
-.demo-input { display: flex; position: relative; align-items: center; min-height: 2.75rem; padding: .6rem .75rem; border: 1px solid #728883; border-radius: .25rem; font-size: 1rem; line-height: 1.4; }
+.demo-input { display: flex; position: relative; align-items: center; min-height: 2.75rem; padding: .6rem .75rem; border: 1px solid var(--demo-control); border-radius: .25rem; font-size: 1rem; line-height: 1.4; }
 [data-value] { position: relative; z-index: 1; white-space: pre-wrap; overflow-wrap: anywhere; }
 .placeholder { position: absolute; color: var(--muted); font-size: .875rem; }
 .select-chevron { margin-left: auto; flex-shrink: 0; }
@@ -177,8 +180,6 @@ a { color: inherit; }
 .proof-grid img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 .proof-grid a > span { display: grid; gap: .3rem; margin-top: .75rem; font-size: .8125rem; color: var(--muted); }
 .proof-grid b { font-weight: 600; color: var(--ink); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .demo-input { border-color: #829c9b; } }
-:root[data-theme="dark"] .demo-input { border-color: #829c9b; }
 @media (max-width: 60rem) {
  .hero { grid-template-columns: 1fr; padding-block: 4rem; }
  .hero-index { display: none; }
