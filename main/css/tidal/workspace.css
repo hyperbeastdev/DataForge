@@ -118,7 +118,6 @@
 }
 /* Theme switches are immediate; transition feedback remains available for interactions. */
 .theme-changing * { transition:none!important; animation:none!important; }
-.workspace-active .dashboard-welcome { background:var(--df-surface); }
 .workspace-active .welcome-badge { background:var(--df-subtle); }
 .app-layout.df-system .btn-primary,.workspace-dialog .btn-primary,.app-layout.df-system .btn-danger,.workspace-dialog .btn-danger { color:var(--df-on-action); }
 /* Announce success without adding chrome; failures remain persistently visible. */
