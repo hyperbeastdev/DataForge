@@ -7,14 +7,17 @@
  --font-family:var(--df-font);--font-mono:var(--df-mono);--text-base:1rem;--text-xs:.8125rem;--text-sm:.875rem;--text-md:1rem;
  --focus-ring-color:var(--df-focus);--duration-fast:var(--df-fast);--duration-normal:var(--df-panel);
 }
-.workspace-header { display:flex; align-items:center; flex-wrap:wrap; gap:24px; padding:16px clamp(16px,4vw,64px); border-bottom:1px solid var(--df-divider); }
+/* Clipping horizontal overflow keeps the body from becoming a sticky scroll container. */
+html { scroll-padding-top: var(--workspace-header-height, 0px); }
+body.workspace-active { overflow-x: clip; }
+.workspace-header { position:sticky; top:0; z-index:var(--df-layer-sticky); background:var(--df-canvas); display:flex; align-items:center; flex-wrap:wrap; gap:24px; padding:16px clamp(16px,4vw,64px); border-bottom:1px solid var(--df-divider); }
 .workspace-header .workspace-wordmark { color:var(--df-action); font-size:1.375rem; font-weight:600; letter-spacing:-.05em; padding:8px 0; min-height:44px; }
 .workspace-header #workspace-location { color:var(--df-text); font-size:1rem; }
 .workspace-header nav { position:relative; }
 .workspace-header summary { display:flex; gap:8px; align-items:center; cursor:pointer; list-style:none; min-height:44px; padding:8px; }
 .workspace-header summary::-webkit-details-marker { display:none; }
 .workspace-header .forms-nav-short { display:none; }
-.workspace-header .forms-nav-links { display:grid; position:absolute; top:100%; left:0; width:18rem; max-width:calc(100vw - 32px); z-index:20; padding:8px; background:var(--df-raised); border:1px solid var(--df-control); box-shadow:var(--df-overlay-shadow); }
+.workspace-header .forms-nav-links { display:grid; position:absolute; top:100%; left:0; width:18rem; max-width:calc(100vw - 32px); max-height:calc(100dvh - var(--workspace-header-height, 0px)); overflow:auto; z-index:var(--df-layer-menu); padding:8px; background:var(--df-raised); border:1px solid var(--df-control); box-shadow:var(--df-overlay-shadow); }
 .workspace-header .forms-nav-links a { min-height:44px; padding:10px 12px; border-left:3px solid transparent; }
 .workspace-header [aria-current="page"] { border-left-color:var(--df-action)!important; background:var(--df-selected); font-weight:600; }
 .workspace-header .forms-theme { margin-left:auto; display:flex; align-items:center; gap:8px; color:var(--df-muted); font-size:.8125rem; }
@@ -46,7 +49,6 @@
  .workspace-header { gap:8px 16px; }
  .workspace-header #workspace-location { order:4; flex-basis:100%; font-size:.875rem; }
  .workspace-header nav { position:static; }
- .workspace-header { position:relative; }
  .workspace-header .forms-nav-full { display:none; }
  .workspace-header .forms-nav-short { display:inline; }
  .workspace-header .forms-theme>span { display:none; }

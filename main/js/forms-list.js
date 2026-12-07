@@ -170,7 +170,9 @@ export function refreshFormsList() {
     alert.append(node('p', '', snapshot.issues.join(' ')));
     const retry = node('button', 'df-button', 'Retry reading');
     retry.addEventListener('click', refreshFormsList);
-    alert.append(retry);
+    const recovery = node('a', 'df-button df-button--quiet', 'Review local data in Settings');
+    recovery.href = '#settings';
+    alert.append(retry, recovery);
     container.append(alert);
   }
   const {forms,recordsMap} = snapshot;

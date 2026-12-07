@@ -16,7 +16,12 @@ function useTemplate(id, trigger) {
   trigger.disabled = false;
   const status = document.getElementById('templates-feedback');
   if (result.status !== 'saved') {
-    status.textContent = 'Couldn’t create this form. Check local storage and try again. Existing forms are retained.';
+    status.textContent = 'Couldn’t create this form. Existing forms are retained.';
+    if (result.status === 'unavailable') {
+      status.append(' ', link('Review local data in Settings', '#settings', 'dash-link'));
+    } else if (result.status === 'failed') {
+      status.append(' Check that the browser can save site data and try again.');
+    }
     return;
   }
   status.textContent = '';
@@ -35,6 +40,7 @@ function preview(template, trigger) {
 }
 
 export function renderTemplates() {
+  document.getElementById('templates-feedback').textContent = '';
   const query = document.getElementById('templates-search').value.trim().toLowerCase();
   const category = document.getElementById('templates-category').value;
   const matches = TEMPLATE_CATALOG.filter(template =>

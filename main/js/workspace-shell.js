@@ -13,6 +13,11 @@ export function updateWorkspaceShell(route,id) {
 }
 export function initWorkspaceShell() {
  initTheme();const header=document.getElementById('workspace-shell');
+ const trackHeaderHeight = () => document.documentElement.style.setProperty(
+  '--workspace-header-height', Math.ceil(header.getBoundingClientRect().height) + 'px'
+ );
+ trackHeaderHeight();
+ if (typeof ResizeObserver === 'function') new ResizeObserver(trackHeaderHeight).observe(header);
  header.addEventListener('keydown',event=>{if(event.key==='Escape'&&header.querySelector('details').open){event.preventDefault();header.querySelector('details').open=false;header.querySelector('summary').focus();}});
  header.addEventListener('click',event=>{if(event.target.closest('a')){header.querySelector('details').open=false;header.querySelector('summary').focus();}});
  document.addEventListener('click',event=>{if(!header.contains(event.target))header.querySelector('details').open=false;});

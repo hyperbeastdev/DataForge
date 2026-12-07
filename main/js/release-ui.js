@@ -19,11 +19,12 @@ export function button(label, handler, className = 'df-button') {
   return node;
 }
 
-export function feedback(container, messages) {
+export function feedback(container, messages, { recovery = false } = {}) {
   container.replaceChildren();
   if (!messages.length) return;
   const box = element('p', messages.join(' '), 'release-warning');
   box.setAttribute('role', 'status');
+  if (recovery) box.append(' ', link('Review local data in Settings', '#settings', 'dash-link'));
   container.append(box);
 }
 

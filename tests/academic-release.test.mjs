@@ -4,6 +4,8 @@ import * as storage from '../main/js/storage.js';
 import { EXAMPLE_FORMS, EXAMPLE_RECORDS } from '../main/js/example-data.js';
 import { TEMPLATE_CATALOG } from '../main/js/template-catalog.js';
 import { readWorkspace } from '../main/js/workspace-data.js';
+import { assessWorkspaceRecovery } from '../main/js/workspace-recovery.js';
+
 import { createFromTemplate, copyWorkspace, renameWorkspace, removeWorkspace } from '../main/js/forms-workspace-data.js';
 import { validateSchema } from '../main/js/schema.js';
 import { validateFormData } from '../main/js/validation.js';
@@ -248,4 +250,84 @@ test('prototype-like legacy group names remain readable without inherited exampl
   assert.equal(all(collection).count, 322);
   assert.equal(collection.groups.get('__proto__').entries[0].source, 'local');
   assert.equal(bytes.get(storage.STORAGE_KEYS.RECORDS), raw);
+});
+
+test('workspace recovery preserves exact originals and preserves valid local data beside examples', t => {
+  const { bytes } = browser(t);
+  const saved = createFromTemplate(TEMPLATE_CATALOG[0].id);
+  assert.equal(saved.status, 'saved');
+  const formsKey = storage.STORAGE_KEYS.FORMS;
+  const recordsKey = storage.STORAGE_KEYS.RECORDS;
+  const localRecord = { id: 'rec_local', formId: saved.form.id, data: { name: 'Kept' } };
+  const formsRaw = JSON.stringify([saved.form, { ...example }, null], null, 2);
+  const recordsRaw = JSON.stringify({ [saved.form.id]: [localRecord, null], [example.id]: [EXAMPLE_RECORDS[example.id][0]], broken: false });
+  bytes.set(formsKey, formsRaw);
+  bytes.set(recordsKey, recordsRaw);
+  assert.equal(createFromTemplate(TEMPLATE_CATALOG[1].id).status, 'unavailable');
+
+  const assessment = assessWorkspaceRecovery();
+  assert.equal(assessment.status, 'ready');
+  assert.equal(bytes.get(formsKey), formsRaw);
+  assert.equal(bytes.get(recordsKey), recordsRaw);
+  assert.equal(storage.archiveAndRepairLocalData(assessment.repairs), 'saved');
+  const [archive] = JSON.parse(bytes.get(storage.STORAGE_KEYS.RECOVERY));
+  assert.deepEqual(archive.originals, { [formsKey]: formsRaw, [recordsKey]: recordsRaw });
+  assert.deepEqual(JSON.parse(bytes.get(formsKey)), [saved.form]);
+  assert.deepEqual(JSON.parse(bytes.get(recordsKey))[saved.form.id], [localRecord]);
+  assert.equal(readWorkspace().issues.length, 0);
+  assert.equal(all(readWorkspaceResponses()).count, 321);
+  assert.equal(assessWorkspaceRecovery().status, 'healthy');
+  assert.equal(createFromTemplate(TEMPLATE_CATALOG[1].id).status, 'saved');
+});
+
+test('malformed records can be archived without rewriting healthy keys or wiping unbacked data', t => {
+  const { api, bytes } = browser(t);
+  assert.equal(createFromTemplate(TEMPLATE_CATALOG[0].id).status, 'saved');
+  const formsKey = storage.STORAGE_KEYS.FORMS;
+  const recordsKey = storage.STORAGE_KEYS.RECORDS;
+  const archiveKey = storage.STORAGE_KEYS.RECOVERY;
+  const goodForms = bytes.get(formsKey);
+  bytes.set(recordsKey, '{"truncated":');
+  const { repairs } = assessWorkspaceRecovery();
+  const setItem = api.setItem;
+  api.setItem = (key, value) => {
+    if (key === archiveKey) throw Error('quota');
+    setItem(key, value);
+  };
+  assert.equal(storage.archiveAndRepairLocalData(repairs), 'failed');
+  assert.equal(bytes.get(formsKey), goodForms);
+  assert.equal(bytes.get(recordsKey), '{"truncated":');
+  api.setItem = setItem;
+
+  bytes.set(recordsKey, '{"newer":');
+  assert.equal(storage.archiveAndRepairLocalData(repairs), 'conflict');
+  assert.equal(bytes.has(archiveKey), false);
+  assert.equal(storage.archiveAndRepairLocalData(assessWorkspaceRecovery().repairs), 'saved');
+  assert.equal(bytes.get(formsKey), goodForms);
+  assert.equal(bytes.get(recordsKey), '{}');
+  assert.equal(JSON.parse(bytes.get(archiveKey))[0].originals[recordsKey], '{"newer":');
+  assert.equal(storage.clearAllData(), true);
+  assert.equal(bytes.has(archiveKey), false);
+  assert.equal(all(readWorkspaceResponses()).count, 320);
+});
+
+test('repair retry keeps the original archive after a partial write', t => {
+  const { api, bytes } = browser(t);
+  const { FORMS, RECORDS, RECOVERY } = storage.STORAGE_KEYS;
+  bytes.set(FORMS, '[null]');
+  bytes.set(RECORDS, '{broken');
+  const setItem = api.setItem;
+  api.setItem = (key, value) => {
+    if (key === RECORDS) throw Error('write failed');
+    setItem(key, value);
+  };
+  assert.equal(storage.archiveAndRepairLocalData(assessWorkspaceRecovery().repairs), 'failed');
+  const archive = bytes.get(RECOVERY);
+  assert.deepEqual(JSON.parse(archive)[0].originals, { [FORMS]: '[null]', [RECORDS]: '{broken' });
+  assert.equal(bytes.get(FORMS), '[]');
+  assert.equal(bytes.get(RECORDS), '{broken');
+  api.setItem = setItem;
+  assert.equal(storage.archiveAndRepairLocalData(assessWorkspaceRecovery().repairs), 'saved');
+  assert.equal(bytes.get(RECOVERY), archive);
+  assert.equal(assessWorkspaceRecovery().status, 'healthy');
 });

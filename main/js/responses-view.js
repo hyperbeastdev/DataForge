@@ -132,7 +132,12 @@ function renderList() {
   container.replaceChildren();
   byId('responses-export').disabled = true;
   byId('responses-export-scope').textContent = '';
-  for (const issue of collection.issues ?? []) container.append(message('Local data needs attention', issue, { kind: 'warning' }));
+  const storageIssues = collection.issues ?? [];
+  if (storageIssues.length) {
+    container.append(message('Local data needs attention', storageIssues.join(' '), {
+      kind: 'warning', button: link('Review local data in Settings', '#settings', 'df-button')
+    }));
+  }
   byId('responses-count').textContent = '';
   byId('responses-pagination').hidden = true;
   const failed = collection.status !== 'ready';
@@ -144,7 +149,7 @@ function renderList() {
   }
   const missing = missingFormNote();
   if (missing) container.append(missing);
-  if (collection.formsStatus !== 'ready') {
+  if (collection.formsStatus !== 'ready' && !storageIssues.length) {
     container.append(message('Some form names are unavailable',
       'Readable records can still be inspected using their form IDs.', { kind: 'warning' }));
   }
