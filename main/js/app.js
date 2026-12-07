@@ -1,3 +1,5 @@
+import { initDescriptionFields } from './description-size.js';
+import { initWorkspaceRecovery, renderWorkspaceRecovery } from './workspace-recovery-view.js';
 import { initTemplates, renderTemplates } from './templates-view.js';
 import { initInsights, renderInsights } from './insights-view.js';
 import { reloadThemePreference } from './theme.js';
@@ -99,6 +101,7 @@ function renderView(destination) {
     loadFormRunner(formId);
   }
 
+  if (route === 'settings') renderWorkspaceRecovery();
   if (route === 'templates') renderTemplates();
   if (route === 'insights') renderInsights(destination.id);
 
@@ -326,6 +329,7 @@ if (typeof document !== 'undefined') {
 
     // 2. Initialize Modules
     initWorkspaceShell();
+    initDescriptionFields();
     initDashboard();
     initTemplates(navigateTo);
     initInsights(navigateTo);
@@ -386,6 +390,8 @@ if (typeof document !== 'undefined') {
       }
     });
 
+    initWorkspaceRecovery({ confirm: showConfirmDialog, onRepair: state.refreshData });
+
     // 8. Settings Actions: Export JSON Backup
     const btnExport = document.getElementById('btn-export-backup');
     btnExport?.addEventListener('click', () => {
@@ -414,7 +420,7 @@ if (typeof document !== 'undefined') {
     btnReset?.addEventListener('click', async () => {
       const confirmed = await showConfirmDialog({
         title: 'Clear local workspace data?',
-        message: 'This permanently removes your local forms, responses and preferences. Built-in example forms and their fictional responses remain available. This action cannot be undone.',
+        message: 'This permanently removes your local forms, responses, preferences and recovery backups. Built-in example forms and their fictional responses remain available. This action cannot be undone.',
         confirmText: 'Clear Everything',
         isDanger: true
       });
@@ -423,6 +429,7 @@ if (typeof document !== 'undefined') {
         const cleared = storage.clearAllData();
         state.initState();
         reloadThemePreference();
+        renderWorkspaceRecovery();
         showToast(cleared ? 'Storage Cleared' : 'Reset Failed', cleared ? 'Local forms and responses have been deleted. Built-in examples remain available.' : 'Some data could not be removed.', cleared ? 'warning' : 'error');
       }
     });

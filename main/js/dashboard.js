@@ -113,7 +113,7 @@ export function refreshDashboard() {
     ? (result.count - examples).toLocaleString() : 'Unavailable';
   const issues = [...workspace.issues];
   if (result.invalid || result.malformed) issues.push('Some invalid records were excluded. Open Responses to review their status.');
-  feedback(document.getElementById('dashboard-feedback'), issues);
+  feedback(document.getElementById('dashboard-feedback'), issues, { recovery: workspace.issues.length > 0 });
   const activityResult = responseResults(collection, { formId: null, query: '', sort: 'newest', page: 1, pageSize: 4, source: activitySource });
   const activity = responseActivity(activityResult.matches);
   const activityRegion = document.getElementById('dashboard-activity');

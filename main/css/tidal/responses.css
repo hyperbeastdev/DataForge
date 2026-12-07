@@ -34,7 +34,7 @@
 
 .tidal-responses .responses-controls {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(10rem, .65fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
   gap: var(--df-space-3);
   padding-block: var(--df-space-4);
   border-block: 1px solid var(--df-divider);
@@ -42,6 +42,7 @@
 
 .tidal-responses .responses-controls label {
   display: grid;
+  align-content: end;
   gap: var(--df-space-1);
   min-width: 0;
   font-size: var(--df-text-sm);
@@ -181,7 +182,6 @@
   .tidal-responses .responses-table-wrap { display: none; }
   .tidal-responses .responses-mobile-list { display: block; }
   .tidal-responses .responses-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .tidal-responses .responses-controls label:has(#responses-form) { grid-column: 1 / -1; }
   .tidal-responses .response-answer { grid-template-columns: minmax(0, 1fr); }
 }
 

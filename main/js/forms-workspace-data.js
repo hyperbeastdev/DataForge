@@ -1,24 +1,22 @@
 // Checked reads for management decisions. Existing storage APIs and formats stay intact.
 import * as storage from './storage.js';
 import { isExampleForm, reservedExampleId, EXAMPLE_FORMS } from './example-data.js';
-import { safeId } from './field-rules.js';
+import { readableLocalForms, isStoredRecordObject } from './workspace-data.js';
 import { createDefaultSchema, duplicateSchema, validateSchema, instantiateTemplate } from './schema.js';
 
 export function readFormsWorkspace() {
-  try {
-    const source = typeof window === 'undefined' ? globalThis.localStorage : window.localStorage;
-    if (!source) return { status:'unavailable' };
-    const forms = JSON.parse(source.getItem(storage.STORAGE_KEYS.FORMS) ?? '[]');
-    const recordsMap = JSON.parse(source.getItem(storage.STORAGE_KEYS.RECORDS) ?? '{}');
-    if (!Array.isArray(forms) || forms.some(form => !form || !safeId(form.id) || reservedExampleId(form.id) || typeof form.name !== 'string'
-      || (form.description != null && typeof form.description !== 'string'))
-      || new Set(forms.map(form => form.id)).size !== forms.length
-      || !recordsMap || typeof recordsMap !== 'object' || Array.isArray(recordsMap)
-      || Object.values(recordsMap).some(records => !Array.isArray(records) || records.some(record => !record || typeof record !== 'object' || Array.isArray(record)))) {
-      return { status:'invalid' };
-    }
-    return { status:'ready', forms, recordsMap };
-  } catch { return { status:'unavailable' }; }
+  const definitions = storage.readLocalJson(storage.STORAGE_KEYS.FORMS, []);
+  const submissions = storage.readRecordSnapshot();
+  if (definitions.status !== 'ready' || submissions.status !== 'ready') {
+    return { status: 'unavailable' };
+  }
+  const forms = definitions.value;
+  const recordsMap = submissions.value;
+  if (!Array.isArray(forms) || readableLocalForms(forms).length !== forms.length
+    || Object.values(recordsMap).some(records => !Array.isArray(records) || records.some(record => !isStoredRecordObject(record)))) {
+    return { status: 'invalid' };
+  }
+  return { status: 'ready', forms, recordsMap };
 }
 
 function target(id) {
