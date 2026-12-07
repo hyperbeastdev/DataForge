@@ -115,3 +115,6 @@
 .dashboard-source button:focus-visible { outline: 2px solid var(--df-action); outline-offset: 2px; }
 .dashboard-source + .dashboard-overview { margin-top: var(--df-space-4); }
 @media (max-width: 32rem) { .dashboard-source > span { flex-basis: 100%; } }
+
+#storage-recovery-plan:not([hidden]) { list-style:disc; padding-inline-start:1.5em; margin-block:var(--df-space-3); }
+#storage-recovery .release-actions { margin-block-start:var(--df-space-3); }

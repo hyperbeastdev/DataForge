@@ -118,7 +118,7 @@ body.builder-active .app-page { padding:0; max-width:none; }
 .tidal-builder .inspector-label + div label { font-size:.8125rem!important; }
 .tidal-builder .canvas-field-preview .text-xs { color:var(--df-muted); }
 @media(min-width:801px) {
- .tidal-builder .builder-panel-library,.tidal-builder .builder-panel-inspector { position:sticky; top:16px; max-height:calc(100dvh - 32px); overflow:auto; }
+ .tidal-builder .builder-panel-library,.tidal-builder .builder-panel-inspector { position:sticky; top:calc(var(--workspace-header-height, 0px) + 16px); max-height:calc(100dvh - var(--workspace-header-height, 0px) - 32px); overflow:auto; }
 }
 .tidal-builder .outline-question:focus-visible { outline-offset:-3px; }
 

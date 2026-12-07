@@ -279,7 +279,7 @@
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: var(--text-sm); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-2);">
                   <span class="text-secondary">Namespaced Keys:</span>
-                  <code>dataforge_forms, dataforge_records, dataforge_settings</code>
+                  <code>dataforge_forms, dataforge_records, dataforge_settings, dataforge_recovery</code>
                 </div>
                 <div style="display: flex; justify-content: space-between; font-size: var(--text-sm);">
                   <span class="text-secondary">Cloud Synchronization:</span>
@@ -287,6 +287,17 @@
                 </div>
               </div>
             </div>
+
+            <section class="card" id="storage-recovery" aria-labelledby="storage-recovery-heading" hidden>
+              <h2 class="card-title" id="storage-recovery-heading">Local data recovery</h2>
+              <p class="card-description" id="storage-recovery-status" role="status"></p>
+              <ul id="storage-recovery-plan" hidden></ul>
+              <div class="release-actions">
+                <button type="button" class="btn btn-secondary" id="storage-recovery-retry">Check again</button>
+                <button type="button" class="btn btn-primary" id="storage-recovery-repair" hidden>Back up and repair</button>
+                <button type="button" class="btn btn-secondary" id="storage-recovery-download" hidden>Download recovery backup</button>
+              </div>
+            </section>
 
             <!-- Data Management & Reset Card -->
             <div class="card">

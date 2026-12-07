@@ -25,7 +25,7 @@ export function renderInsights(nextId = formId) {
   const selected = selectInsightEntries(collection, filter);
   const messages = [...collection.issues];
   if (selected.invalid || selected.malformed) messages.push('Unreadable records were excluded from these calculations.');
-  feedback(document.getElementById('insights-feedback'), messages);
+  feedback(document.getElementById('insights-feedback'), messages, { recovery: collection.issues.length > 0 });
   const content = document.getElementById('insights-content');
   content.replaceChildren();
   if (selected.status !== 'ready') {
@@ -35,12 +35,16 @@ export function renderInsights(nextId = formId) {
   const { entries } = selected;
   const exampleCount = entries.filter(entry => entry.source === 'example').length;
   const summary = element('div', '', 'release-summary');
+  const localCount = entries.length - exampleCount;
+  const localSummary = collection.localRecordsStatus === 'ready' ? localCount + ' added on this device'
+    : collection.localRecordsStatus === 'partial' ? localCount + ' readable local responses' : 'local responses unavailable';
   summary.append(element('p', entries.length.toLocaleString() + ' responses', 'release-total'),
-    element('p', exampleCount + ' fictional examples · ' + (entries.length - exampleCount) + ' added on this device', 'release-muted'),
+    element('p', exampleCount + ' fictional examples · ' + localSummary, 'release-muted'),
     link('Inspect responses →', '#responses' + (formId ? '?id=' + encodeURIComponent(formId) : ''), 'dash-link'));
   content.append(summary);
   if (!entries.length) {
-    content.append(element('h2', 'No responses in this selection'), element('p', 'Choose another form, source or date range.', 'release-muted'));
+    const canReadSelection = filter.source === 'example' || collection.localRecordsStatus === 'ready';
+    content.append(element('h2', canReadSelection ? 'No responses in this selection' : 'No readable responses in this selection'), element('p', 'Choose another form, source or date range.', 'release-muted'));
     return;
   }
   const activity = responseActivity(entries);
