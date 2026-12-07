@@ -13,6 +13,8 @@ import { isExampleForm } from './example-data.js';
  */
 
 import { applyBuilderTheme, initBuilderTheme, renderOutline, syncSelection, revealQuestion, builderMessage } from './builder-view.js';
+import { sizeDescription } from './description-size.js';
+import { initQuestionDrag } from './builder-reorder.js';
 import { renderBuilderPreview } from './builder-preview.js';
 import * as storage from './storage.js';
 import * as state from './state.js';
@@ -136,6 +138,7 @@ export function loadFormIntoBuilder(formId) {
     const { titleInput, descInput } = getBuilderElements();
     if (titleInput) titleInput.value = '';
     if (descInput) descInput.value = '';
+    sizeDescription(descInput);
     workingForm = null;
     selectedFieldId = null;
     renderOutline([], null);
@@ -173,6 +176,7 @@ export function loadFormIntoBuilder(formId) {
   const { titleInput, descInput, formIdBadge, unsavedBadge } = getBuilderElements();
   if (titleInput) titleInput.value = workingForm.name || '';
   if (descInput) descInput.value = workingForm.description || '';
+  sizeDescription(descInput);
   if (formIdBadge) formIdBadge.textContent = `ID: ${workingForm.id}`;
   if (unsavedBadge) unsavedBadge.style.display = 'none';
 
@@ -216,8 +220,6 @@ export function renderCanvas() {
   let html = '';
   fields.forEach((field, index) => {
     const isSelected = field.id === selectedFieldId;
-    const isFirst = index === 0;
-    const isLast = index === fields.length - 1;
     const safeLabel = escapeHtml(field.label || 'Untitled Field');
     const typeLabel = (field.type || 'text').toUpperCase();
     const reqMark = field.required ? '<span class="required-mark" title="Required field">*</span>' : '';
@@ -226,19 +228,15 @@ export function renderCanvas() {
       <div class="canvas-field-card ${isSelected ? 'selected' : ''}" data-field-id="${field.id}" role="listitem" tabindex="0" aria-label="Field ${index + 1}: ${safeLabel}">
         <div class="canvas-field-header">
           <div class="canvas-field-title-wrap">
-            <svg class="text-tertiary" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></svg>
+            <button type="button" class="btn-field-action btn-field-reorder" aria-label="Move ${safeLabel}" aria-haspopup="dialog" title="Drag to reorder or choose a position" ${fields.length < 2 ? 'disabled' : ''}>
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></svg>
+            </button>
             <span class="canvas-field-label">${safeLabel} ${reqMark}</span>
             <span class="badge badge-neutral" style="font-size: 10px; padding: 1px 6px;">${typeLabel}</span>
           </div>
 
           <div class="canvas-field-actions">
             <button type="button" class="btn-field-action btn-field-settings" data-field-id="${field.id}" aria-label="Edit ${safeLabel} settings">Edit</button>
-            <button type="button" class="btn-field-action btn-field-up" data-field-id="${field.id}" title="Move Up" ${isFirst ? 'disabled' : ''} aria-label="Move ${safeLabel} up">
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-            </button>
-            <button type="button" class="btn-field-action btn-field-down" data-field-id="${field.id}" title="Move Down" ${isLast ? 'disabled' : ''} aria-label="Move ${safeLabel} down">
-              <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
             <button type="button" class="btn-field-action btn-field-dup" data-field-id="${field.id}" title="Duplicate Field" aria-label="Duplicate ${safeLabel}">
               <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
             </button>
@@ -477,34 +475,63 @@ export function selectField(fieldId) {
   revealQuestion(fieldId);
 }
 
-/**
- * Reorder field up or down accessible via buttons or keyboard.
- * @param {string} fieldId
- * @param {'up'|'down'} direction
- */
 export function reorderField(fieldId, direction) {
-  if (!workingForm || !Array.isArray(workingForm.fields)) return;
+  const at = workingForm?.fields.findIndex(field => field.id === fieldId);
+  if (at >= 0) moveFieldTo(fieldId, at + (direction === 'up' ? -1 : 1));
+}
 
-  const idx = workingForm.fields.findIndex(f => f.id === fieldId);
-  if (idx === -1) return;
+export function moveFieldTo(fieldId, index) {
+  const fields = workingForm?.fields ?? [];
+  const from = fields.findIndex(field => field.id === fieldId);
+  if (from < 0 || from === index || !Number.isInteger(index) || index < 0 || index >= fields.length) return false;
 
-  const targetIdx = direction === 'up' ? idx - 1 : idx + 1;
-  if (targetIdx < 0 || targetIdx >= workingForm.fields.length) return;
-
+  const [field] = fields.splice(from, 1);
+  fields.splice(index, 0, field);
   selectedFieldId = fieldId;
-  // Swap
-  const temp = workingForm.fields[idx];
-  workingForm.fields[idx] = workingForm.fields[targetIdx];
-  workingForm.fields[targetIdx] = temp;
-
   renderCanvas();
   renderInspector();
+  if (typeof document !== 'undefined') {
+    document.getElementById('builder-reorder-status').textContent =
+      (field.label || 'Question') + ' moved to position ' + (index + 1) + ' of ' + fields.length + '.';
+    focusMoveHandle(fieldId);
+  }
+  return true;
+}
 
-  // Maintain focus on the moved button for accessibility
-  const selector = direction === 'up'
-    ? `.canvas-field-card[data-field-id="${fieldId}"] .btn-field-up`
-    : `.canvas-field-card[data-field-id="${fieldId}"] .btn-field-down`;
-  if(typeof document!=='undefined')document.querySelector(selector)?.focus();
+function focusMoveHandle(fieldId) {
+  const handle = document.querySelector('.canvas-field-card[data-field-id="' + fieldId + '"] .btn-field-reorder');
+  handle?.focus({ preventScroll: true });
+  handle?.scrollIntoView({ block: 'nearest' });
+}
+
+function initMoveQuestionDialog(canvas) {
+  const dialog = document.getElementById('builder-reorder-dialog');
+  const title = document.getElementById('builder-reorder-title');
+  const positions = document.getElementById('builder-reorder-position');
+  let fieldId = null;
+
+  initQuestionDrag(canvas, moveFieldTo);
+  canvas.addEventListener('click', event => {
+    const handle = event.target.closest('.btn-field-reorder');
+    if (!handle || handle.disabled) return;
+    fieldId = handle.closest('.canvas-field-card').dataset.fieldId;
+    const fields = workingForm.fields;
+    const current = fields.findIndex(field => field.id === fieldId);
+    title.textContent = 'Move ' + (fields[current].label || 'question');
+    positions.replaceChildren(...fields.map((_, index) =>
+      new Option((index + 1) + ' of ' + fields.length, index, false, index === current)));
+    dialog.showModal();
+  });
+  dialog.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    const index = Number(positions.value);
+    dialog.close();
+    moveFieldTo(fieldId, index);
+  });
+  document.getElementById('builder-reorder-cancel').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    if (document.body.classList.contains('builder-active')) focusMoveHandle(fieldId);
+  });
 }
 
 /**
@@ -673,6 +700,7 @@ function switchMobileTab(tab) {
 export function initBuilder() {
   const els = getBuilderElements();
   initBuilderTheme();
+  if (els.canvasContainer) initMoveQuestionDialog(els.canvasContainer);
   els.inspectorForm?.addEventListener('submit', event => event.preventDefault());
   document.getElementById('builder-outline')?.addEventListener('click', event => {
     const button=event.target.closest('[data-field-id]');
@@ -732,25 +760,11 @@ export function initBuilder() {
     });
   });
 
-  // 5. Canvas Event Delegation (Card selection, Up, Down, Dup, Del)
+  // 5. Canvas selection and question actions
   els.canvasContainer?.addEventListener('click', (e) => {
     const editBtn=e.target.closest('.btn-field-settings');
     if(editBtn){selectField(editBtn.dataset.fieldId);switchMobileTab('inspector');getBuilderElements().inspectorLabel?.focus();return;}
-    // Up action
-    const upBtn = e.target.closest('.btn-field-up');
-    if (upBtn) {
-      e.stopPropagation();
-      reorderField(upBtn.dataset.fieldId, 'up');
-      return;
-    }
-
-    // Down action
-    const downBtn = e.target.closest('.btn-field-down');
-    if (downBtn) {
-      e.stopPropagation();
-      reorderField(downBtn.dataset.fieldId, 'down');
-      return;
-    }
+    if (e.target.closest('.btn-field-reorder')) return;
 
     // Duplicate action
     const dupBtn = e.target.closest('.btn-field-dup');

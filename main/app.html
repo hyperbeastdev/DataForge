@@ -26,7 +26,31 @@
   <script defer src="js/web-analytics.js"></script>
 </head>
 <body>
-          <header id="workspace-shell" class="df-system workspace-header forms-masthead"><a href="#forms" class="workspace-wordmark" aria-label="DataForge forms"><span class="df-brand" role="img" aria-label="DataForge"><img class="df-brand-light" src="media/brand/05-teal-black-lockup.svg" width="386" height="89" alt=""><img class="df-brand-dark" src="media/brand/06-white-lockup.svg" width="386" height="89" alt=""></span></a><span id="workspace-location">Forms</span><nav aria-label="Workspace navigation"><details><summary id="forms-nav-summary" aria-label="Workspace menu"><span class="forms-nav-full">Workspace</span><span class="forms-nav-short">Menu</span><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary><div class="forms-nav-links"><a href="#forms" data-route="forms">Forms</a><a href="#responses" data-route="responses">Responses</a><a href="#dashboard" data-route="dashboard">Dashboard</a><a href="#settings" data-route="settings">Settings</a><a id="workspace-builder-link" data-route="builder" hidden>Builder</a><a href="#templates" data-route="templates">Templates</a><a href="#insights" data-route="insights">Insights</a></div></details></nav><span data-workspace-theme></span><p data-theme-status role="status" class="workspace-theme-status"></p></header>
+  <header id="workspace-shell" class="df-system workspace-header">
+    <a href="#dashboard" class="workspace-wordmark" aria-label="DataForge dashboard">
+      <span class="df-brand" role="img" aria-label="DataForge">
+        <img class="df-brand-light" src="media/brand/05-teal-black-lockup.svg" width="386" height="89" alt="">
+        <img class="df-brand-dark" src="media/brand/06-white-lockup.svg" width="386" height="89" alt="">
+      </span>
+    </a>
+    <nav class="workspace-nav" aria-label="Workspace">
+      <button id="forms-nav-summary" type="button" aria-expanded="false" aria-controls="workspace-nav-links">
+        <span id="workspace-location">Dashboard</span>
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+      </button>
+      <div class="workspace-nav-links" id="workspace-nav-links">
+        <a href="#dashboard" data-route="dashboard" aria-current="page">Dashboard</a>
+        <a href="#forms" data-route="forms">Forms</a>
+        <a id="workspace-builder-link" data-route="builder" hidden>Builder</a>
+        <a href="#templates" data-route="templates">Templates</a>
+        <a href="#responses" data-route="responses">Responses</a>
+        <a href="#insights" data-route="insights">Insights</a>
+        <a href="#settings" data-route="settings">Settings</a>
+      </div>
+    </nav>
+    <span data-workspace-theme></span>
+    <p data-theme-status role="status" class="workspace-theme-status"></p>
+  </header>
 
   <!-- ================================================================
        APPLICATION LAYOUT
@@ -237,8 +261,8 @@
           <div class="release-controls">
             <label>Form<select id="insights-form" class="df-input"></select></label>
             <label>Response source<select id="insights-source" class="df-input"><option value="all">All responses</option><option value="example">Examples</option><option value="local">Added on this device</option></select></label>
-            <label>From (UTC)<input id="insights-from" class="df-input" type="date"></label>
-            <label>To (UTC)<input id="insights-to" class="df-input" type="date"></label>
+            <label>From (UTC)<span class="release-date"><input id="insights-from" class="df-input" type="date"><span class="release-date-empty" aria-hidden="true">Any date</span></span></label>
+            <label>To (UTC)<span class="release-date"><input id="insights-to" class="df-input" type="date"><span class="release-date-empty" aria-hidden="true">Any date</span></span></label>
             <button id="insights-reset" class="df-button" type="button">Reset filters</button>
           </div>
           <div id="insights-feedback"></div>
@@ -475,7 +499,7 @@
               <div class="builder-panel-header">
                 <div>
                   <h2 class="builder-panel-title">Question editor</h2>
-                  <div class="builder-panel-subtitle">Select a question. Use Edit to open its settings.</div>
+                  <div class="builder-panel-subtitle">Drag a question by its handle, or select the handle to choose a position.</div>
                 </div>
                 <span class="badge badge-primary" id="canvas-field-count-badge">0 fields</span>
               </div>
@@ -484,10 +508,11 @@
                 <!-- Editable Description Box -->
                 <div class="canvas-form-meta">
                   <label for="builder-form-desc" class="canvas-form-meta-label">Form Description</label>
-                  <textarea id="builder-form-desc" class="builder-desc-input" placeholder="Add a description explaining what this form collects..." rows="2" maxlength="300"></textarea>
+                  <textarea id="builder-form-desc" class="builder-desc-input" data-grow-description placeholder="Add a description explaining what this form collects..." rows="2" maxlength="300"></textarea>
                 </div>
 
                 <!-- Canvas Field List Container -->
+                <p id="builder-reorder-status" class="df-sr-only" role="status"></p>
                 <div class="canvas-fields-list" id="canvas-fields-container" role="list" aria-label="Configured form fields">
                   <!-- Populated dynamically via builder.js -->
                 </div>
@@ -653,7 +678,7 @@
           </div>
           <div class="form-group">
             <label class="form-label" for="new-form-description">Description <span class="text-tertiary" style="font-weight: normal; font-size: var(--text-xs);">(Optional)</span></label>
-            <textarea id="new-form-description" class="form-textarea" placeholder="Briefly describe what this form collects..." rows="3" maxlength="300" aria-describedby="new-form-desc-help"></textarea>
+            <textarea id="new-form-description" data-grow-description class="form-textarea" placeholder="Briefly describe what this form collects..." rows="3" maxlength="300" aria-describedby="new-form-desc-help"></textarea>
             <span class="form-hint" id="new-form-desc-help">Respondents see this before the questions.</span>
           </div>
         </div>
@@ -699,6 +724,18 @@
     <button type="button" class="df-button" id="builder-preview-btn-dismiss">Close preview</button>
   </dialog>
 
+  <dialog id="builder-reorder-dialog" class="df-system df-dialog tidal-forms-dialog" aria-labelledby="builder-reorder-title">
+    <form>
+      <h2 id="builder-reorder-title">Move question</h2>
+      <label for="builder-reorder-position">New position</label>
+      <select id="builder-reorder-position" class="df-input" autofocus></select>
+      <div class="forms-dialog-actions">
+        <button type="button" id="builder-reorder-cancel" class="df-button">Cancel</button>
+        <button type="submit" class="df-button df-button--primary">Move question</button>
+      </div>
+    </form>
+  </dialog>
+
   <dialog id="response-delete-dialog" class="df-system df-dialog tidal-response-dialog" aria-labelledby="response-delete-title" aria-describedby="response-delete-description">
     <h2 id="response-delete-title">Delete response?</h2>
     <p id="response-delete-description"></p>
@@ -710,7 +747,7 @@
   </dialog>
 
   <dialog id="forms-editor-dialog" class="df-system df-dialog tidal-forms-dialog" data-theme="light" aria-labelledby="forms-editor-title" aria-describedby="forms-editor-note">
-    <form id="forms-editor-form" novalidate><h2 id="forms-editor-title">Create a local form</h2><p id="forms-editor-note" class="df-help">Saved only in this browser and profile.</p><label for="forms-editor-name">Form name</label><input id="forms-editor-name" class="df-input" type="text" required maxlength="100" aria-describedby="forms-editor-error" autocomplete="off"><div id="forms-editor-description-group"><label for="forms-editor-description">Description (optional)</label><textarea id="forms-editor-description" class="df-input" maxlength="300" rows="3"></textarea></div><p id="forms-editor-error" class="df-error" role="alert"></p><div class="forms-dialog-actions"><button type="button" id="forms-editor-cancel" class="df-button">Cancel</button><button type="submit" class="df-button df-button--primary" id="forms-editor-submit">Save form</button></div></form>
+    <form id="forms-editor-form" novalidate><h2 id="forms-editor-title">Create a local form</h2><p id="forms-editor-note" class="df-help">Saved only in this browser and profile.</p><label for="forms-editor-name">Form name</label><input id="forms-editor-name" class="df-input" type="text" required maxlength="100" aria-describedby="forms-editor-error" autocomplete="off"><div id="forms-editor-description-group"><label for="forms-editor-description">Description (optional)</label><textarea id="forms-editor-description" data-grow-description class="df-input" maxlength="300" rows="3"></textarea></div><p id="forms-editor-error" class="df-error" role="alert"></p><div class="forms-dialog-actions"><button type="button" id="forms-editor-cancel" class="df-button">Cancel</button><button type="submit" class="df-button df-button--primary" id="forms-editor-submit">Save form</button></div></form>
   </dialog>
   <dialog id="forms-delete-dialog" class="df-system df-dialog tidal-forms-dialog" data-theme="light" aria-labelledby="forms-delete-title" aria-describedby="forms-delete-description forms-delete-error">
     <h2 id="forms-delete-title">Delete form?</h2><p id="forms-delete-description"></p><p id="forms-delete-error" class="df-error" role="alert"></p><div class="forms-dialog-actions"><button type="button" id="forms-delete-cancel" class="df-button">Keep form</button><button type="button" id="forms-delete-confirm" class="df-button df-button--danger">Delete form and records</button></div>

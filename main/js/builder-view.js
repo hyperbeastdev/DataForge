@@ -14,6 +14,8 @@ export function setBuilderRouteActive(active) {
     confirmation?.removeAttribute('data-theme');
     const preview=document.getElementById('builder-preview-modal');
     if(preview?.open) preview.close();
+    const reorder = document.getElementById('builder-reorder-dialog');
+    if (reorder?.open) reorder.close();
   }
   applyBuilderTheme();
 }
