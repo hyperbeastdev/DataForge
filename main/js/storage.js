@@ -13,7 +13,8 @@ import { isExampleForm, isExampleRecord, reservedExampleId } from './example-dat
 export const STORAGE_KEYS = {
   FORMS: 'dataforge_forms',
   RECORDS: 'dataforge_records',
-  SETTINGS: 'dataforge_settings'
+  SETTINGS: 'dataforge_settings',
+  RECOVERY: 'dataforge_recovery'
 };
 
 // Default initial settings
@@ -228,7 +229,7 @@ export function readLocalJson(key, emptyValue) {
   try {
     return { status: 'ready', raw, value: raw === null ? emptyValue : JSON.parse(raw) };
   } catch {
-    return { status: 'malformed' };
+    return { status: 'malformed', raw };
   }
 }
 
@@ -237,7 +238,45 @@ export function readRecordSnapshot() {
   if (snapshot.status !== 'ready') return snapshot;
   const { value } = snapshot;
   return value && typeof value === 'object' && !Array.isArray(value)
-    ? snapshot : { status: 'malformed' };
+    ? snapshot : { status: 'malformed', raw: snapshot.raw };
+}
+
+export function canReserializeStoredNumbers(raw) {
+  // DataForge emits JSON.stringify's numeric representation. Treat other number
+  // spellings as read-only: reparsing externally written bytes can round them.
+  const jsonTokens = /"(?:[^"\\]|\\.)*"|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/gs;
+  for (const [, number] of (raw ?? '').matchAll(jsonTokens)) {
+    if (number !== undefined && JSON.stringify(Number(number)) !== number) return false;
+  }
+  return true;
+}
+
+// Archive the exact bytes before replacing any active key. The archive is
+// still available if only one of the two writes succeeds.
+export function archiveAndRepairLocalData(repairs) {
+  try {
+    const storage = getStorage();
+    if (!storage) return 'unavailable';
+    if (repairs.some(({ key, raw }) => storage.getItem(key) !== raw)) return 'conflict';
+
+    const archive = readLocalJson(STORAGE_KEYS.RECOVERY, []);
+    if (archive.status !== 'ready' || !Array.isArray(archive.value)) return 'failed';
+    const originals = Object.fromEntries(repairs.map(({ key, raw }) => [key, raw]));
+    const latest = archive.value.at(-1)?.originals;
+    if (repairs.some(({ key, raw }) => latest?.[key] !== raw)) {
+      const backup = JSON.stringify([...archive.value, { archivedAt: new Date().toISOString(), originals }]);
+      if (storage.getItem(STORAGE_KEYS.RECOVERY) !== archive.raw) return 'conflict';
+      storage.setItem(STORAGE_KEYS.RECOVERY, backup);
+      if (storage.getItem(STORAGE_KEYS.RECOVERY) !== backup) return 'failed';
+    }
+    for (const { key, raw, replacement } of repairs) {
+      if (storage.getItem(key) !== raw) return 'conflict';
+      storage.setItem(key, replacement);
+    }
+    return 'saved';
+  } catch {
+    return 'failed';
+  }
 }
 
 export function writeRecordSnapshot(snapshot, recordsMap) {
@@ -245,12 +284,7 @@ export function writeRecordSnapshot(snapshot, recordsMap) {
   if (!recordsMap || typeof recordsMap !== 'object' || Array.isArray(recordsMap)
     || Object.values(recordsMap).some(records => Array.isArray(records) && records.some(record => reservedExampleId(record?.id)))) return 'protected';
   try {
-    // DataForge emits JSON.stringify's numeric representation. Treat other number
-    // spellings as read-only: reparsing externally written bytes can round them.
-    const jsonTokens = /"(?:[^"\\]|\\.)*"|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/gs;
-    for (const [, number] of (snapshot.raw ?? '').matchAll(jsonTokens)) {
-      if (number !== undefined && JSON.stringify(Number(number)) !== number) return 'unsafe-number';
-    }
+    if (!canReserializeStoredNumbers(snapshot.raw)) return 'unsafe-number';
     const serialized = JSON.stringify(recordsMap, (_, value) => {
       // A legacy JSON number outside the supported range must not become null.
       if (typeof value === 'number' && !Number.isFinite(value)) throw new RangeError('Unsupported stored number');

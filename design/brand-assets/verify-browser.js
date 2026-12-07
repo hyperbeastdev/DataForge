@@ -44,11 +44,12 @@ async page => {
   await p.locator('#workspace-theme [data-theme-toggle]').click();
   await inspect('light','explicit Light overrides dark OS');
   await p.reload();await inspect('light','explicit choice retained on reload');
-  await p.locator('#forms-nav-summary').click();await p.locator('#workspace-shell [data-route="settings"]').click();
+  if(await p.locator('#forms-nav-summary').isVisible())await p.locator('#forms-nav-summary').click();
+  await p.locator('#workspace-shell [data-route="settings"]').click();
   await p.locator('#settings-appearance').selectOption('system');
   await inspect('dark','restore device appearance');
   await p.locator('.workspace-wordmark').focus();await p.keyboard.press('Enter');
-  check('brand link remains keyboard operable',await p.locator('#view-forms').isVisible());
+  check('brand link returns to Dashboard by keyboard',await p.locator('#view-dashboard').isVisible());
   await p.goto(base+'app.html#builder?id='+id);await inspect('dark','builder shared branding');
   await p.goto(base+'app.html#responses');await inspect('dark','Responses shared branding');
   await p.goto(base+'_preview.html');await p.locator('#preview-theme').selectOption('light');await inspect('light','component preview own Light theme overrides ancestor');

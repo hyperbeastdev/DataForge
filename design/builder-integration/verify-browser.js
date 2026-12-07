@@ -74,7 +74,7 @@ async (page, workflowTheme='light') => {
   await p.locator('#builder-outline button').first().click();await p.locator('.canvas-field-card.selected').focus();await p.keyboard.press('Alt+ArrowDown');check('keyboard reorder synchronizes selection',await p.locator('#builder-outline button').nth(1).getAttribute('data-field-id')===ids[0]);await p.keyboard.press('Alt+ArrowUp');
   await p.locator('.canvas-field-card.selected .btn-field-dup').click();
   check('duplicate synchronized',await p.locator('#builder-outline button').count()===9);
-  await p.locator('.canvas-field-card.selected .btn-field-up').click();await p.locator('.canvas-field-card.selected .btn-field-del').click();
+  await p.locator('.canvas-field-card.selected').press('Alt+ArrowUp');await p.locator('.canvas-field-card.selected .btn-field-del').click();
   check('reorder and delete preserve original fields',await p.locator('#builder-outline button').count()===8);check('existing records remain byte-identical',(await raw()).records===existingRecords);
   await p.locator('#builder-btn-save').click();await p.locator('#builder-btn-back').click();check('route restores legacy shell',!await p.locator('body').evaluate(e=>e.classList.contains('builder-active')));await p.waitForFunction(()=>getComputedStyle(document.querySelector('.app-content')).marginLeft==='240px'&&getComputedStyle(document.getElementById('toast-container')).fontSize==='14px');check('legacy shell computed styles unchanged',JSON.stringify(await shellSignature())===JSON.stringify(originalShell));
   await p.goto(base+'#builder?id='+id);check('saved form reopens all eight fields',await p.locator('#builder-outline button').count()===8);

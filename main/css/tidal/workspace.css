@@ -7,18 +7,48 @@
  --font-family:var(--df-font);--font-mono:var(--df-mono);--text-base:1rem;--text-xs:.8125rem;--text-sm:.875rem;--text-md:1rem;
  --focus-ring-color:var(--df-focus);--duration-fast:var(--df-fast);--duration-normal:var(--df-panel);
 }
-.workspace-header { display:flex; align-items:center; flex-wrap:wrap; gap:24px; padding:16px clamp(16px,4vw,64px); border-bottom:1px solid var(--df-divider); }
-.workspace-header .workspace-wordmark { color:var(--df-action); font-size:1.375rem; font-weight:600; letter-spacing:-.05em; padding:8px 0; min-height:44px; }
-.workspace-header #workspace-location { color:var(--df-text); font-size:1rem; }
-.workspace-header nav { position:relative; }
-.workspace-header summary { display:flex; gap:8px; align-items:center; cursor:pointer; list-style:none; min-height:44px; padding:8px; }
-.workspace-header summary::-webkit-details-marker { display:none; }
-.workspace-header .forms-nav-short { display:none; }
-.workspace-header .forms-nav-links { display:grid; position:absolute; top:100%; left:0; width:18rem; max-width:calc(100vw - 32px); z-index:20; padding:8px; background:var(--df-raised); border:1px solid var(--df-control); box-shadow:var(--df-overlay-shadow); }
-.workspace-header .forms-nav-links a { min-height:44px; padding:10px 12px; border-left:3px solid transparent; }
-.workspace-header [aria-current="page"] { border-left-color:var(--df-action)!important; background:var(--df-selected); font-weight:600; }
-.workspace-header .forms-theme { margin-left:auto; display:flex; align-items:center; gap:8px; color:var(--df-muted); font-size:.8125rem; }
-.workspace-header select { width:7rem; }
+/* Clipping horizontal overflow keeps the body from becoming a sticky scroll container. */
+html { scroll-padding-top: var(--workspace-header-height, 0px); }
+body.workspace-active { overflow-x: clip; }
+.workspace-header {
+  position:sticky; top:0; z-index:var(--df-layer-sticky);
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px clamp(16px, 2.2vw, 32px);
+  padding:12px clamp(16px,4vw,64px); background:var(--df-canvas);
+  border-bottom:1px solid var(--df-divider);
+}
+.workspace-wordmark { display:inline-flex; align-items:center; min-height:var(--df-target); }
+.workspace-nav-links { display:flex; align-items:center; gap:4px; }
+.workspace-nav-links a {
+  display:flex; align-items:center; min-height:var(--df-target); padding:8px clamp(8px, .9vw, 14px);
+  border-bottom:2px solid transparent; text-decoration:none; color:var(--df-muted);
+}
+.workspace-nav-links a:hover { color:var(--df-text); background:var(--df-subtle); }
+.workspace-nav-links a[aria-current="page"] { border-color:currentColor; color:var(--df-action); font-weight:600; }
+.workspace-nav button { display:none; }
+.workspace-header [data-workspace-theme] { margin-inline-start:auto; }
+@media (max-width: 56rem) {
+  .workspace-nav button {
+    display:flex; align-items:center; gap:6px; min-height:var(--df-target);
+    padding:6px 8px; border:1px solid transparent; border-radius:var(--df-radius-control);
+    background:transparent; color:var(--df-text); cursor:pointer;
+  }
+  .workspace-nav button:is(:hover,[aria-expanded="true"]) { background:var(--df-subtle); border-color:var(--df-divider); }
+  .workspace-nav button[aria-expanded="true"] svg { transform:rotate(.5turn); }
+  .workspace-nav-links {
+    display:none; position:absolute; inset-block-start:100%; inset-inline:16px auto;
+    width:min(18rem, calc(100% - 32px)); max-block-size:calc(100dvh - var(--workspace-header-height, 0px));
+    overflow:auto; padding:8px; background:var(--df-raised); border:1px solid var(--df-control);
+    border-radius:var(--df-radius-control); box-shadow:var(--df-overlay-shadow);
+  }
+  .workspace-nav button[aria-expanded="true"] + .workspace-nav-links { display:grid; }
+  .workspace-nav-links a { border-bottom:0; border-inline-start:2px solid transparent; padding-inline:12px; }
+  .workspace-nav-links a[aria-current="page"] { background:var(--df-selected); }
+}
+@media (max-width: 24rem) {
+  .workspace-header { column-gap:6px; }
+  .workspace-header .df-brand { max-inline-size:7rem; }
+  .workspace-nav button { font-size:.875rem; }
+}
 .workspace-theme-status { flex-basis:100%; font-size:.875rem; color:var(--df-muted); }
 .workspace-theme-status:empty { display:none; }
 .workspace-active .app-header,.workspace-active #app-sidebar,.workspace-active .sidebar-backdrop { display:none!important; }
@@ -42,18 +72,6 @@
 .toast-container.df-system .toast { background:var(--df-raised);color:var(--df-text); }
 .respondent-masthead { flex-wrap:wrap; }
 .respondent-masthead [data-theme-status] { flex-basis:100%; }
-@media(max-width:600px) {
- .workspace-header { gap:8px 16px; }
- .workspace-header #workspace-location { order:4; flex-basis:100%; font-size:.875rem; }
- .workspace-header nav { position:static; }
- .workspace-header { position:relative; }
- .workspace-header .forms-nav-full { display:none; }
- .workspace-header .forms-nav-short { display:inline; }
- .workspace-header .forms-theme>span { display:none; }
- .workspace-header select { width:6rem; }
- .workspace-header .forms-nav-links { left:16px; right:16px; width:auto; }
-}
-
 :is(.app-layout.df-system,.workspace-header,.workspace-dialog,.toast-container.df-system) {
 --color-primary-50:var(--df-selected);
 --color-primary-100:var(--df-selected);
@@ -124,3 +142,23 @@
 [data-theme-status].theme-status-ok { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .workspace-header[hidden] { display:none!important; }
 [data-theme-status] .df-button { margin:8px; }
+
+/* Authored descriptions wrap at the available width and only scroll after growing. */
+.df-system [data-grow-description] {
+  inline-size:100%; max-block-size:min(13rem, 38dvh); overflow-y:auto; resize:none;
+}
+.workspace-active :is(.forms-controls, .release-controls, .responses-controls) :is(.df-input, .df-button) {
+  block-size:var(--df-target); min-inline-size:0;
+}
+.workspace-active :is(.forms-controls, .release-controls, .responses-controls) select.df-input {
+  appearance:none; padding-inline-end:2rem;
+  background-image:linear-gradient(45deg, transparent 50%, var(--df-muted) 50%),
+    linear-gradient(135deg, var(--df-muted) 50%, transparent 50%);
+  background-position:calc(100% - 15px) 50%, calc(100% - 10px) 50%;
+  background-size:5px 5px; background-repeat:no-repeat;
+}
+@media (forced-colors: active) {
+  .workspace-active :is(.forms-controls, .release-controls, .responses-controls) select.df-input {
+    appearance:auto; background-image:none;
+  }
+}

@@ -118,7 +118,7 @@ body.builder-active .app-page { padding:0; max-width:none; }
 .tidal-builder .inspector-label + div label { font-size:.8125rem!important; }
 .tidal-builder .canvas-field-preview .text-xs { color:var(--df-muted); }
 @media(min-width:801px) {
- .tidal-builder .builder-panel-library,.tidal-builder .builder-panel-inspector { position:sticky; top:16px; max-height:calc(100dvh - 32px); overflow:auto; }
+ .tidal-builder .builder-panel-library,.tidal-builder .builder-panel-inspector { position:sticky; top:calc(var(--workspace-header-height, 0px) + 16px); max-height:calc(100dvh - var(--workspace-header-height, 0px) - 32px); overflow:auto; }
 }
 .tidal-builder .outline-question:focus-visible { outline-offset:-3px; }
 
@@ -129,3 +129,17 @@ body.builder-active .app-page { padding:0; max-width:none; }
 .tidal-builder .builder-field-reference { font-size:.8125rem; color:var(--df-muted); }
 .tidal-builder .builder-field-reference summary { min-height:44px; cursor:pointer; }
 .tidal-builder .builder-field-reference code { overflow-wrap:anywhere; }
+
+.tidal-builder .canvas-field-title-wrap { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; }
+.tidal-builder .btn-field-reorder { touch-action:none; cursor:grab; color:var(--df-muted); padding:4px; }
+.tidal-builder .btn-field-reorder svg { width:18px; height:18px; }
+.tidal-builder .btn-field-reorder:disabled { cursor:default; }
+.tidal-builder .canvas-field-card.is-dragging { opacity:.52; user-select:none; }
+.tidal-builder .canvas-field-card.is-dragging .btn-field-reorder { cursor:grabbing; }
+.tidal-builder .canvas-field-card[data-drop-edge] { position:relative; }
+.tidal-builder .canvas-field-card[data-drop-edge]::after {
+  content:""; position:absolute; z-index:1; pointer-events:none;
+  inset-inline:0; block-size:3px; border-radius:2px; background:var(--df-action);
+}
+.tidal-builder .canvas-field-card[data-drop-edge="before"]::after { inset-block-start:-2px; }
+.tidal-builder .canvas-field-card[data-drop-edge="after"]::after { inset-block-end:-2px; }
