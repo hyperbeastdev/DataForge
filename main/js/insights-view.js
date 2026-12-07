@@ -17,10 +17,12 @@ export function renderInsights(nextId = formId) {
     const option = element('option', label); option.value = id; select.append(option);
   }
   select.value = formId ?? '';
+  const from = document.getElementById('insights-from');
+  const to = document.getElementById('insights-to');
+  for (const input of [from, to]) input.toggleAttribute('data-empty', !input.value);
   const filter = {
     formId, source: document.getElementById('insights-source').value,
-    from: document.getElementById('insights-from').value,
-    to: document.getElementById('insights-to').value
+    from: from.value, to: to.value
   };
   const selected = selectInsightEntries(collection, filter);
   const messages = [...collection.issues];

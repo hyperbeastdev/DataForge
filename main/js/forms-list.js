@@ -133,6 +133,27 @@ function closeMenus() {
   if (typeof document === 'undefined') return;
   for (const menu of document.querySelectorAll('#view-forms details[open]')) menu.open = false;
 }
+function placeActionsMenu(disclosure) {
+  const trigger = disclosure.querySelector('summary');
+  const menu = disclosure.querySelector('.workspace-dropdown-menu');
+  const anchor = trigger.getBoundingClientRect();
+  const headerBottom = document.getElementById('workspace-shell').getBoundingClientRect().bottom;
+  if (anchor.bottom <= headerBottom || anchor.top >= window.innerHeight) {
+    disclosure.open = false;
+    return;
+  }
+  const below = window.innerHeight - anchor.bottom - 14;
+  const above = anchor.top - headerBottom - 14;
+  const opensUp = menu.scrollHeight + 2 > below && above > below;
+  const margin = 12;
+  const menuLeft = anchor.right - menu.offsetWidth;
+  const lastLeft = document.documentElement.clientWidth - menu.offsetWidth - margin;
+  const clampedLeft = Math.max(margin, Math.min(menuLeft, lastLeft));
+  disclosure.toggleAttribute('data-open-up', opensUp);
+  menu.style.setProperty('--forms-menu-shift', (clampedLeft - menuLeft) + 'px');
+  menu.style.setProperty('--forms-menu-room', Math.max(0, opensUp ? above : below) + 'px');
+}
+
 function resetAllFilters() {
   document.getElementById('forms-search-input').value = '';
   document.getElementById('forms-sort-select').value = 'updated_desc';
@@ -225,7 +246,13 @@ export function refreshFormsList() {
       button.disabled = operationBlocked || (className==='btn-action-duplicate'&&(!valid || !usable));
       button.addEventListener('click',()=>{disclosure.open=false;handler();});options.append(button);
     }
-    disclosure.addEventListener('toggle',()=>{if(disclosure.open)for(const other of list.querySelectorAll('details[open]'))if(other!==disclosure)other.open=false;});
+    disclosure.addEventListener('toggle', () => {
+      if (!disclosure.open) return;
+      for (const other of list.querySelectorAll('details[open]')) {
+        if (other !== disclosure) other.open = false;
+      }
+      placeActionsMenu(disclosure);
+    });
     disclosure.append(summary,options);actions.append(disclosure);item.append(content,actions);list.append(item);
   }
   container.append(list);
@@ -278,8 +305,20 @@ export function deleteWorkspace(id) {
 export function initFormsList() {
   for(const id of ['forms-search-input','forms-sort-select','forms-filter-select'])document.getElementById(id).addEventListener(id==='forms-search-input'?'input':'change',()=>{if(document.getElementById('forms-feedback').dataset.kind==='success')feedback('');refreshFormsList();});
   document.getElementById('forms-reset-filters').addEventListener('click',()=>{resetAllFilters();document.getElementById('forms-search-input').focus();});
-  document.getElementById('view-forms').addEventListener('click',event=>{const link=event.target.closest('.forms-nav-links a');if(link){closeMenus();if(link.getAttribute('aria-current')==='page')document.getElementById('forms-nav-summary').focus();}if(event.target.closest('[data-action="create-workspace-form"]')){closeMenus();showEditor('create');}});
-  document.addEventListener('click',event=>{if(!event.target.closest('#view-forms details'))closeMenus();});
+  document.getElementById('view-forms').addEventListener('click', event => {
+    if (!event.target.closest('[data-action="create-workspace-form"]')) return;
+    closeMenus();
+    showEditor('create');
+  });
+  document.addEventListener('click', event => {
+    if (!event.target.closest('#view-forms .workspace-menu-wrap')) closeMenus();
+  });
+  const repositionActions = () => {
+    const open = document.querySelector('#view-forms .workspace-menu-wrap[open]');
+    if (open) placeActionsMenu(open);
+  };
+  window.addEventListener('resize', repositionActions);
+  window.addEventListener('scroll', repositionActions, { passive: true });
   document.getElementById('view-forms').addEventListener('keydown',event=>{
     if(event.key==='Escape'){const menu=event.target.closest('details[open]');if(menu){event.preventDefault();menu.open=false;menu.querySelector('summary').focus();}}
   });

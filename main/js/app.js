@@ -1,3 +1,4 @@
+import { initDescriptionFields } from './description-size.js';
 import { initWorkspaceRecovery, renderWorkspaceRecovery } from './workspace-recovery-view.js';
 import { initTemplates, renderTemplates } from './templates-view.js';
 import { initInsights, renderInsights } from './insights-view.js';
@@ -328,6 +329,7 @@ if (typeof document !== 'undefined') {
 
     // 2. Initialize Modules
     initWorkspaceShell();
+    initDescriptionFields();
     initDashboard();
     initTemplates(navigateTo);
     initInsights(navigateTo);
