@@ -133,3 +133,11 @@
 
 #storage-recovery-plan:not([hidden]) { list-style:disc; padding-inline-start:1.5em; margin-block:var(--df-space-3); }
 #storage-recovery .release-actions { margin-block-start:var(--df-space-3); }
+
+.workshop-demo {
+  min-height: 100vh;
+  padding: clamp(1.5rem, 5vw, 4rem) max(1.5rem, calc((100% - 45rem) / 2));
+}
+.workshop-demo .df-brand { width: 10rem; margin-bottom: var(--df-space-6); }
+.workshop-demo section { padding-top: var(--df-space-6); }
+.workshop-demo [role="status"]:not(:empty) { margin-block: var(--df-space-4); }
