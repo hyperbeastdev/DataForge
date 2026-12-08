@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Workshop Feedback Demo — DataForge</title>
+  <link rel="icon" href="media/brand/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tidal/tokens.css">
+  <link rel="stylesheet" href="css/tidal/components.css">
+  <link rel="stylesheet" href="css/tidal/release.css">
+  <link rel="stylesheet" href="css/brand.css">
+  <script type="module" src="js/workshop-demo.js"></script>
+</head>
+<body>
+  <main class="df-system workshop-demo">
+    <a href="app.html" class="df-brand" aria-label="DataForge workspace">
+      <img class="df-brand-light" src="media/brand/05-teal-black-lockup.svg" width="386" height="89" alt="">
+      <img class="df-brand-dark" src="media/brand/06-white-lockup.svg" width="386" height="89" alt="">
+    </a>
+    <header class="release-heading">
+      <div>
+        <p>Recording setup</p>
+        <h1>Workshop Feedback</h1>
+        <p>Prepare an editable three-question form with six fictional responses. The form and responses are saved in this browser.</p>
+      </div>
+    </header>
+    <section aria-label="Workshop demo setup">
+      <button id="prepare-workshop-demo" type="button" class="df-button df-button--primary">Prepare workshop demo</button>
+      <p id="workshop-demo-status" role="status" class="release-muted"></p>
+      <div id="workshop-demo-links" hidden>
+        <div class="release-actions">
+          <a data-demo-route="builder" class="df-button df-button--primary">Open builder</a>
+          <a data-demo-route="fill" class="df-button">Fill locally</a>
+          <a data-demo-route="responses" class="df-button">View responses</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

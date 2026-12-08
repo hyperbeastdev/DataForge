@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import * as storage from '../main/js/storage.js';
 import { EXAMPLE_FORMS, EXAMPLE_RECORDS } from '../main/js/example-data.js';
 import { TEMPLATE_CATALOG } from '../main/js/template-catalog.js';
+import { prepareWorkshopDemo } from '../main/js/workshop-demo.js';
 import { readWorkspace } from '../main/js/workspace-data.js';
 import { assessWorkspaceRecovery } from '../main/js/workspace-recovery.js';
 
@@ -330,4 +331,48 @@ test('repair retry keeps the original archive after a partial write', t => {
   assert.equal(storage.archiveAndRepairLocalData(assessWorkspaceRecovery().repairs), 'saved');
   assert.equal(bytes.get(RECOVERY), archive);
   assert.equal(assessWorkspaceRecovery().status, 'healthy');
+});
+
+test('the workshop demo creates an editable form and six valid sample responses once', t => {
+  const { bytes } = browser(t);
+  const existing = { id: 'existing', name: 'Keep me', fields: [] };
+  assert.equal(storage.saveForm(existing), true);
+  const otherRecords = [{ id: 'existing_record', formId: existing.id, data: {} }];
+  assert.equal(storage.saveRecords(existing.id, otherRecords), true);
+
+  assert.equal(prepareWorkshopDemo(), 'ready');
+  const form = storage.getForms().find(item => item.id !== existing.id);
+  assert.equal(form.name, 'Workshop Feedback');
+  assert.equal(validateSchema(form).valid, true);
+  const records = storage.getRecords(form.id);
+  assert.equal(records.length, 6);
+  assert.ok(records.every(record => validateFormData(form, record.data).isValid));
+  assert.ok(records.every(record => !record.data.suggestion.includes('hands-on')));
+
+  const response = { session: 'Prototyping', usefulness: 4, suggestion: 'More time for the hands-on demo.' };
+  assert.equal(submitLocalResponse(form, response).status, 'saved');
+  const current = [...bytes];
+  assert.equal(prepareWorkshopDemo(), 'ready');
+  assert.deepEqual([...bytes], current);
+  assert.deepEqual(storage.getRecords(existing.id), otherRecords);
+  assert.equal(storage.getRecords(form.id).length, 7);
+
+  const copy = copyWorkspace(form.id);
+  assert.equal(copy.status, 'saved');
+  assert.equal(storage.getRecords(copy.form.id).length, 0);
+});
+
+test('a workshop demo setup with a blocked form write can be retried without duplicating responses', t => {
+  const { bytes, api } = browser(t);
+  const originalWrite = api.setItem;
+  api.setItem = (key, value) => {
+    if (key === storage.STORAGE_KEYS.FORMS) throw new Error('blocked test write');
+    originalWrite(key, value);
+  };
+  assert.equal(prepareWorkshopDemo(), 'failed');
+  assert.equal(bytes.has(storage.STORAGE_KEYS.FORMS), false);
+  assert.deepEqual(storage.getAllRecordsMap(), {});
+  api.setItem = originalWrite;
+  assert.equal(prepareWorkshopDemo(), 'ready');
+  assert.equal(storage.getRecords(storage.getForms()[0].id).length, 6);
 });
